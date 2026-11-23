@@ -13,6 +13,12 @@ uv sync --locked --extra p06
 uv run --locked --extra p06 python practices/p06-imitation/run.py
 ~~~
 
+For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+
+~~~bash
+uv run --locked --extra p06 --extra notebooks jupyter lab practices/p06-imitation/imitation.ipynb
+~~~
+
 With the course conda environment activated:
 
 ~~~bash
@@ -52,3 +58,7 @@ Compare BC and DAgger under a matched label budget. Add observation noise withou
 ## Reading
 
 [@mit-manipulation] · [@cmu-control]
+
+## Which examples should the expert label next?
+
+[Open the practice notebook](imitation.ipynb).

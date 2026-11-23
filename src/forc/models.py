@@ -34,19 +34,14 @@ def cartpole(dt=0.01):
     </actuator></mujoco>""")
 
 def quadrotor(dt=0.01):
-    return mujoco.MjModel.from_xml_string(f"""
-    <mujoco><option timestep="{dt}" gravity="0 0 -9.81" integrator="Euler"/>
-    <worldbody><body name="quad" pos="0 0 1"><freejoint name="root"/>
-    <inertial pos="0 0 0" mass="1" diaginertia="0.02 0.02 0.04"/>
-    <geom type="box" size="0.12 0.12 0.025" contype="0" conaffinity="0"/>
-    <site name="r1" pos="0.18 0 0"/><site name="r2" pos="0 0.18 0"/>
-    <site name="r3" pos="-0.18 0 0"/><site name="r4" pos="0 -0.18 0"/>
-    </body></worldbody><actuator>
-    <motor site="r1" gear="0 0 1 0 0 0.02" ctrllimited="true" ctrlrange="0 10"/>
-    <motor site="r2" gear="0 0 1 0 0 -0.02" ctrllimited="true" ctrlrange="0 10"/>
-    <motor site="r3" gear="0 0 1 0 0 0.02" ctrllimited="true" ctrlrange="0 10"/>
-    <motor site="r4" gear="0 0 1 0 0 -0.02" ctrllimited="true" ctrlrange="0 10"/>
-    </actuator></mujoco>""")
+    """Menagerie Skydio X2, initialized at the course's 1 m hover reference."""
+    from .scenes import studio_spec
+
+    scene = studio_spec("skydio_x2")
+    scene.body("x2").pos = [0, 0, 1]
+    scene.option.timestep = dt
+    return scene.compile()
+
 
 def sliding_block(dt=0.002, friction=0.2, solref=0.02):
     # Translation-only model deliberately excludes rotation and rolling.

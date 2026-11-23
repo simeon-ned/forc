@@ -2,7 +2,7 @@
 
 Learn robot models and MuJoCo basics using Menagerie’s UR5e, Unitree G1 humanoid, and Unitree Go2 quadruped: state, kinematics, dynamics, energy, floating bases, contacts, and simulation.
 
-**Time:** about 120 minutes for the core path. Use the detailed kinematics and energy checks as guided extensions. Control fundamentals continue in [practice 02](../p02-control-basics/README.md), followed by manipulator control and linearization in [practice 03](../p03-manipulator/control_and_linearization.ipynb).
+**Time:** about 120 minutes for the core path. Use the detailed kinematics and energy checks as guided extensions. Control fundamentals continue in [practice 02](../p02-control-basics/README.md), followed by manipulator torque and pose control in [practice 03](../p03-manipulator/torque_control.ipynb).
 
 ## Lecture before this practice
 
@@ -54,14 +54,14 @@ uv run --locked --extra p01 python practices/p01-simulation/run.py
 
 For conda, use `python practices/p01-simulation/run.py`. On macOS, use `mjpython` in place of `python` for the passive viewer.
 
-At the top of `run.py`, leave exactly one of the two `mm.load(...)` lines uncommented to choose G1 or Go2. The script prints position/velocity/input dimensions, body/joint/geom counts, and the physics timestep, then simulates continuously with a **2 ms timestep (500 Hz)**. It calls `viewer.sync()` every **10 physics steps (50 Hz)** to publish state and receive mouse forces. The native viewer manages screen redraws independently; these rates describe physics and state updates. Wall-clock pacing is best effort and slows down if the machine cannot keep up.
+At the top of `run.py`, leave exactly one `load_robot(...)` line uncommented to choose UR5e, Go2, or G1. The script prints position/velocity/input dimensions, body/joint/geom counts, and the physics timestep, then simulates continuously with a **1 ms timestep (1 kHz)**. It calls `viewer.sync()` every **20 physics steps (50 Hz)** to publish state and receive mouse forces. The native viewer manages screen redraws independently; these rates describe physics and state updates. Wall-clock pacing is best effort and slows down if the machine cannot keep up.
 
 - Double-click a robot body to select it.
 - Hold **Ctrl + right mouse button** and drag to apply a force.
 - Hold **Ctrl + left mouse button** and drag to apply torque.
 - Press **Ctrl+C in the terminal**, or close the viewer, to exit.
 
-Both robots use **torque control**: `data.ctrl` contains joint torques in N m. The script removes G1's position-servo feedback and replaces its angle control limits with the model's joint effort limits; Go2's existing motor torque limits are retained. It loads the initial keyframe, then clears its control values to zero. Mouse forces persist between viewer updates. A comment immediately before `mj_step` marks where we will add a 500 Hz torque controller later. With zero commanded torque and no balance controller, a floating-base robot can fall.
+Both robots use **torque control**: `data.ctrl` contains joint torques in N m. The script removes G1's position-servo feedback and replaces its angle control limits with the model's joint effort limits; Go2's existing motor torque limits are retained. It loads the initial keyframe, then clears its control values to zero. Mouse forces persist between viewer updates. A comment immediately before `mj_step` marks where we will add a 1 kHz torque controller later. With zero commanded torque and no balance controller, a floating-base robot can fall.
 
 This window requires a desktop OpenGL context. Offscreen `egl`/`osmesa` notebook rendering does not provide a desktop window; use the notebook or `check.py` in a headless environment. The default devcontainer is set up for offscreen rendering.
 

@@ -12,9 +12,9 @@ def dlqr(A, B, Q, R):
 def simulation(cfg):
     """Inspect Menagerie robot dimensions and the generalized force balance."""
     import mujoco
-    import mujoco_menagerie as mm
+    from .scenes import load_robot
 
-    m = mm.load("universal_robots_ur5e")
+    m = load_robot("universal_robots_ur5e")
     m.opt.timestep = cfg["dt"]
     m.opt.disableflags |= mujoco.mjtDisableBit.mjDSBL_ACTUATION
     d = mujoco.MjData(m)
@@ -32,7 +32,7 @@ def simulation(cfg):
         rows.append([d.time, *d.qpos, *d.qvel])
     dimensions = {"universal_robots_ur5e": {"nq": m.nq, "nv": m.nv, "nu": m.nu}}
     for name in ("unitree_g1", "unitree_go2"):
-        robot = mm.load(name)
+        robot = load_robot(name)
         dimensions[name] = {"nq": robot.nq, "nv": robot.nv, "nu": robot.nu}
     metrics = {"force_residual": float(np.linalg.norm(residual)),
                "minimum_mass_eigenvalue": float(np.linalg.eigvalsh(M).min()),
@@ -42,40 +42,8 @@ def simulation(cfg):
     return metrics, (columns, rows)
 
 def manipulator(cfg):
-    """Compare joint controllers and demonstrate damped differential IK."""
-    import mujoco
-    from . import models
-
-    m=models.arm(cfg["dt"]); target=np.array([-0.3,0.6]); initial=np.array([0.6,-0.8])
-    metrics={}; rows=[]
-    for method in ("pd","bias_pd","computed_torque"):
-        d=mujoco.MjData(m); d.qpos[:]=initial; errors=[]; clips=0
-        for _ in range(cfg["steps"]):
-            mujoco.mj_forward(m,d); e=d.qpos-target
-            a=-cfg["kp"]*e-cfg["kd"]*d.qvel
-            if method=="pd": u=a
-            elif method=="bias_pd": u=a+d.qfrc_bias
-            else: u=dense_mass(m,d)@a+d.qfrc_bias-d.qfrc_passive
-            clipped=np.clip(u,-cfg["torque_limit"],cfg["torque_limit"])
-            clips+=int(np.any(np.abs(u-clipped)>1e-10)); d.ctrl[:]=clipped
-            mujoco.mj_step(m,d); errors.append(np.linalg.norm(d.qpos-target))
-            if method=="computed_torque": rows.append([d.time,*d.qpos,*d.qvel,*clipped])
-        metrics[method]={"rms_joint_error":float(np.sqrt(np.mean(np.square(errors)))),
-                         "final_joint_error":float(errors[-1]),"saturation_fraction":clips/cfg["steps"]}
-    ref=mujoco.MjData(m); ref.qpos[:]=target; mujoco.mj_forward(m,ref)
-    tip=mujoco.mj_name2id(m,mujoco.mjtObj.mjOBJ_SITE,"tip"); goal=ref.site_xpos[tip].copy()
-    d=mujoco.MjData(m); d.qpos[:]=[0.4,0.5]
-    max_speed=0.
-    for _ in range(cfg["steps"]):
-        mujoco.mj_forward(m,d); J=np.zeros((3,m.nv)); Jr=np.zeros_like(J)
-        mujoco.mj_jacSite(m,d,J,Jr,tip)
-        b=3*(goal-d.site_xpos[tip])
-        vel=J.T@np.linalg.solve(J@J.T+cfg["damping"]**2*np.eye(3),b)
-        vel=np.clip(vel,-2,2); max_speed=max(max_speed,float(np.linalg.norm(vel)))
-        mujoco.mj_integratePos(m,d.qpos,vel,cfg["dt"])
-    mujoco.mj_forward(m,d)
-    metrics["differential_ik"]={"final_task_error":float(np.linalg.norm(goal-d.site_xpos[tip])),"max_joint_speed":max_speed}
-    return metrics,(["time","q1","q2","v1","v2","u1","u2"],rows)
+    from .manipulator import manipulator as experiment
+    return experiment(cfg)
 
 def linearize_equilibrium(m, d):
     import mujoco
@@ -94,7 +62,7 @@ def lqr(cfg):
     metrics={}; trace=[]
     for name in ("cartpole","quadrotor"):
         m=getattr(models,name)(cfg["dt"]); ref=mujoco.MjData(m)
-        if name=="quadrotor": ref.ctrl[:]=9.81/4
+        if name=="quadrotor": ref.ctrl[:]=m.key("hover").ctrl
         mujoco.mj_forward(m,ref)
         qref=ref.qpos.copy(); vref=ref.qvel.copy(); uref=ref.ctrl.copy()
         equilibrium_acc=float(np.linalg.norm(ref.qacc))

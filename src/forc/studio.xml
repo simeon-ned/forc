@@ -1,0 +1,18 @@
+<mujoco>
+  <asset>
+    <texture name="checker" type="2d" builtin="checker" rgb1=".74 .82 .90" rgb2=".68 .76 .85" width="300" height="300"/>
+    <material name="ground" texture="checker" texrepeat=".625 .625" texuniform="true"/>
+    <texture name="sky" type="skybox" builtin="flat" rgb1=".69 .78 .88" rgb2=".69 .78 .88" width="32" height="32"/>
+  </asset>
+  <visual>
+    <headlight diffuse=".40 .43 .48" ambient=".40 .43 .48" specular=".2 .2 .2"/>
+    <rgba haze=".69 .78 .88 1" fog=".69 .78 .88 1"/>
+    <map fogstart="4" fogend="14"/>
+    <quality shadowsize="2048" offsamples="8"/>
+    <global offwidth="2400" offheight="1800"/>  <!-- offscreen renders match the window -->
+  </visual>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 .1" material="ground"/>
+    <light name="sun" directional="true" dir="-.7 .5 -.6" pos="3.5 -2.5 5" diffuse=".69 .72 .78" specular=".40 .43 .48"/>
+  </worldbody>
+</mujoco>

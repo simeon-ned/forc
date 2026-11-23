@@ -12,6 +12,7 @@ const prefix = process.env.COURSE_PATH_PREFIX ?? course.path_prefix;
 const refs = yaml.load(read("references/references.yml"));
 const url = p => prefix.replace(/\/$/, "") + "/" + p.replace(/^\//, "");
 const md = new MarkdownIt({html:true, linkify:true}).use(anchor).use(texmath, {engine:katex, delimiters:"dollars", katexOptions:{throwOnError:true}});
+const bibliography = require("./citations.cjs")(md, refs);
 // Reveal interprets nested sections as vertical slides. Math must use div wrappers.
 for (const name of ["math_block", "math_block_eqno"]) {
   const renderMath = md.renderer.rules[name];
@@ -19,11 +20,10 @@ for (const name of ["math_block", "math_block_eqno"]) {
     .replace(/<section(?=[ >])/g, "<div").replace(/<\/section>/g, "</div>");
 }
 // Keep Markdown links readable in the repository and resolve them to site routes.
-function render(source) {
-  return md.render(source.replace(/\[@([a-z0-9-]+)\]/g, (_, id) => {
-    if (!refs[id]) throw new Error("Unknown citation: " + id);
-    return "[" + refs[id].short + "](" + url("/references/#" + id) + ")";
-  })).replace(/href="(?:\.\.\/)+modules\/([a-z0-9-]+)\/(notes|slides)\.md"/g,
+function render(source, citations, citationBase = "") {
+  const numbers = citations || new Map();
+  const html = md.render(source, {citations:numbers, citationBase}) + (citations ? "" : bibliography(numbers));
+  return html.replace(/href="(?:\.\.\/)+modules\/([a-z0-9-]+)\/(notes|slides)\.md"/g,
     (_, id, kind) => 'href="' + url('/' + (kind === 'notes' ? 'notes' : 'lectures') + '/' + id + '/') + '"')
     .replace(/href="(?:\.\.\/)+practices\/([a-z0-9-]+)\/README\.md"/g,
       (_, id) => 'href="' + url('/practices/' + id + '/') + '"')
@@ -31,8 +31,8 @@ function render(source) {
       'href="' + url('/notation/') + '"')
     .replaceAll('href="' + course.site_url.replace(/\/$/, '') + '/', 'href="' + url('/'));
 }
-function renderModule(source, id) {
-  return render(source)
+function renderModule(source, id, citations, citationBase) {
+  return render(source, citations, citationBase)
     .replace(/(<h[23] id=")([^"]+)"/g,
       (_, opening, id) => opening + md.utils.escapeHtml(decodeURIComponent(id)) + '"')
     .replace(/(src|href)="images\/([^"<>]+)"/g,
@@ -44,7 +44,23 @@ const modules = fs.readdirSync(path.join(root,"modules"), {withFileTypes:true})
    const m = yaml.load(read("modules/" + e.name + "/module.yml"));
    if (m.id !== e.name) throw new Error("Module ID/directory mismatch: " + e.name);
    for (const id of m.references) if (!refs[id]) throw new Error("Unknown reference " + id);
-   const notes = renderModule(read("modules/"+e.name+"/notes.md"), e.name);
+   const source = read("modules/"+e.name+"/notes.md");
+   const extracts = [];
+   const presentation = /<!-- present -->([\s\S]*?)<!-- end present -->(?:\s*<!-- discuss -->([\s\S]*?)<!-- end discuss -->)?/g;
+   const chapter = source.replace(presentation, (_, excerpt, discussion = "") => {
+     extracts.push({excerpt, discussion});
+     return [excerpt, discussion.trim()].join('\n\n') + '\n\n';
+   });
+   const numbers = new Map();
+   const notes = renderModule(chapter, e.name, numbers);
+   const noteUrl = url('/notes/' + e.name + '/');
+   const slides = extracts.map(({excerpt, discussion}) => ({
+     content: renderModule(excerpt.trim(), e.name, numbers, noteUrl)
+       .replace(/<a href="((?:\.\.\/)+experiments\/[^"]+)"/g, '<a data-preview-link href="$1"')
+       .replace(/<section(?=[ >])/g, '<div').replace(/<\/section>/g, '</div>'),
+     speakerNotes: renderModule(discussion.trim(), e.name, numbers, noteUrl)
+   }));
+   const cited = [...numbers].map(([id, number]) => ({id, number, ...refs[id]}));
    const sections = [];
    for (const [,level,id,heading] of notes.matchAll(/<h([23]) id="([^"]+)"[^>]*>(.*?)<\/h[23]>/g)) {
      const entry = {id:md.utils.unescapeAll(id), title:heading.replace(/<[^>]*>/g, ''), children:[]};
@@ -55,7 +71,8 @@ const modules = fs.readdirSync(path.join(root,"modules"), {withFileTypes:true})
    const introduction = firstHeading > 0 ? notes.slice(0, firstHeading) : '';
    const body = firstHeading > 0 ? notes.slice(firstHeading) : notes;
    return {...m, notes, introduction, body, sections,
-     slides:read("modules/"+e.name+"/slides.md").split(/\n---\s*\n/).map(source => renderModule(source, e.name)),
+     slides, bibliography:bibliography(numbers), cited,
+     furtherReading:m.references.filter(id => !numbers.has(id)).map(id => refs[id]),
      reading:m.references.map(id => ({id,...refs[id]})),
      notes_url:"/notes/"+e.name+"/", slides_url:"/lectures/"+e.name+"/"};
  }).sort((a,b) => a.number-b.number);
@@ -78,14 +95,48 @@ function renderPractice(source, practiceId) {
     return 'href="' + url("/setup/") + anchor + '"';
   });
 }
-// Notebook lessons are the source of truth. Render source cells and attached
-// diagrams directly; computed outputs are deliberately excluded from the site.
+// Publish the selected notebook's saved results as individual media files so
+// readers can scroll the text and play a clip without downloading every video.
+const notebookAssets = new Map();
+function notebookResults(cell, assetPrefix) {
+  const escape = md.utils.escapeHtml;
+  const join = value => Array.isArray(value) ? value.join('') : value;
+  return (cell.outputs || []).map((output, index) => {
+    if (output.output_type === 'stream') {
+      return '<pre class="notebook-result">' + escape(join(output.text)) + '</pre>';
+    }
+    const data = output.data || {};
+    const video = data['video/mp4'];
+    const encoded = video || data['image/png'];
+    if (!encoded) return '';
+    const filename = assetPrefix + '-' + index + (video ? '.mp4' : '.png');
+    notebookAssets.set(filename, Buffer.from(join(encoded), 'base64'));
+    const src = escape(url('/' + filename));
+    const caption = escape(output.metadata?.course_caption || '');
+    if (!video) return '<img loading="lazy" src="' + src + '" alt="Figure from the preceding notebook cell">';
+    return '<figure class="notebook-replay"><figcaption>' + caption + '</figcaption>' +
+      '<video controls playsinline preload="metadata" aria-label="' +
+      caption + '" src="' + src + '"></video></figure>';
+  }).join('\n\n');
+}
+
 function notebookSource(directory, entrypoint) {
   if (!entrypoint?.endsWith('.ipynb')) return '';
   const notebook = JSON.parse(read('practices/' + directory + '/' + entrypoint));
-  return notebook.cells.slice(1).map(cell => {
+  const publish = notebook.metadata.course?.publish_outputs === true;
+  return notebook.cells.slice(1).map((cell, index) => {
+    if (cell.metadata?.tags?.includes("notebook-only")) return "";
     let source = Array.isArray(cell.source) ? cell.source.join('') : cell.source;
-    if (cell.cell_type === 'code') return '\n```python\n' + source + '\n```\n';
+    if (cell.cell_type === 'code') {
+      let code = '\n```python\n' + source + '\n```\n';
+      if (publish && cell.metadata?.jupyter?.source_hidden) {
+        code = '<details><summary>Plotting and video helpers</summary>\n\n' + code + '\n</details>';
+      }
+      if (!publish) return code;
+      const assetPrefix = 'practices/' + directory + '/media/' + path.basename(entrypoint, '.ipynb') +
+        '-' + (cell.id || index);
+      return code + '\n\n' + notebookResults(cell, assetPrefix);
+    }
     if (cell.cell_type !== 'markdown') return '';
     for (const [name, data] of Object.entries(cell.attachments || {})) {
       const svg = data['image/svg+xml'];
@@ -97,6 +148,14 @@ function notebookSource(directory, entrypoint) {
           md.utils.escapeHtml(svg) + '" alt="' + md.utils.escapeHtml(alt) + '"></figure>';
       });
     }
+    const experiment = cell.metadata?.course_experiment;
+    if (experiment) {
+      const title = md.utils.escapeHtml(experiment.title);
+      const task = encodeURIComponent(experiment.task);
+      const src = url("/experiments/control/") + "?task=" + task + "&amp;embed=1";
+      source += '\n\n<iframe allowfullscreen class="lecture-experiment" loading="lazy" height="620" title="' +
+        title + '" src="' + src + '"></iframe>';
+    }
     return source;
   }).join('\n\n');
 }
@@ -105,7 +164,7 @@ const practices = fs.readdirSync(path.join(root,"practices"), {withFileTypes:tru
  .map(e => {
    const metadata = yaml.load(read("practices/" + e.name + "/practice.yml"));
    return {...metadata,
-     body:renderPractice(read("practices/" + e.name + "/README.md") + '\n\n' + notebookSource(e.name, metadata.entrypoint), e.name),
+     body:renderPractice(read("practices/" + e.name + "/README.md") + '\n\n' + [metadata.entrypoint, ...(metadata.notebooks || [])].map(file => notebookSource(e.name,file)).join('\n\n'), e.name),
      url:"/practices/" + e.name + "/"};
  }).sort((a,b) => a.id.localeCompare(b.id));
 const practiceRedirects = practices.flatMap(p => (p.aliases || []).map(alias =>
@@ -116,4 +175,4 @@ for (const m of modules) {
   if (!practices.some(p=>p.id===m.practice)) throw new Error("Missing practice for " + m.id);
   if (!m.outcomes.length || m.slides.length < 4) throw new Error("Incomplete module " + m.id);
 }
-module.exports = {course,prefix,refs,modules,lectureRedirects,practiceRedirects,practices,assessments,render};
+module.exports = {course,prefix,refs,modules,lectureRedirects,practiceRedirects,practices,assessments,render,notebookAssets};

@@ -1,4 +1,6 @@
+import { bindPerturbation } from "../perturbation.mjs";
 import './style.css';
+import { visiblePlayback } from '../playback.mjs';
 import { RobotView } from './renderer.mjs';
 import { Plots } from './plots.mjs';
 import { History, DEFAULTS, DT, HISTORY_SECONDS } from './engine.mjs';
@@ -39,9 +41,11 @@ function refreshPlots(force = false) {
 }
 function resetRun() {
   if (!loaded) return;
+  releaseDrag();
   settings.lift = Number($('lift').value);
   settingsAtReset = { ...settings };
   post('reset', { settings });
+  if (playing) post('play');
 }
 function recordEvent(event) { events.push(event); }
 function enableControls(enabled) {
@@ -62,21 +66,26 @@ async function load() {
       if (m.type === 'ready') {
         metadata = m; joints = m.joints; loaded = true; settingsAtReset = { ...settings };
         view.load(m.scene); enableControls(true);
+
         $('joint').replaceChildren(...joints.map((j, i) => new Option(j.name.replace('_joint', ''), i)));
         $('joint').value = selectedJoint;
         $('model-stats').textContent = `MuJoCo ${m.version} · nq ${m.nq} · nv ${m.nv} · nu ${m.nu} · floating base`;
         $('load').hidden = true; $('intro-load').hidden = true;
         view.collisionOnly($('collision').checked);
-        status('Ready. Inspect the robot, then press Play.'); refreshPlots(true);
+        status('Ready. Drag to orbit, or hold Ctrl to disturb the base.'); refreshPlots(true);
+        playback.ready();
       }
       if (m.type === 'reset') {
         currentRun = m.run; history.clear(); events = [];
         $('save-run').disabled = true; $('export').disabled = true;
         $('speed').textContent = '500 Hz physics · 50 Hz state updates';
         settingsAtReset = { ...m.settings }; observedStart = null;
-        status(previous ? 'Reset to the initial pose. Run A is retained for comparison.' : 'Reset to the initial pose. Press Play to start a new run.'); refreshPlots(true);
+        status(previous ? 'Reset to the initial pose. Run A is retained for comparison.' : 'Reset to the initial pose.'); refreshPlots(true);
       }
-      if (m.type === 'event' && m.run === currentRun) recordEvent(m.event);
+      if (m.type === 'event' && m.run === currentRun) {
+        recordEvent(m.event);
+        if (m.event.kind === 'force') status(m.event.force[1] + ' N along world y for the next 0.10 simulated seconds.');
+      }
       if (m.type === 'frame' && m.run === currentRun) {
         for (const row of m.rows) history.push(row);
         view.update(m); setPlaying(m.playing);
@@ -101,7 +110,7 @@ async function load() {
 }
 function fail(message) {
   status(message + ' You can reload the model to retry.', true);
-  loaded = false; setPlaying(false); enableControls(false);
+  loaded = false; playback.ready(false); setPlaying(false); enableControls(false);
   for (const id of ['save-run', 'export', 'clear-run']) $(id).disabled = true;
   $('comparison').textContent = '';
   $('collision').checked = false;
@@ -109,12 +118,34 @@ function fail(message) {
   worker?.terminate(); currentRun = 0; history.clear(); events = []; previous = null; previousMeta = null;
 }
 $('load').addEventListener('click', load);
-$('play').addEventListener('click', () => { if (playing) post('pause'); else { status('Running. Time and plots use simulation seconds.'); post('play'); } });
+$('play').addEventListener('click', () => playback.toggle());
 $('step').addEventListener('click', () => post('step'));
 $('reset').addEventListener('click', resetRun);
 $('home-camera').addEventListener('click', () => view?.home());
 $('collision').addEventListener('change', e => view?.collisionOnly(e.target.checked));
-$('push').addEventListener('click', () => { post('pulse'); status('30 N push queued: +y at the base COM for the next 0.10 simulation seconds.'); });
+const viewport = $('viewport');
+const embedded = window.parent !== window;
+let attempted = false;
+const playback = visiblePlayback(viewport, active => {
+  if (!active) releaseDrag();
+  post(active ? 'play' : 'pause');
+}, () => {
+  if (embedded && !attempted) { attempted = true; load(); }
+});
+const releaseDrag = bindPerturbation(viewport, () => view?.camera, (torque, vector) => {
+  if (!loaded) return;
+  const applied = vector.map(v => v * (torque ? 6 : 30));
+  post("mouse", { torque, vector: applied });
+  $("mouse-load").hidden = false;
+  $("mouse-load").value = "Base " + (torque ? "torque " : "force ") + Math.hypot(...applied).toFixed(1) + (torque ? " N·m" : " N");
+  playback.request(true);
+}, () => {
+  $("mouse-load").hidden = true;
+  if (loaded) post("mouse", { torque: false, vector: [0, 0, 0] });
+});
+for (const [button, direction] of [['push', 1], ['pull', -1]]) {
+  $(button).addEventListener('click', () => post('pulse', { direction }));
+}
 $('joint').addEventListener('change', e => {
   selectedJoint = Number(e.target.value);
   // Selecting a plot does not move the target to another joint. Target has a separate control.
@@ -160,6 +191,5 @@ new MutationObserver(() => {
   $('target-joint').replaceChildren(...[...$('joint').options].map(o => new Option(o.text, o.value)));
   $('target-joint').value = settings.joint; updateLimit();
 }).observe($('joint'), { childList: true });
-document.addEventListener('visibilitychange', () => { if (document.hidden && loaded) { post('pause'); status('Paused while this page was hidden. Press Play to resume.'); } });
 window.addEventListener('pagehide', () => { worker?.terminate(); view?.dispose(); plots?.dispose(); });
 window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });

@@ -1,0 +1,76 @@
+<mujoco model="Skydio X2 scene">
+  <compiler angle="radian" meshdir="assets/" texturedir="assets/" />
+
+  <option timestep="0.01" density="1.225" viscosity="1.8e-05" />
+
+  <size nkey="1" />
+
+  <statistic meansize="0.05" />
+
+  <visual>
+    <global azimuth="-20" elevation="-20" ellipsoidinertia="true" />
+    <headlight ambient="0.4 0.43 0.48" diffuse="0.4 0.43 0.48" specular="0.2 0.2 0.2" />
+    <map fogstart="4" fogend="14" />
+    <rgba fog="0.69 0.78 0.88 1" haze="0.69 0.78 0.88 1" />
+  </visual>
+
+  <default>
+    <default class="x2">
+      <site group="5" />
+      <general ctrlrange="0 13" />
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="collision">
+        <geom type="box" group="3" />
+        <default class="rotor">
+          <geom size="0.13 0.13 0.01" type="ellipsoid" />
+        </default>
+      </default>
+    </default>
+  </default>
+
+  <asset>
+    </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" />
+    <light name="spotlight" target="x2" pos="3.5 -2.5 5" dir="-0.667424 0.476731 -0.572078" diffuse="0.69 0.72 0.78" specular="0.4 0.43 0.48" mode="targetbodycom" />
+    <light pos="0 0 1.5" type="directional" />
+    <body name="x2" childclass="x2" pos="0 0 1">
+      <joint type="free" />
+      <geom class="collision" size="0.06 0.027 0.02" pos="0.04 0 0.02" mass="0" />
+      <geom class="collision" size="0.06 0.027 0.02" pos="0.04 0 0.06" mass="0" />
+      <geom class="collision" size="0.05 0.027 0.02" pos="-0.07 0 0.065" mass="0" />
+      <geom class="collision" size="0.023 0.017 0.01" pos="-0.137 0.008 0.065" quat="0.707107 0 0 0.707107" mass="0" />
+      <geom name="rotor1" class="rotor" pos="-0.14 -0.18 0.05" mass="0.25" />
+      <geom name="rotor2" class="rotor" pos="-0.14 0.18 0.05" mass="0.25" />
+      <geom name="rotor3" class="rotor" pos="0.14 0.18 0.08" mass="0.25" />
+      <geom name="rotor4" class="rotor" pos="0.14 -0.18 0.08" mass="0.25" />
+      <geom class="visual" size="0.16 0.04 0.02" pos="0 0 0.02" type="ellipsoid" mass="0.325" />
+      <site name="imu" pos="0 0 0.02" />
+      <site name="thrust1" pos="-0.14 -0.18 0.05" />
+      <site name="thrust2" pos="-0.14 0.18 0.05" />
+      <site name="thrust3" pos="0.14 0.18 0.08" />
+      <site name="thrust4" pos="0.14 -0.18 0.08" />
+      <camera name="track" quat="0.601501 0.371748 -0.371748 -0.601501" pos="-1 0 0.5" mode="trackcom" />
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="thrust1" class="x2" site="thrust1" gear="0 0 1 0 0 -0.0201" />
+    <general name="thrust2" class="x2" site="thrust2" gear="0 0 1 0 0 0.0201" />
+    <general name="thrust3" class="x2" site="thrust3" gear="0 0 1 0 0 -0.0201" />
+    <general name="thrust4" class="x2" site="thrust4" gear="0 0 1 0 0 0.0201" />
+  </actuator>
+
+  <sensor>
+    <gyro site="imu" name="body_gyro" />
+    <accelerometer site="imu" name="body_linacc" />
+    <framequat objtype="site" objname="imu" name="body_quat" />
+  </sensor>
+
+  <keyframe>
+    <key name="hover" qpos="0 0 0.3 1 0 0 0" ctrl="3.2495625 3.2495625 3.2495625 3.2495625" />
+  </keyframe>
+</mujoco>

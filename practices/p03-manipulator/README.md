@@ -1,74 +1,33 @@
-## Aim
+## From feedback to tool-pose control
 
-Connect actuator models and task-space kinematics to joint-space feedback, inverse dynamics, and local linearization.
+In this two-hour practice you will send joint torques to a six-joint UR5e, first to move its joints and then to place its tool. You will give a seven-joint Franka Panda the same six-coordinate task and use its remaining freedom to change the elbow posture. Start with the feedback loop from P02 and the force balance from lecture 4.
 
-**Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
+![Two simulated Franka postures holding the same tool pose, alongside the measured tool displacement.](images/panda-posture.png)
 
-## Run from this repository
+The blue ring marks the elbow and the orange ring marks the tool. In the right panel, both controllers ask for the same posture change. Predict why their tool errors differ.
 
-Run from the repository root. See the [shared setup guide](../README.md) for uv, conda, rendering, and installing all practices.
+Play the recorded runs below each controller, or <a href="torque_control.ipynb" download>download the worked notebook</a> to change the gains and run it in Jupyter. The plots and recordings use the same trajectory. In section 4, start the UR5e off its reference and compare evaluating inverse dynamics at the measured joints with evaluating feedforward along the planned motion. Watch for static sag under joint PD, tracking lag during the faster reach, and tool drift when an elbow command is added. The course page also includes live UR5e and Panda demos.
 
-~~~bash
-uv sync --locked --extra p03
-uv run --locked --extra p03 python practices/p03-manipulator/run.py
-~~~
+## Run the practice
 
-With the course conda environment activated:
+From the repository root, start Jupyter with the P03 environment. The notebook uses the course Python helpers and Menagerie assets. It runs in a fresh kernel.
 
 ~~~bash
-python scripts/setup_conda.py p03
-python practices/p03-manipulator/run.py
+uv run --locked --extra p03 jupyter lab practices/p03-manipulator/torque_control.ipynb
 ~~~
 
-The program writes configuration, MuJoCo version, and metrics to outputs/p03-manipulator/metrics.json. Experiments with a time history also write trajectory.csv. These are generated results and are not source material.
+With conda, run `python scripts/setup_conda.py p03` and open the same notebook using `python -m jupyterlab`. The [shared setup guide](../README.md) covers installation and rendering.
 
-Use a separate configuration and output directory for each variation:
+After the notebook, use the [end-effector control and rotation-error notes](pose-error-nullspace.pdf) with the [Panda moving-cube exercise](panda_cube.py). Launch the script from the repository root. Press **C** to change the controller and **T** to change the target.
 
 ~~~bash
-uv run --locked --extra p03 python practices/p03-manipulator/run.py --config practices/p03-manipulator/config.yml --output outputs/p03-manipulator/baseline
+uv run --locked --extra p03 python practices/p03-manipulator/panda_cube.py
 ~~~
 
-Keep the original configuration as the baseline. Record all changes in your report; avoid changing several physical and numerical parameters at once.
+For a headless reference run, use the command below. It writes the configuration and controller metrics to `metrics.json` and the computed-torque joint history to `trajectory.csv`. Change one parameter at a time and use a new output directory for each run.
 
-## Control and linearization notebook
+~~~bash
+uv run --locked --extra p03 python practices/p03-manipulator/run.py --output outputs/p03-manipulator/baseline
+~~~
 
-[Open the standalone UR5e notebook](control_and_linearization.ipynb). It loads its own Menagerie robot and can run in a fresh kernel without executing p01 first.
-
-```bash
-uv run --locked --extra p03 jupyter lab practices/p03-manipulator/control_and_linearization.ipynb
-```
-
-For conda, after `python scripts/setup_conda.py p03`:
-
-```bash
-python -m jupyterlab practices/p03-manipulator/control_and_linearization.ipynb
-```
-
-The notebook covers actuator force laws, direct-joint actuation maps, internal position servos, external PD torque control, gravity sensitivities, and discrete-time UR5e linearization. It checks the local model against an actual perturbed simulation step. All robot data comes from Menagerie; the notebook contains no simplified pendulum model.
-
-The `p03` install profile includes Jupyter, plotting/video tools, and Menagerie. The existing `run.py` reference complements the notebook with its controller/IK comparisons.
-
-## Tasks
-
-1. Inspect the named tool site and verify the Jacobian by finite differences.
-2. Run damped differential IK from the supplied nonsingular pose and measure final tool error.
-3. Compare PD, bias-compensated PD, and computed torque under equal force limits.
-4. Reduce torque_limit to 5 and sweep the damping parameter. Explain saturation and singularity effects separately.
-
-## Expected checks
-
-The unsaturated computed-torque controller should reduce the joint error substantially. PD can retain an offset under gravity. Damping regularizes IK but does not remove kinematic singularities.
-
-## Submission
-
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
-
-## Extension
-
-Use the notebook to vary gains, actuator limits, derivative perturbation size, and timestep separately. Recompute the linearization after changing the nominal model or timestep.
-
-Change one link mass by 30% while holding the controller's nominal model fixed. Distinguish model mismatch from retuning the same model.
-
-## Reading
-
-[@mit-pick] · [@mit-multibody] · [@mujoco-api]
+**Reading.** Review the manipulator force balance, inverse dynamics and Jacobian transpose in the motion-control chapters. [@siciliano] [@lynch-park] [@mujoco-api]

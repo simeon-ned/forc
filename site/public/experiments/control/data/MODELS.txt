@@ -1,0 +1,14 @@
+FORC visual mesh exports, derived from MuJoCo Menagerie (registry version 2026.9.0).
+Skydio X2 geometry and texture: skydio_x2 (LICENSE-X2.txt).
+Unitree Go2 geometry: unitree_go2 (LICENSE-Go2.txt).
+Unitree G1 geometry: unitree_g1 (LICENSE-G1.txt).
+Source: https://github.com/google-deepmind/mujoco_menagerie
+Mesh vertices are in the compiled local geom frames. Go2 and G1 visual meshes
+are simplified for display. Simulation uses the MJCF inertias and collision shapes.
+The G1 flip model and course studio adapt the mjbatch examples under LICENSE-mjbatch.txt.
+The pretrained Unitree leg policy used to produce the G1 push comparison is
+credited in LICENSE-Unitree-RL.txt and the legged practice guide.
+The G1 live XML files retain the collision and actuator models for the two recordings.
+The G1 binary files contain course rollout states and sampled actuator commands.
+Regenerate them with practices/legged/export_disturbances.py.
+UR5e and Franka Panda arm geometry and collision models: universal_robots_ur5e (LICENSE-UR5e.txt) and franka_emika_panda (LICENSE-Panda.txt). Regenerate with scripts/export_manipulator.py.

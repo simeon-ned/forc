@@ -19,6 +19,7 @@ For just one practice, choose its short ID (`p01` through `p08`):
 ```bash
 uv sync --locked --extra p05
 uv run --locked --extra p05 python practices/p05-predictive-control/run.py
+uv run --locked --extra p05 --extra notebooks jupyter lab practices/p05-predictive-control/swingup.ipynb
 ```
 
 Keep the same `--extra` on `uv run`: uv synchronizes the environment when running commands. Switching profiles removes packages not required by the new selection. To keep several practices installed, combine flags, for example `--extra p01 --extra p05`, or use `--extra all` throughout.
@@ -27,7 +28,7 @@ The profiles follow the code's actual dependencies:
 
 - `p01` — [models and simulation](p01-simulation/README.md): MuJoCo, Jupyter, plotting/video tools, and Menagerie (UR5e, G1, Go2).
 - `p02` — [control basics](p02-control-basics/README.md): MuJoCo, SciPy, Jupyter, and plotting/video tools.
-- `p03` — [manipulator control](p03-manipulator/README.md): MuJoCo, Jupyter, plotting/video tools, and Menagerie for the independent UR5e control/linearization notebook.
+- `p03` — [manipulator control](p03-manipulator/README.md): MuJoCo, Jupyter, plotting/video tools, and Menagerie for the UR5e and Franka torque-control notebook.
 - `p04` — [LQR](p04-lqr/README.md): MuJoCo and SciPy.
 - `p05` — [predictive control](p05-predictive-control/README.md): SciPy; no physics engine required.
 - `p06` — [imitation learning](p06-imitation/README.md): NumPy and YAML only.
@@ -67,22 +68,23 @@ Run `uv run --locked --extra p01 python practices/p01-simulation/run.py` on a de
 
 ## Rendering and robot downloads
 
-The finite reference checks work on CPU without a display or GPU. P01’s `run.py` opens an interactive desktop viewer; its separate `check.py` is the headless reference used by the automated runners. The p01, p02, and p03 notebooks need graphics and video encoding. The tutorial’s UR5e, G1, and Go2 XML and meshes download on first use and stay in Menagerie's per-user cache, outside this repository. Prepare for an offline class with:
+The finite reference checks work on CPU without a display or GPU. P01’s `run.py` opens an interactive desktop viewer; its separate `check.py` is the headless reference used by the automated runners. P01–P03 use OpenGL and video encoding. The P04 and P07 robot images use OpenGL. The tutorial’s UR5e, G1, Go2, and Skydio X2 XML and meshes download on first use and stay in Menagerie's per-user cache, outside this repository. Prepare for an offline class with:
 
 ```bash
 # uv environment
-uv run --locked --extra p01 mujoco-menagerie prefetch universal_robots_ur5e unitree_g1 unitree_go2
+uv run --locked --extra p01 mujoco-menagerie prefetch universal_robots_ur5e unitree_g1 unitree_go2 skydio_x2
 # Or, inside the prepared conda environment
-mujoco-menagerie prefetch universal_robots_ur5e unitree_g1 unitree_go2
+mujoco-menagerie prefetch universal_robots_ur5e unitree_g1 unitree_go2 skydio_x2
 ```
 
-For uv, install FFmpeg with your operating system's package manager (`sudo apt install ffmpeg` on Ubuntu/Debian, `brew install ffmpeg` on macOS). The conda environment and devcontainer include it. Desktop OpenGL usually works without configuration. On headless Linux, install Mesa (`sudo apt install libosmesa6`) and start Jupyter with:
+For uv, install FFmpeg with your operating system's package manager (`sudo apt install ffmpeg` on Ubuntu/Debian, `brew install ffmpeg` on macOS). The conda environment and devcontainer include it. Desktop OpenGL usually works without configuration. The rendering notebooks select EGL automatically on Linux without a display. For software rendering, install Mesa (e.g. `sudo apt install libosmesa6` on Ubuntu) and set the backend when launching Jupyter:
 
 ```bash
 MUJOCO_GL=osmesa uv run --locked --extra p01 jupyter lab practices/p01-simulation/tutorial.ipynb
 ```
 
-Alternatively, use `MUJOCO_GL=egl` with a working EGL driver. Set the backend before importing MuJoCo; restart the kernel after changing it. No X11 socket sharing or privileged container is needed for offscreen rendering.
+Restart the kernel after changing backends so MuJoCo loads the requested OpenGL library.
+
 
 ## VS Code devcontainer
 
@@ -105,4 +107,8 @@ The last command installs and runs each practice in a separate temporary environ
 
 Reference-program results go in `outputs/`. Practice 02 generates results inline in its self-contained notebook; edit the parameters in its cells and clear saved outputs before committing. Its numeric checks run with `python scripts/run_practices.py --practice p02`.
 
-Robot modeling is part of the [p01 MuJoCo tutorial](p01-simulation/tutorial.ipynb): configurations, floating bases, body and COM kinematics, force balance, energy, actuation, contacts, and model editing all use MuJoCo and NumPy. Control and numerical linearization are in the separate [p03 notebook](p03-manipulator/control_and_linearization.ipynb). The `p01` profile includes all required dependencies.
+Robot modeling is part of the [p01 MuJoCo tutorial](p01-simulation/tutorial.ipynb): configurations, floating bases, body and COM kinematics, force balance, energy, actuation, contacts, and model editing all use MuJoCo and NumPy. Joint torque control, tool-pose regulation and nullspace posture control are in the [P03 notebook](p03-manipulator/torque_control.ipynb). The `p01` profile includes all required dependencies.
+
+## Teaching notebooks for weeks 3–7
+
+P04 contains hover LQR. P05 compares collocation and iLQR on swing-up, rehearses constrained flight and tracks the G1 flip. P06 compares label budgets. P07 pairs tabular learning with the trained Go2 joystick actor. P08 includes paired G1 recovery traces. Run these notebooks with the course's `all` profile from this checkout. [Optional legged training and replanning](legged/README.md) uses an isolated batch runtime.

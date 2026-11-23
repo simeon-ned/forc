@@ -2,7 +2,7 @@ const fs=require("node:fs"),path=require("node:path");
 const c=require("../lib/curriculum.cjs");
 const root=path.resolve(__dirname,"../_site");
 const pages=[
- "experiments/go2/index.html","index.html","notation/index.html","setup/index.html","syllabus/index.html",
+ "experiments/go2/index.html","experiments/control/index.html","self-study/index.html","legged-setup/index.html","index.html","notation/index.html","setup/index.html","syllabus/index.html",
  "sources/index.html","references/index.html","cite/index.html","assessments/index.html",
  ...c.modules.flatMap(m=>["notes/"+m.id+"/index.html","lectures/"+m.id+"/index.html"]),
  ...c.practiceRedirects.map(r=>r.from.slice(1)+"index.html"),
@@ -22,7 +22,7 @@ for(const r of [...c.lectureRedirects, ...c.practiceRedirects]) {
 }
 for(const m of c.modules) {
  const deck=fs.readFileSync(path.join(root,"lectures",m.id,"index.html"),"utf8");
- if((deck.match(/<section(?: |>|\n)/g)||[]).length!==m.slides.length+2)
+ if((deck.match(/<section(?: |>|\n)/g)||[]).length!==1+m.slides.length+Math.ceil(m.cited.length/4)+Number(m.furtherReading.length>0))
    errors.push("Unexpected nested slide sections: "+m.id);
 }
 const sample=fs.readFileSync(path.join(root,"index.html"),"utf8");

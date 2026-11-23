@@ -4,3 +4,11 @@
 @media(max-width:560px){.plots{grid-template-columns:minmax(0,1fr)}.viewport{height:320px}.lab-header nav{gap:12px;font-size:12px}.toolbar button{font-size:14px}.load-intro{padding:22px}.readouts{gap:10px}.u-legend{max-width:100%;white-space:normal}}
 
 @media(min-width:901px){.simulation{grid-column:1;grid-row:1}.controls{grid-column:2;grid-row:1/3}.experiment-grid>.plot-section{grid-column:1;grid-row:2;margin-top:0}.experiment-grid{row-gap:20px}}
+
+.controls>summary,.plot-section>summary{font-weight:650;color:#194e79;cursor:pointer;margin-bottom:.7rem}
+.in-lecture main{padding:0}.in-lecture .lab-header,.in-lecture .heading-row,.in-lecture .lede,.in-lecture footer,.in-lecture .teaching{display:none}
+.in-lecture .experiment-grid{display:flex;flex-direction:column;gap:.6rem}.in-lecture .viewport{height:clamp(250px,42vw,400px)}
+.in-lecture .controls,.in-lecture .plot-section{padding:.5rem .75rem;margin:0;border:1px solid var(--line);border-radius:5px}.in-lecture summary{margin:0}.in-lecture details[open]>summary{margin-bottom:.75rem}
+.viewport.perturbing{cursor:grabbing}
+
+.motion-hint{margin:.35rem 0;color:#415e78;font-size:.85rem}.motion-hint kbd{font:inherit;border:1px solid #b5cadc;border-radius:3px;padding:0 .25em}

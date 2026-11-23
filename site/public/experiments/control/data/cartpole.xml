@@ -1,0 +1,20 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option timestep="0.01"/>
+
+  <worldbody>
+    <body name="cart">
+      <joint name="slider" type="slide" axis="1 0 0"/>
+      <geom size="0.15 0.1 0.08" type="box" contype="0" conaffinity="0" mass="1"/>
+      <body name="pole">
+        <joint name="hinge" axis="0 1 0"/>
+        <geom size="0.025 0.4" pos="0 0 0.4" quat="0 1 0 0" type="capsule" contype="0" conaffinity="0" mass="0.2"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general joint="slider" ctrlrange="-20 20" ctrllimited="true"/>
+  </actuator>
+</mujoco>

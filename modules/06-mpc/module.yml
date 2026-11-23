@@ -1,0 +1,18 @@
+id: 06-mpc
+number: 6
+title: Model predictive control
+week: 3
+duration: 90
+practice: p05-predictive-control
+prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+outcomes:
+- Formulate a finite-horizon constrained controller.
+- Explain receding-horizon execution and feasibility.
+- Compare MPC with saturated LQR fairly.
+references:
+- mit-legged
+- cmu-index
+- mit-trajopt
+- g1-flip
+aliases:
+- 07-mpc

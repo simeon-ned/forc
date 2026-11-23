@@ -51,6 +51,12 @@ onmessage = async ({ data: message }) => {
       experiment.configure(message.settings); sequence++;
       send('event', { event: { time: experiment.data.time, kind: 'settings', settings: experiment.settings, sequence } });
     }
-    if (message.type === 'pulse' && experiment.pulse()) send('event', { event: experiment.events.at(-1) });
+    if (message.type === "mouse") {
+      experiment.mouseWrench.fill(0);
+      experiment.mouseWrench.set(message.vector, message.torque ? 3 : 0);
+      send("event", { event: { time: experiment.data.time, kind: "mouse", body: "base",
+        frame: "world", wrench: [...experiment.mouseWrench] } });
+    }
+    if (message.type === 'pulse' && experiment.pulse(message.direction)) send('event', { event: experiment.events.at(-1) });
   } catch (error) { pause(); send('error', { message: String(error.message || error) }); }
 };

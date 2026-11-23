@@ -19,11 +19,20 @@ def test_robot_lqr_stabilizes():
         assert r["closed_loop_spectral_radius"]<1
         assert r["final_error"]<r["initial_error"]*0.01
 
-def test_manipulator_controller_and_ik():
-    result,_=labs.manipulator(config("p03-manipulator"))
-    assert result["computed_torque"]["final_joint_error"]<1e-5
-    assert result["bias_pd"]["final_joint_error"]<1e-4
-    assert result["differential_ik"]["final_task_error"]<1e-5
+def test_manipulator_torque_tracking_and_redundancy():
+    result, _ = labs.manipulator(config("p03-manipulator"))
+    assert result["pd"]["final_joint_error"] > 0.1
+    assert result["gravity_pd"]["final_joint_error"] < 1e-4
+    assert result["computed_torque"]["rms_joint_error"] < result["gravity_pd"]["rms_joint_error"]
+    assert result["ur_pose"]["nullity"] == 0
+    assert result["ur_pose"]["final_position_m"] < 1e-4
+    assert result["ur_pose"]["final_rotation_rad"] < 1e-4
+    hold, secondary = result["panda_hold"], result["panda_posture"]
+    assert hold["joint_motion_rad"] < 1e-6
+    assert secondary["nullity"] == 1 and secondary["joint_motion_rad"] > 0.4
+    assert secondary["peak_position_m"] < 0.004 and secondary["peak_rotation_rad"] < 0.015
+    assert result["panda_unprojected"]["peak_position_m"] > 3*secondary["peak_position_m"]
+    assert secondary["saturation_fraction"] == 0
 
 def test_predictive_constraints_and_reproducibility():
     cfg=config("p05-predictive-control"); cfg.update(steps=12,horizon=10,samples=32)

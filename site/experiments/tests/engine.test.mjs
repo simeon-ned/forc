@@ -62,6 +62,10 @@ test('reset clears force history and reproduces a trajectory and force pulse', (
   const a = rollout(), b = rollout(); assert.deepEqual(a, b);
   assert.equal(a.filter(row => row[4] === 30).length, 50);
   assert.equal(a[50][4], 0); assert.equal(exp.events.length, 1);
+  reset(); exp.pulse(-1);
+  const pull = Array.from({ length: 51 }, () => exp.step()[4]);
+  assert.deepEqual(pull, [...Array(50).fill(-30), 0]);
+  assert.deepEqual(exp.events[0].force, [0, -30, 0]);
   reset(); assert.equal(exp.events.length, 0); assert.equal(exp.data.time, 0);
 });
 test('PD contact simulation stays finite through a 15-second recorded window', () => {

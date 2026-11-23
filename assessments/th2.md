@@ -1,6 +1,6 @@
 ## TH2: learning a control policy
 
-**Weight:** 25%. **Suggested release:** after Lecture 9. **Estimated effort:** 8–12 hours. Use Practices 5 and 6 as reference implementations, not as final results.
+**Weight:** 25%. **Suggested release:** after Lecture 9. **Estimated effort:** 8–12 hours. Use Practices 6 and 7 as reference implementations, not as final results.
 
 ### Question
 

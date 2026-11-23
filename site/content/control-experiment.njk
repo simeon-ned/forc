@@ -1,0 +1,56 @@
+---
+layout: course.njk
+title: Control experiments
+simulationWindow: true
+permalink: /experiments/control/
+---
+<nav id="experiment-list" aria-label="Experiments by lecture">
+<ul>
+<li>Practice 3 · Torque control · <a href="?task=ur5e">Follow a joint trajectory on the UR5e</a> and <a href="?task=panda">control the Franka posture</a></li>
+<li>Lecture 5 · LQR · <a href="?task=upright">Balance the upright cart-pole</a>, <a href="?task=hover">recover quadrotor hover</a>, and <a href="?task=stance">balance G1 on one leg</a></li>
+<li>Lecture 6 · MPC · <a href="?task=balance&amp;controller=MPC">Inspect fixed-support balance on G1</a></li>
+<li>Lecture 7 · Trajectory optimization · <a href="?task=cartpole">Compare swing-up plans</a> and <a href="?task=g1">track a G1 flip</a></li>
+<li>Lecture 11 · Reinforcement learning · <a href="?task=go2">Drive the Go2 joystick policy</a></li>
+<li>Lecture 12 · Controller evaluation · <a href="?task=balance">Compare G1 recovery strategies</a></li>
+</ul></nav>
+<div class="control-studio" hidden>
+<p id="question"></p>
+<section class="sim-window" aria-label="Simulation window">
+<div class="sim-bar" aria-label="Simulation tools">
+<details id="lab-settings" class="sim-tab"><summary>Controls</summary>
+<div class="sim-pane">
+<div id="inputs"></div>
+<fieldset id="disturbance" hidden><legend>External force</legend>
+<div id="force-level"></div>
+<button type="button" id="push">Push +x</button> <button type="button" id="pull">Pull −x</button>
+<p id="force-help"></p>
+</fieldset></div></details>
+<details class="sim-tab sim-plots"><summary>Plots</summary><div class="sim-pane">
+<div id="pose-readout" hidden><div>Position error · world x, y, z (m)<output id="position-error"></output></div><div>Rotation error · reference x, y, z (rad)<output id="rotation-error"></output></div>
+<div>Requested thrust · rotors 1–4 (N)<output id="requested-thrust"></output></div>
+<div>Applied thrust · rotors 1–4 (N)<output id="applied-thrust"></output></div></div>
+<canvas id="plot" width="780" height="130" aria-label="Time history of the displayed signals"></canvas>
+<p id="legend"></p>
+</div></details>
+{% include "sim-fullscreen.njk" %}
+</div>
+<div id="motion-stage" tabindex="0" aria-label="Experiment scene. Drag to orbit. Ctrl + right drag applies force. Ctrl + left drag applies torque. Space pauses or resumes.">
+<div id="robot-view" hidden></div>
+<p id="hover-view-message" hidden>Loading the 3D hover model…</p>
+<canvas id="scene" width="780" height="320" aria-label="Robot motion in horizontal and vertical coordinates"></canvas>
+<output id="force-value" aria-live="off" aria-label="Applied disturbance" hidden>0 N</output>
+</div>
+<p class="motion-hint">Drag to orbit · <kbd>Ctrl</kbd> + right drag to push · <kbd>Ctrl</kbd> + left drag to twist · <kbd>Space</kbd> to pause or resume</p>
+<div class="lab-controls"><button id="run" disabled>Run</button><button id="reset" disabled>Reset</button><span id="time"></span><span id="status" role="status">Loading…</span></div>
+<p id="signal" aria-live="off"></p>
+</section>
+
+</div>
+<script>
+if (window.parent !== window || new URLSearchParams(location.search).get('embed') === '1') document.body.classList.add('embedded-experiment');
+if (['ur5e','panda','upright','stance','hover','cartpole','g1','go2','balance'].includes(new URLSearchParams(location.search).get('task'))) {
+  document.getElementById('experiment-list').hidden = true;
+  document.querySelector('.control-studio').hidden = false;
+}
+</script>
+<script type="module" src="{{ '/demos/lab/control.js' | url }}"></script>

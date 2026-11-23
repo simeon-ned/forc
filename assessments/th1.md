@@ -1,6 +1,6 @@
 ## TH1: constrained quadrotor motion
 
-**Weight:** 25% of the course. **Suggested release:** after Lecture 6. **Prerequisites:** Practices 3 and 4. **Estimated effort:** 8–12 hours. The instructor sets the submission date.
+**Weight:** 25% of the course. **Suggested release:** during week 3. **Prerequisites:** Practices 3 and 4. **Estimated effort:** 8–12 hours. The instructor sets the submission date.
 
 ### Question
 

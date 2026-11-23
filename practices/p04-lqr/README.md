@@ -1,6 +1,6 @@
 ## Aim
 
-Build the same local stabilization pipeline for a hinge model and a quaternion model.
+Build the same local stabilization pipeline for the cart-pole and Menagerie Skydio X2. The X2 trim, rotor sites and 0–13 N thrust bounds come from its MJCF.
 
 **Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
 
@@ -11,6 +11,12 @@ Run from the repository root. See the [shared setup guide](../README.md) for uv,
 ~~~bash
 uv sync --locked --extra p04
 uv run --locked --extra p04 python practices/p04-lqr/run.py
+~~~
+
+For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+
+~~~bash
+uv run --locked --extra p04 --extra notebooks jupyter lab practices/p04-lqr/hover.ipynb
 ~~~
 
 With the course conda environment activated:
@@ -52,3 +58,16 @@ Implement finite-horizon time-varying LQR around a feasible reference. Compare w
 ## Reading
 
 [@mit-lqr] · [@cmu-index] · [@mujoco-api]
+
+## Six-degree-of-freedom hover and actuator limits
+
+[Open the practice notebook](hover.ipynb). Start from a coupled translation and rotation, vary the target heading, and verify a column of the tangent-space Jacobian.
+
+[Open the hover browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=hover).
+
+
+## Compare three equilibria
+
+Begin with the [upright cart-pole](https://simeon-ned.github.io/forc/experiments/control/?task=upright). Predict the first force from the four signed state errors and the gain given in lecture 5. Follow the pole angle and cart displacement separately. In the hover notebook, identify which part of that feedback calculation changes when the configuration contains a quaternion.
+
+Finish with [G1 single-leg balance](https://simeon-ned.github.io/forc/experiments/control/?task=stance). Compare the center-of-mass excursion after the standard 15 N pulse with the excursion after a pulse of your choice. Record the minimum clearance of the raised foot. Explain why the gain was computed with the left foot already loaded.

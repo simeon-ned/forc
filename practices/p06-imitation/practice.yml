@@ -1,8 +1,13 @@
-id: "p06-imitation"
-title: "6. Behavior cloning and DAgger"
+id: p06-imitation
+title: 6. Behavior cloning and DAgger
 week: 5
 duration: 120
-references: ["mit-manipulation","cmu-control"]
-entrypoint: "run.py"
-config: "config.yml"
-aliases: ["p05-imitation"]
+references:
+- mit-manipulation
+- cmu-control
+entrypoint: run.py
+config: config.yml
+aliases:
+- p05-imitation
+notebooks:
+- imitation.ipynb

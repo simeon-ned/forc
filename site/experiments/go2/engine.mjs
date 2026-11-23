@@ -58,14 +58,15 @@ export class Experiment {
     this.nominal = this.joints.map(j => this.data.qpos[j.q]);
     this.steps = 0;
     this.pulseRemaining = 0;
+    this.mouseWrench = new Float64Array(6);
     this.events = [];
     this.mj.mj_forward(this.model, this.data);
   }
-  pulse() {
-    // A reproducible 30 N world +y force at the base COM for 0.1 simulated seconds.
+  pulse(direction = 1) {
     if (this.pulseRemaining) return false;
+    this.pulseForce = direction < 0 ? -30 : 30;
     this.pulseRemaining = 50;
-    this.events.push({ time: this.data.time, kind: 'force', body: 'base', frame: 'world', force: [0, 30, 0], duration: 0.1 });
+    this.events.push({ time: this.data.time, kind: 'force', body: 'base', frame: 'world', force: [0, this.pulseForce, 0], duration: 0.1 });
     return true;
   }
   step() {
@@ -77,7 +78,8 @@ export class Experiment {
       d.ctrl[i] = clamp(this.requested[i], j.low, j.high);
     }
     d.xfrc_applied.fill(0);
-    if (this.pulseRemaining > 0) d.xfrc_applied[6 * this.base + 1] = 30;
+    d.xfrc_applied.set(this.mouseWrench, 6 * this.base);
+    if (this.pulseRemaining > 0) d.xfrc_applied[6 * this.base + 1] += this.pulseForce;
     // Sample state, input and contact from ONE consistent pre-integration instant.
     mj.mj_forward(m, d);
     let normalForce = 0;

@@ -14,19 +14,22 @@ dependencies = ["numpy>=2.0,<3", "PyYAML>=6.0,<7"]
 
 [project.optional-dependencies]
 # Features are shared by the practice profiles below.
-sim = ["mujoco==3.13.0"]
+sim = ["mujoco==3.13.0", "mujoco-menagerie==2026.9.0"]
 control = ["scipy>=1.14,<2"]
 notebooks = [
     "ipykernel>=6",
     "jupyterlab>=4",
     "matplotlib>=3.9,<4",
     "mediapy>=1.2,<2",
-    "mujoco-menagerie==2026.9.0",
     "forc[sim]",
 ]
 p01 = ["forc[notebooks]"]
 p02 = ["forc[notebooks,control]"]
-p03 = ["forc[notebooks]"]
+p03 = [
+    "anywidget>=0.9.18,<1",
+    "forc[notebooks]",
+    "pillow>=10",
+]
 p04 = ["forc[sim,control]"]
 p05 = ["forc[control]"]
 p06 = []

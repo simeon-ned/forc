@@ -1,0 +1,20 @@
+id: 05-lqr
+number: 5
+title: Linear quadratic regulation and optimal feedback
+week: 3
+duration: 90
+practice: p04-lqr
+prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+outcomes:
+- Formulate a regulation problem as optimal control with a specified cost.
+- Construct local state errors for ordinary coordinates and quaternion poses.
+- Connect Bellman’s cost-to-go with the minimizing feedback action and Riccati recursion.
+- Interpret a gain column and tune state and effort weights using paired rollouts.
+- Distinguish local regulation from trajectory optimization.
+references:
+- cmu-index
+- mit-lqr
+- mit-trajopt
+- mit-legged
+aliases:
+- 06-lqr-trajopt

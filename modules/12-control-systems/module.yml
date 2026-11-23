@@ -1,9 +1,20 @@
-id: "12-control-systems"
+id: 12-control-systems
 number: 12
-title: "Control stacks, locomotion, and the course project"
-week: 7
+title: Control architectures and controller evaluation
+week: 6
 duration: 90
-practice: "p08-project"
-prerequisites: "Linear algebra, ODEs, and earlier lectures in this sequence."
-outcomes: ["Explain a layered robot-control architecture.","Identify contact, estimation, and timing assumptions.","Design a reproducible comparison with defensible conclusions."]
-references: ["mit-underactuated","mit-manipulation","mujoco-mjx"]
+practice: p08-project
+prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+outcomes:
+- Explain a layered robot-control architecture.
+- Identify contact, estimation, and timing assumptions.
+- Design a reproducible comparison with defensible conclusions.
+references:
+- lynch-park
+- mit-legged
+- mit-underactuated
+- mit-manipulation
+- mujoco-mjx
+- go2-ppo
+- fall-manipulation
+aliases: []

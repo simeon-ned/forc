@@ -1,8 +1,10 @@
-id: "p03-manipulator"
-title: "3. Manipulator control and linearization"
+id: p03-manipulator
+title: 3. Manipulator torque and task-space control
 week: 2
 duration: 120
-references: ["mit-pick","mit-multibody","mujoco-api"]
-entrypoint: "run.py"
-config: "config.yml"
-aliases: ["p02-manipulator"]
+references: [siciliano, lynch-park, mujoco-api]
+entrypoint: run.py
+config: config.yml
+notebooks: [torque_control.ipynb]
+custom_page: true
+aliases: [p02-manipulator]

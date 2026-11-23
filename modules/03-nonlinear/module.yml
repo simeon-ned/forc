@@ -1,0 +1,14 @@
+id: 03-nonlinear
+number: 3
+title: Nonlinear systems and local linearization
+week: 2
+duration: 90
+practice: p02-control-basics
+prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+outcomes:
+- Identify equilibria and interpret a phase portrait.
+- Compare a nonlinear rollout with a local prediction.
+references:
+- mit-underactuated
+- slotine
+aliases: []

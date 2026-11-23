@@ -1,13 +1,3 @@
-# Take-home 2 — Learning-based control
+# Learning a control policy
 
-**Released:** with topic 5 · **Suggested due:** after topic 6 or with the project
-
-## Covers
-
-Behavior cloning, DAgger, reinforcement learning.
-
-## Intent
-
-Imitation and RL on a provided control task; analyze failure modes (distribution shift, reward design, etc.).
-
-Stub — assignment materials will land here. See the [Syllabus](../../site/content/syllabus.md) assessment section.
+Follow the [TH2 assignment and rubric](../../assessments/th2.md). The [imitation notebook](../../practices/p06-imitation/imitation.ipynb) provides the dataset and expert-query comparison. The [RL notebook](../../practices/p07-reinforcement-learning/learning.ipynb) connects a small trainable policy with the full Go2 evaluation.

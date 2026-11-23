@@ -1,6 +1,6 @@
 ## Aim
 
-Compare explicit constraints and sampling on a shared vertical-flight model.
+Use the vertical-flight model to compare MPC and sampling. For the trajectory optimization lecture, start with the swing-up notebook below. Solve the same maneuver with collocation and iLQR, then inspect how the G1 tracker follows a supplied flip.
 
 **Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
 
@@ -11,6 +11,12 @@ Run from the repository root. See the [shared setup guide](../README.md) for uv,
 ~~~bash
 uv sync --locked --extra p05
 uv run --locked --extra p05 python practices/p05-predictive-control/run.py
+~~~
+
+For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+
+~~~bash
+uv run --locked --extra p05 --extra notebooks jupyter lab practices/p05-predictive-control/swingup.ipynb
 ~~~
 
 With the course conda environment activated:
@@ -52,3 +58,21 @@ Use Practice 4's full vehicle in TH1. A general-purpose SLSQP solve teaches form
 ## Reading
 
 [@mit-trajopt] · [@cmu-index] · [@mujoco-mjx]
+
+## Constraints, sampling, and support
+
+[Open the practice notebook](predictive.ipynb).
+
+## One swing-up with collocation and iLQR
+
+[Open the practice notebook](swingup.ipynb).
+
+[Open the cartpole browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=cartpole).
+
+## Where does the G1 flip tracker need control authority?
+
+[Open the practice notebook](g1_flip.ipynb).
+
+[Open the g1 browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=g1).
+
+[Run the full-quadrotor TH1 rehearsal](flight.ipynb). Change the horizon or impulse and measure both tracking error and rotor saturation.

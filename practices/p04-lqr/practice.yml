@@ -1,8 +1,14 @@
-id: "p04-lqr"
-title: "4. Cart-pole and quadrotor LQR"
+id: p04-lqr
+title: 4. Cart-pole and quadrotor LQR
 week: 3
 duration: 120
-references: ["mit-lqr","cmu-index","mujoco-api"]
-entrypoint: "run.py"
-config: "config.yml"
-aliases: ["p03-lqr"]
+references:
+- mit-lqr
+- cmu-index
+- mujoco-api
+entrypoint: run.py
+config: config.yml
+aliases:
+- p03-lqr
+notebooks:
+- hover.ipynb

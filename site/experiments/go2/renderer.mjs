@@ -1,3 +1,4 @@
+import { lightStudio } from '../studio.mjs';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
@@ -7,10 +8,7 @@ export class RobotView {
     this.dirty = true;
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    this.renderer.setClearColor(0xf0f4f7);
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.domElement.setAttribute('aria-label', 'Interactive Go2 model: drag to orbit, scroll to zoom');
+    this.renderer.domElement.setAttribute('aria-label', 'Drag to orbit. Ctrl + right drag applies force. Ctrl + left drag applies torque.');
     this.renderer.domElement.setAttribute('role', 'img');
     host.append(this.renderer.domElement);
     this.scene = new THREE.Scene();
@@ -22,15 +20,7 @@ export class RobotView {
     this.controls.minDistance = 0.35;
     this.controls.maxPolarAngle = Math.PI * 0.49;
     this.home();
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7280, 2.8));
-    const light = new THREE.DirectionalLight(0xffffff, 3);
-    light.position.set(2, -3, 5); light.castShadow = true;
-    light.shadow.mapSize.set(1024, 1024); light.shadow.camera.left = -2; light.shadow.camera.right = 2;
-    light.shadow.camera.top = 2; light.shadow.camera.bottom = -2; light.shadow.bias = -0.0005;
-    this.scene.add(light);
-    const grid = new THREE.GridHelper(8, 40, 0xa0afbd, 0xd1dbe3);
-    grid.rotateX(Math.PI / 2); grid.position.z = 0.001;
-    this.scene.add(grid);
+    this.releaseStudio = lightStudio(this.scene, this.renderer);
     this.geoms = [];
     this.geometries = new Set();
     this.materials = new Set();
@@ -58,6 +48,7 @@ export class RobotView {
       meshGeometries.set(Number(id), geometry); this.geometries.add(geometry);
     }
     for (const g of description.geoms) {
+      if (g.type === 0) continue; // The studio supplies the visible floor.
       let geometry;
       const [x, y, z] = g.size;
       switch (g.type) {
@@ -100,6 +91,6 @@ export class RobotView {
     this.renderer.setAnimationLoop(null); this.resize.disconnect(); this.controls.dispose();
     for (const geometry of this.geometries) geometry.dispose();
     for (const material of this.materials) material.dispose();
-    this.renderer.dispose(); this.renderer.domElement.remove();
+    this.releaseStudio(); this.renderer.dispose(); this.renderer.domElement.remove();
   }
 }

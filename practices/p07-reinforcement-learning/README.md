@@ -13,6 +13,12 @@ uv sync --locked --extra p07
 uv run --locked --extra p07 python practices/p07-reinforcement-learning/run.py
 ~~~
 
+For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+
+~~~bash
+uv run --locked --extra p07 --extra notebooks jupyter lab practices/p07-reinforcement-learning/learning.ipynb
+~~~
+
 With the course conda environment activated:
 
 ~~~bash
@@ -52,3 +58,9 @@ Replace the finite-state task with a continuous pendulum and document what chang
 ## Reading
 
 [@cmu-control] · [@mit-underactuated]
+
+## From a Bellman update to a Go2 joystick command
+
+[Open the practice notebook](learning.ipynb).
+
+[Open the go2 browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=go2).

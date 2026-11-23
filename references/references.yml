@@ -166,3 +166,81 @@ mujoco-menagerie:
   url: "https://github.com/google-deepmind/mujoco_menagerie"
   use: "UR5e, Unitree G1, and Unitree Go2 descriptions, assets, model notes, and licenses."
   accessed: "2026-11-06"
+spong:
+  short: Spong, Hutchinson & Vidyasagar
+  title: Robot Modeling and Control, second edition
+  author: Mark Spong, Seth Hutchinson, M. Vidyasagar
+  url: https://www.wiley.com/en-us/robot-modeling-and-control-2nd-edition-p-9781119523994
+  use: Chapters 6 and 8–9 connect the mechanical equation to feedback and computed torque.
+siciliano:
+  short: Siciliano et al.
+  title: "Robotics: Modelling, Planning and Control"
+  author: Bruno Siciliano, Lorenzo Sciavicco, Luigi Villani, Giuseppe Oriolo
+  url: https://doi.org/10.1007/978-1-84628-642-1
+  use: Chapters 7–8 develop manipulator dynamics and joint tracking.
+lynch-park:
+  short: Lynch & Park
+  title: "Modern Robotics: Mechanics, Planning, and Control"
+  author: Kevin Lynch and Frank Park
+  url: https://modernrobotics.northwestern.edu/
+  use: Chapters 8 and 11 connect inverse dynamics to trajectory tracking.
+slotine:
+  short: Slotine & Li
+  title: Applied Nonlinear Control
+  author: Jean-Jacques Slotine and Weiping Li
+  url: https://web.mit.edu/nsl/www/
+  use: Phase planes, Lyapunov analysis, feedback linearization, sliding and adaptive control.
+g1-flip:
+  short: G1 iLQR tracking
+  title: Receding-horizon tracking of a retargeted motion
+  author: Kevin Zakka
+  url: https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/examples/g1_flip.py
+  use: Compare the supplied motion with the controls optimized over each window.
+go2-ppo:
+  short: Joystick PPO
+  title: Command-conditioned locomotion with parallel MuJoCo rollouts
+  author: Kevin Zakka
+  url: https://github.com/kevinzakka/mjbatch/blob/4cba7799b0e5265cdb96f6d520a491ace4dad9ae/examples/go1_joystick.py
+  use: The practice adapts the Go1 task and trains a new actor on Go2.
+cs285:
+  short: Berkeley CS 285
+  title: Deep Reinforcement Learning
+  author: Sergey Levine and course staff
+  url: https://rail.eecs.berkeley.edu/deeprlcourse-fa22/
+  use: Read the imitation learning and policy gradient lectures.
+cs237b:
+  short: Stanford CS 237B
+  title: Principles of Robot Autonomy II
+  author: Stanford course staff
+  url: https://web.stanford.edu/class/cs237b/
+  use: Connect imitation learning and autonomous robot behavior.
+fall-manipulation:
+  short: MIT Robotic Manipulation
+  title: Fall 2026 syllabus
+  author: Russ Tedrake and course staff
+  url: https://manipulation.csail.mit.edu/Fall2026/schedule.html
+  use: Follow the public manipulation notes for robot examples.
+mit-legged:
+  short: Tedrake, Highly-articulated Legged Robots
+  title: Highly-articulated Legged Robots
+  author: Russ Tedrake
+  url: https://underactuated.mit.edu/humanoids.html
+  use: Read the derivation of the linear inverted pendulum and the role of contact in momentum balance.
+mit-visuomotor:
+  short: MIT visuomotor policies lecture
+  title: Visuomotor policies, Robotic Manipulation (Fall 2025)
+  author: MIT Robotic Manipulation course staff
+  url: https://manipulation.csail.mit.edu/Fall2025/lec/fall25-lec20.pdf
+  use: Compare observation and action representation in supervised visuomotor learning.
+ppo-paper:
+  short: Schulman et al., PPO
+  title: Proximal Policy Optimization Algorithms
+  author: John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, Oleg Klimov
+  url: https://arxiv.org/abs/1707.06347
+  use: Read section 3 and inspect how the clipped objective depends on the sign of the advantage.
+mit-manipulation-rl:
+  short: MIT manipulation RL
+  title: Reinforcement Learning, Robotic Manipulation
+  author: Russ Tedrake
+  url: https://manipulation.csail.mit.edu/rl.html
+  use: Connect policy gradients and PPO to a continuous-action box flip-up task.

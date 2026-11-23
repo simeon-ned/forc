@@ -1,13 +1,3 @@
-# Take-home 1 — Optimal control
+# Constrained quadrotor motion
 
-**Released:** with topic 3 / LQR · **Suggested due:** after topic 4
-
-## Covers
-
-Trajectory optimization, **constrained MPC** on a **quadrotor**; optional MPPI.
-
-## Intent
-
-Plan and control a quadrotor with traj opt + MPC; show why constraints beat unconstrained LQR (same plant as the week-3 in-class quadrotor LQR lab).
-
-Stub — assignment materials will land here. See the [Syllabus](../../site/content/syllabus.md) assessment section.
+Follow the [TH1 assignment and rubric](../../assessments/th1.md). Start with [quadrotor hover](../../practices/p04-lqr/hover.ipynb) and the [bounded flight rehearsal](../../practices/p05-predictive-control/flight.ipynb). Save the model, initial state, actuator limits and timestep with each trial.

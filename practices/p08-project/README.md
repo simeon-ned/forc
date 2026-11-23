@@ -13,6 +13,12 @@ uv sync --locked --extra p08
 uv run --locked --extra p08 python practices/p08-project/run.py
 ~~~
 
+For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+
+~~~bash
+uv run --locked --extra p08 --extra notebooks jupyter lab practices/p08-project/project.ipynb
+~~~
+
 With the course conda environment activated:
 
 ~~~bash
@@ -52,3 +58,9 @@ Use a contact-rich robot only after a small CPU experiment runs reliably. Simula
 ## Reading
 
 [@mit-underactuated] · [@mit-manipulation]
+
+## A paired push-recovery experiment
+
+[Open the practice notebook](project.ipynb).
+
+[Open the balance browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=balance).

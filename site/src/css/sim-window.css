@@ -1,0 +1,51 @@
+.sim-window {
+  position: relative; container-type:inline-size; isolation: isolate; overflow: hidden; box-sizing: border-box;
+  border: 1px solid #acbfd0; border-radius: 8px; background: #f6f9fc; color: #172c46;
+}
+.sim-bar {
+  display: flex; align-items: center; gap: .4rem; padding: .4rem .55rem;
+  background: #19354d; color: white; font: 600 14px/1.25 system-ui,sans-serif;
+}
+.sim-window .sim-bar .sim-tab, .control-studio .sim-bar #lab-settings {
+  display: block; margin: 0; padding: 0; border: 0; background: transparent;
+}
+.sim-window .sim-bar #lab-settings > summary, .sim-window .sim-bar .sim-tab > summary, .sim-window .sim-bar .sim-fullscreen {
+  display: block; list-style: none; box-sizing: border-box; margin: 0; min-height: 32px;
+  padding: .42rem .65rem; font: inherit; cursor: pointer; color: #fff;
+  background: #254760; border: 1px solid #69849b; border-radius: 4px;
+}
+.sim-bar .sim-tab > summary::-webkit-details-marker {display:none}
+.sim-bar .sim-tab > summary::after {content:"▾"; margin-left:.5em}
+.sim-bar .sim-tab[open] > summary::after {content:"▴"}
+.sim-window .sim-bar #lab-settings[open] > summary, .sim-window .sim-bar .sim-tab[open] > summary {color:#163950;background:#e1edf6}
+.sim-bar .sim-fullscreen {margin-left:auto!important}
+.sim-bar :focus-visible {outline:3px solid #f4ba73;outline-offset:1px}
+.sim-pane {
+  position:absolute; z-index:3; top:3rem; left:.5rem; width:min(320px,calc(100% - 1rem));
+  max-height:calc(clamp(295px,43vw,490px) - 1rem); overflow:auto; overscroll-behavior:contain; box-sizing:border-box;
+  padding:.8rem; border:1px solid #a9c0d2; border-radius:5px; background:#fafcff;
+  box-shadow:0 5px 18px #102f4933; color:#183549; font:14px/1.45 system-ui,sans-serif;
+}
+.sim-window .sim-pane.controls {margin:0; border:1px solid #a9c0d2; padding:.8rem}
+.sim-plots .sim-pane {left:auto;right:.5rem;width:min(53%,620px)}
+.sim-pane .plots {display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+.sim-pane #plot {margin:.35rem 0}
+.sim-pane p:last-child {margin-bottom:0}
+.sim-window .viewport, .sim-window #motion-stage {
+  height:clamp(295px,43vw,490px); width:100%; position:relative; border:0; border-radius:0;
+}
+.control-studio .sim-window #robot-view,.control-studio .sim-window #scene,.control-studio .sim-window #hover-view-message {
+  height:100%;width:100%;margin:0;aspect-ratio:auto;border-radius:0;
+}
+.sim-window > :is(.toolbar,.readouts,.status-row,.motion-hint,.lab-controls,#signal,#status,#mouse-load) {
+  margin:.35rem .65rem; overflow-wrap:anywhere;
+}
+.sim-window:fullscreen,.sim-window.sim-expanded {
+  width:100%;max-width:none;height:100%;border:0;border-radius:0;
+  display:flex;flex-direction:column;background:#eff5fa;
+}
+.sim-window.sim-expanded {position:fixed;inset:0;z-index:2147483647}
+.sim-window:is(:fullscreen,.sim-expanded) :is(.viewport,#motion-stage) {flex:1;min-height:0;height:auto}
+.sim-window:is(:fullscreen,.sim-expanded) .sim-pane {max-height:calc(100% - 4rem)}
+@container(max-width:719px){.sim-plots .sim-pane{width:calc(100% - 1rem)}}
+

@@ -10,7 +10,7 @@ Each weekly practice reserves about two hours. Students first reproduce the work
 
 ## Lecture 01 before practice 01
 
-Start with [the modeling notes](modules/01-modeling/notes.md) and [their slides](modules/01-modeling/slides.md). They preserve the legacy `01_modeling` progression and its eight original figures. Suggested allocation for 90 minutes:
+Start with [the modeling chapter](modules/01-modeling/notes.md) in reading or presentation mode. They preserve the legacy `01_modeling` progression and its eight original figures. Suggested allocation for 90 minutes:
 
 - **0–15 min:** robotic system, dynamical systems, and mathematical models (sections 1–3).
 - **15–30 min:** ODEs, state space, linear systems, and the mass–spring–damper (4–6).
@@ -47,3 +47,17 @@ Optional backend checks are documented separately and must be reported honestly 
 ## Control-basics practice
 
 Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up. Practice IDs and install profiles run from p01 to p08; former practice URLs redirect to their new numbers.
+
+## Seven-week teaching edition
+
+Follow the site syllabus for the current lecture order. Weeks 1–4 follow the seven archived lectures, then add MPPI. Teach collocation and iLQR on the same cart-pole task and use the supplied G1 replay for transfer. Weeks 5–6 cover BC, DAgger and RL. Week 7 reserves two guest slots and the project exam. Select the core P02 cells before the P03 arm practice.
+
+Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. A slides.md file points to the rendered deck. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
+
+## Teaching with the worked figures
+
+In the lecture page, **Discuss** gives a question and an answer to use when interpreting a figure. In presentation mode the same text appears in Reveal's speaker view (press **S**). Give students a moment to predict the sign, timing, or failure before explaining the trace. For example, pause L05 when pitch first passes through zero. In L07, ask whether an accurate collocation solution will stay inside the rail during open-loop replay.
+
+The per-lecture reading questions are on the [source map](site/content/sources.md). To regenerate the analytical plots and figures from saved experiments, use `python scripts/lecture_case_figures.py` in the course environment. The three-robot and G1 flip renders use the P01 environment and its cached assets with `MUJOCO_GL=egl python scripts/lecture_robot_plate.py`.
+
+The robot scenes share a blue adaptation of mjbatch’s studio in `src/forc/studio.xml`. Prefetch the four Menagerie packages listed in the setup guide before an offline class. Run `python scripts/export_robot_meshes.py` to regenerate the browser meshes. The existing preset and legged exporters regenerate dynamics, trajectories and policy data separately.

@@ -1,0 +1,16 @@
+id: 07-trajectory-optimization
+number: 7
+title: 'Trajectory optimization: collocation and iLQR'
+week: 4
+duration: 90
+practice: p05-predictive-control
+prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+outcomes:
+- Formulate a finite-horizon maneuver.
+- Explain how collocation and iLQR construct a trajectory.
+- Check the trajectory in simulation and inspect constraint violations.
+references:
+- mit-trajopt
+- cmu-index
+- g1-flip
+aliases: []

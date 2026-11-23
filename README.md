@@ -18,7 +18,7 @@ For a smaller install, use `uv sync --locked --extra p01` (or `p02` through `p08
 
 ## Current material
 
-- [modules/](modules/): module.yml, notes.md, and slides.md per lecture.
+- [modules/](modules/): module metadata and shared web/presentation sources.
 - [practices/](practices/): current labs use p01- through p08- directory names, each with YAML metadata and a runnable notebook or reference program.
 - [src/forc/](src/forc/): local Python models, numerical utilities, and reference experiments.
 - [assessments/](assessments/): two take-homes and the project, with rubrics.
@@ -39,3 +39,9 @@ Production uses `/forc/` by default, so the public title page is https://simeon-
 Historical source notes and notebooks remain under `_legacy/content/`; obsolete Jekyll, Quarto, and standalone lecture-site bundles have been removed. Current teaching content is authored in `modules/` and rendered by Eleventy. The [syllabus](site/content/syllabus.md) is the current 12-lecture schedule.
 
 This is a teaching draft with original explanations and links to the requested CMU/MIT sources. It is not a video transcript or a peer-reviewed release. New material retains the repository's [Apache-2.0 license](LICENSE); linked external material retains its own licensing.
+
+## Seven-week teaching sequence
+
+The first seven lectures follow the archived sequence through trajectory optimization. Week 4 treats both collocation and iLQR and introduces MPPI. Weeks 5–6 cover BC, DAgger and RL. Week 7 is reserved for guests and the project exam. See the [calendar](site/content/syllabus.md), [guided self-study](site/content/self-study.md), and [legged practice instructions](practices/legged/README.md).
+
+With the local site running, open [Control experiments](http://localhost:8080/experiments/control/) for quadrotor hover, cart-pole swing-up, live Go2 joystick inference and G1 tracking/recovery replays. Practice notebooks use the same model parameters and exported policy. Publishable lecture content is in notes.md; marked excerpts also generate the slide deck linked at the top of each lecture.

@@ -23,6 +23,6 @@ uv run --locked --extra all python scripts/run_practices.py
 
 [TH1: constrained quadrotor motion]({{ '/assessments/th1/' | url }}) extends the full quadrotor LQR model with trajectory optimization and MPC. [TH2: learning]({{ '/assessments/th2/' | url }}) compares imitation and reward-based control. The [final project]({{ '/assessments/project/' | url }}) requires a bounded new question and reproducible evidence.
 
-## Earlier notebooks
+## Legged practice extensions
 
-The older UR5e, IIWA, and Go1 notebooks remain in the repository. They are historical supplements and may use different dependencies or conventions. The current p01- through p08- practices and the MuJoCo notation contract define this edition's tested baseline.
+The G1 and Go2 notebooks include saved results for class. The [reproduction environment]({{ '/legged-setup/' | url }}) provides training, replanning, and held-out evaluation. [Open the live and recorded experiments]({{ '/experiments/control/' | url }}).
