@@ -23,7 +23,7 @@ $('lesson-link').href = controlLesson ? '?lesson=models' : '?lesson=control';
 $('lesson-link').textContent = controlLesson ? 'Open the modeling experiment' : 'Open the feedback experiment';
 $('model-source').href = `https://github.com/google-deepmind/mujoco_menagerie/tree/${manifest.revision}/unitree_go2`;
 $('model-license').href = manifest.licenseUrl;
-$('download-size').textContent = `${(manifest.files.reduce((sum, f) => sum + f.bytes, 0) / 1e6).toFixed(1)} MB of robot assets, downloaded once and cached when storage is available.`;
+$('download-size').textContent = 'The Go2 model downloads from this site on first use and is cached when browser storage is available.';
 $('kp').value = settings.kp; $('kd').value = settings.kd; $('lift').value = settings.lift;
 function post(type, extra = {}) { worker?.postMessage({ type, ...extra }); }
 function status(text, error = false) { $('status').textContent = text; $('status').classList.toggle('error', error); }

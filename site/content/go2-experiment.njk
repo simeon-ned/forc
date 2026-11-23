@@ -72,6 +72,7 @@ permalink: /experiments/go2/
 </main>
 <noscript><p>This experiment requires JavaScript. The lecture text and Python practice remain available through the course links above.</p></noscript>
 
-<script type="module" src="{{ '/demos/lab/main.js' | url }}"></script>
+{% set viewerEntry = "/demos/lab/main.js" %}
+{% include "sim-entry.njk" %}
 </body>
 </html>

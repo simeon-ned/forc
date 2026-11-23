@@ -3,8 +3,7 @@ import { HoverCoordinates } from "./hover.mjs";
 import { bindPerturbation } from "../perturbation.mjs";
 import { visiblePlayback } from "../playback.mjs";
 import { MotionView, loadVisual, freeVisual } from "./view.mjs";
-import loadMuJoCo from "@mujoco/mujoco";
-import wasm from "@mujoco/mujoco/mujoco.wasm";
+import { getMujoco } from "../mujoco.mjs";
 
 const $ = (id) => document.getElementById(id);
 const views = {
@@ -60,8 +59,7 @@ const recorded = mode === "g1" || mode === "balance";
 const forceAxis = mode === "balance" || mode === "stance" ? 1 : 0;
 let branch = false, samples, branchSteps;
 let view;
-let mjPromise,
-  mj,
+let mj,
   m,
   d,
   data,
@@ -300,7 +298,7 @@ async function load() {
   stanceDelta?.delete();
   d?.delete();
   m?.delete();
-  m = d = null;
+  m = d = armControl = hover = stanceDelta = null;
   $("question").textContent = views[mode][0];
   $("legend").textContent = views[mode][1];
   $("status").textContent = "Loading…";
@@ -316,9 +314,7 @@ async function load() {
     file((isArm ? mode : files[mode]) + ".json"),
     file((isArm ? mode : { upright: "cartpole", stance: "g1-balance-live", hover: "quadrotor", cartpole: "cartpole", go2: "go2",
            g1: "g1-flip-live", balance: "g1-balance-live" }[mode]) + ".xml", "text"),
-    (mjPromise ??= loadMuJoCo({
-      locateFile: path => path.endsWith(".wasm") ? new URL(wasm, import.meta.url).href : path,
-    })),
+    getMujoco(),
     recorded ? Promise.all((mode === "g1" ? ["g1-flip"] : ["g1-balance-MPC", "g1-balance-PPO"])
       .map(async name => new Float32Array(await file(name + ".bin", "arrayBuffer")))) : null,
   ]);
@@ -345,6 +341,7 @@ async function load() {
     $("robot-view").hidden = true;
     schematic = mode !== "hover";
     if (mode === "hover") $("hover-view-message").textContent = "3D view unavailable. The live pose and thrust readings are below.";
+    $("retry").hidden = false;
     console.warn("Could not load the 3D view:", error);
   }
   if (isArm) armControl = new ArmControl(mj, m, data, mode);
@@ -770,6 +767,7 @@ function animate(now) {
   if (stepped) draw();
   if (running) animation = requestAnimationFrame(animate);
 }
+let requested = false;
 const playback = visiblePlayback($("motion-stage"), active => {
   if (!active) { pause(); return; }
   running = true;
@@ -777,12 +775,21 @@ const playback = visiblePlayback($("motion-stage"), active => {
   accumulated = 0;
   lastTime = performance.now();
   animation = requestAnimationFrame(animate);
+}, () => {
+  if (window.parent !== window && !requested && Object.hasOwn(views, mode)) {
+    requested = true;
+    initialize();
+  }
 });
 run.onclick = playback.toggle;
 reset.onclick = restart;
 function initialize() {
+  $("retry").hidden = true;
+  playback.ready(false);
   load().catch((e) => {
-    $("status").textContent = e.message;
+    $("status").textContent = "Could not start the simulation. " + e.message;
+    $("retry").hidden = false;
   });
 }
-if (Object.hasOwn(views, mode)) initialize();
+$("retry").onclick = initialize;
+if (Object.hasOwn(views, mode) && window.parent === window) initialize();

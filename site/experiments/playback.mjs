@@ -30,6 +30,8 @@ export function visiblePlayback(stage, setRunning, onVisible, autoplay = true) {
     readVisibility();
   }, {threshold: [0, 0.001]});
   observer.observe(stage);
+  // A lazy iframe can finish importing its viewer after the parent has measured it.
+  queueMicrotask(readVisibility);
   document.addEventListener("visibilitychange", sync);
   document.addEventListener("keydown", event => {
     if (event.code !== "Space" || event.altKey || event.ctrlKey || event.metaKey ||

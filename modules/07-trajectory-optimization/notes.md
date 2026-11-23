@@ -12,7 +12,7 @@ Given initial state $x_0$, dynamics $f$ and constraints, choose an input history
 
 ## Direct collocation
 
-Choose both states and forces at the knots. For interval length $h$, the trapezoidal defect is
+One way to describe a maneuver is to give the optimizer a candidate path that it can reshape. In direct collocation it chooses both states and forces at the knots. For interval length $h$, the trapezoidal defect is
 $$d_k=x_{k+1}-x_k-\tfrac h2[f(x_k,u_k)+f(x_{k+1},u_{k+1})].$$
 Set every defect to zero and impose state and input bounds at the knots. The solver can move a state knot directly even when its first guess violates dynamics. Inspect the maximum defect and simulate the interpolated commands on a finer grid. A tiny defect at the knots and a visible open-loop replay error can coexist.
 
@@ -44,7 +44,7 @@ With piecewise linear input, take $u_c=(u_k+u_{k+1})/2$. Equating the interpolan
 
 ## Iterative LQR
 
-Start with a nominal input sequence. Roll out the nonlinear plant. Around each state and input, approximate the transition by a linear map and cost by a quadratic. A backward Riccati sweep gives a feedforward correction $k_t$ and a feedback gain $K_t$. Test the updated input $u'_t=u_t+\alpha k_t+K_t(x'_t-x_t)$ in a new nonlinear rollout. Shorten the step if the cost grows. Accept an improving rollout and repeat. Plot cost against accepted iteration and inspect the actual force on each sweep.
+In collocation the solver can move a knot state and then repair the dynamics defect. In iLQR it changes the inputs and obtains every state by rolling out the nonlinear plant. Start with a nominal input sequence and simulate it forward. Around each state and input, approximate the transition by a linear map and cost by a quadratic. A backward Riccati sweep gives a feedforward correction $k_t$ and a feedback gain $K_t$. Test the updated input $u'_t=u_t+\alpha k_t+K_t(x'_t-x_t)$ in a new nonlinear rollout. Shorten the step if the cost grows. Accept an improving rollout and repeat. Plot cost against accepted iteration and inspect the actual force on each sweep.
 
 <!-- end present -->
 
@@ -125,7 +125,7 @@ Switch between collocation and iLQR. Replay each plan once undisturbed, then app
 
 ## Apply the idea to legs
 
-For a trot, draw the two diagonal stance pairs. A force variable at a swinging foot must be zero; a stance foot can push on the ground within friction and normal-force limits. For a humanoid step, unloading one foot shrinks the support region. A supplied contact schedule fixes which constraints apply in each phase. In the G1 flip lab the motion reference is supplied and contacts arise in the simulation. Inspect one second of predicted motion, commit the first fifth, and move the window. [G1 tracking practice](../../practices/p05-predictive-control/README.md) [@g1-flip].
+The cart-pole keeps the same pivot throughout its swing. For legs, the set of contacts changes which forces a plan can use. For a trot, draw the two diagonal stance pairs. A force variable at a swinging foot must be zero; a stance foot can push on the ground within friction and normal-force limits. For a humanoid step, unloading one foot shrinks the support region. A supplied contact schedule fixes which constraints apply in each phase. In the G1 flip lab the motion reference is supplied and contacts arise in the simulation. Inspect one second of predicted motion, commit the first fifth, and move the window. [G1 tracking practice](../../practices/p05-predictive-control/README.md) [@g1-flip].
 
 <!-- end present -->
 

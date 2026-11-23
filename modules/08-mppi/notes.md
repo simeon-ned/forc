@@ -26,7 +26,7 @@ Differentiating in $w_i$ and adding a multiplier for normalization gives $S_i+\l
 
 ## Worked two-candidate update
 
-Suppose $S_1=2$, $S_2=4$, $\lambda=1$, and the first-input perturbations are $+1$ and $-1$. The weights are approximately 0.881 and 0.119. The first nominal input changes by about $+0.762$. With $\lambda$ near zero, the update approaches the best sample; with very large $\lambda$, it approaches zero in this symmetric example.
+A sample influences the command through both its cost and its perturbation. To see their separate roles, suppose $S_1=2$, $S_2=4$, $\lambda=1$, and the first-input perturbations are $+1$ and $-1$. The weights are approximately 0.881 and 0.119. The first nominal input changes by about $+0.762$. With $\lambda$ near zero, the update approaches the best sample; with very large $\lambda$, it approaches zero in this symmetric example.
 
 <!-- end present -->
 
@@ -50,7 +50,7 @@ A second diagnostic is to imagine multiplying every task cost by ten. At fixed t
 
 ## Constraint handling and computation
 
-Clipping controls enforces input bounds. A large cost for penetrating an obstacle only discourages penetration; it does not establish hard feasibility. Sampling may miss narrow feasible regions, especially with long horizons and independent noise at every time step. Correlated noise, a good nominal trajectory, or a reduced control basis can improve search.
+A low rollout cost gives a sample more weight. Whether that sample obeys a physical limit depends on how we generated and scored it. Clipping controls enforces input bounds. A large cost for penetrating an obstacle only discourages penetration; it does not establish hard feasibility. Sampling may miss narrow feasible regions, especially with long horizons and independent noise at every time step. Correlated noise, a good nominal trajectory, or a reduced control basis can improve search.
 
 <!-- end present -->
 

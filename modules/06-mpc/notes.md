@@ -15,7 +15,7 @@ subject to $x_0=\hat x$, $x_{k+1}=Ax_k+Bu_k$, input bounds, and optional state i
 
 ## Condensing and implementation
 
-For small linear examples, eliminate the predicted states by repeated substitution and optimize only the control sequence. A general constrained solver can demonstrate the idea, though specialized QP solvers are preferable for larger real-time systems. Shift the previous solution to warm-start the next solve. Report solve-time distributions rather than only an average.
+Each new measurement starts another optimization. To see what the solver must choose at each update, consider a small linear model. Eliminate the predicted states by repeated substitution and optimize only the control sequence. A general constrained solver can demonstrate the idea, though specialized QP solvers are preferable for larger real-time systems. Shift the previous solution to warm-start the next solve. Report solve-time distributions rather than only an average.
 
 <!-- end present -->
 
@@ -43,7 +43,7 @@ This distinction matters in controller reports: infeasibility can mean the state
 
 ## Feasibility and safety
 
-Soft constraints add penalized slack and can keep a numerical problem solvable. They also permit the modeled violation. Never label a softened collision constraint as a guarantee of collision avoidance. Terminal costs and invariant terminal sets can support stability and recursive-feasibility results under stated assumptions; a finite horizon by itself does not provide those results.
+If the cart is already inside its stopping distance, changing the solver cannot make a collision-free stop feasible. We must decide how the controller should report or handle that conflict. Soft constraints add penalized slack and can keep a numerical problem solvable. They also permit the modeled violation. Never label a softened collision constraint as a guarantee of collision avoidance. Terminal costs and invariant terminal sets can support stability and recursive-feasibility results under stated assumptions; a finite horizon by itself does not provide those results.
 
 <!-- end present -->
 

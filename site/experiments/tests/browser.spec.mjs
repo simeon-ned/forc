@@ -5,7 +5,7 @@ test('Go2 loads on demand, plots physics, compares runs and exports meaningful s
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   const modelRequests = [];
-  context.on('request', request => { if (request.url().includes('raw.githubusercontent.com')) modelRequests.push(request.url()); });
+  context.on('request', request => { if (request.url().includes('/assets/unitree_go2-')) modelRequests.push(request.url()); });
   await page.goto('experiments/go2/?lesson=control');
   await expect(page.locator('#lesson-title')).toHaveText('Go2 · joint feedback');
   await page.locator('#go2-settings summary').click();
@@ -90,6 +90,7 @@ test('Go2 loads on demand, plots physics, compares runs and exports meaningful s
     if (width === 390) { await page.evaluate(() => scrollTo(0, 0)); await page.screenshot({ path: testInfo.outputPath('go2-mobile.png'), fullPage: true }); }
   }
   // Same-origin CacheStorage persists between lecture modes; a second load needs no model network requests.
+  expect(modelRequests).toHaveLength(1);
   const priorRequestCount = modelRequests.length;
   await page.goto('experiments/go2/?lesson=models');
   await expect(page.locator('#controller-panel')).toBeHidden();
@@ -117,7 +118,7 @@ test('lecture embeds keep modeling and control separate and respect site routes'
 });
 
 test('a failed model download offers an explicit retry instead of broken controls', async ({ page, context }) => {
-  await context.route('https://raw.githubusercontent.com/**', route => route.abort());
+  await context.route('**/assets/unitree_go2-*.zip', route => route.abort());
   await page.goto('experiments/go2/'); await page.locator('#load').click();
   await expect(page.locator('#status')).toContainText('reload the model to retry', { timeout: 15000 });
   await expect(page.locator('#load')).toBeEnabled();

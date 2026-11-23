@@ -53,7 +53,18 @@ jobs:
       - run: npm --prefix site ci
       - run: npx playwright install --with-deps chromium
         working-directory: site
-      - run: npm --prefix site run test:browser
+      - name: Test the built site under its Pages path
+        env:
+          LAB_BASE_URL: http://127.0.0.1:8080/forc/
+        run: |
+          npm --prefix site run build
+          mkdir -p "$RUNNER_TEMP/course-preview"
+          ln -s "$GITHUB_WORKSPACE/site/_site" "$RUNNER_TEMP/course-preview/forc"
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$RUNNER_TEMP/course-preview" > "$RUNNER_TEMP/course-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 10 --retry-connrefused "$LAB_BASE_URL" --output /dev/null
+          npm --prefix site run test:browser
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

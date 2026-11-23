@@ -1,8 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
-import path from 'node:path';
-import os from 'node:os';
+import { unzipSync } from 'three/addons/libs/fflate.module.js';
 import { createHash } from 'node:crypto';
 import loadMujoco from '@mujoco/mujoco';
 import { Experiment, History, DT, DEFAULTS } from '../go2/engine.mjs';
@@ -11,24 +10,13 @@ let mj, exp;
 before(async () => {
   mj = await loadMujoco();
   mj.FS.mkdirTree('/go2/assets');
-  const cache = path.join(os.tmpdir(), 'forc-go2-model');
-  const queue = [...manifest.files];
-  await Promise.all(Array.from({ length: 4 }, async () => {
-    while (queue.length) {
-      const item = queue.shift(), local = path.join(cache, item.path);
-      let bytes;
-      try { bytes = await fs.readFile(local); } catch { /* Download on first test run. */ }
-      const valid = b => b && b.length === item.bytes && createHash('sha256').update(b).digest('hex') === item.sha256;
-      if (!valid(bytes)) {
-        const response = await fetch(manifest.baseUrl + item.path, { signal: AbortSignal.timeout(60000) });
-        assert.equal(response.status, 200, item.path);
-        bytes = Buffer.from(await response.arrayBuffer());
-        assert.ok(valid(bytes), `Checksum ${item.path}`);
-        await fs.mkdir(path.dirname(local), { recursive: true }); await fs.writeFile(local, bytes);
-      }
-      mj.FS.writeFile('/go2/' + item.path, bytes);
-    }
-  }));
+  const archive = unzipSync(await fs.readFile(new URL('../go2/unitree_go2.zip', import.meta.url)));
+  for (const item of manifest.files) {
+    const bytes = archive[item.path];
+    assert.equal(bytes.length, item.bytes, item.path);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), item.sha256, item.path);
+    mj.FS.writeFile('/go2/' + item.path, bytes);
+  }
   exp = new Experiment(mj, mj.MjModel.from_xml_path('/go2/scene.xml'));
 });
 after(() => exp?.dispose());

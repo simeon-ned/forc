@@ -58,7 +58,7 @@ For a numerical check, let $q(0)=0.45$ rad and $v(0)=\pm2$ rad/s. Both initial a
 
 ## 2. Dynamical systems
 
-A dynamical system has quantities that evolve over time, possibly under external inputs. Examples include mechanical systems, electrical circuits, and biological processes. For a robot, the same configuration can lead to different future motion when initial velocity or applied force changes.
+A joint encoder tells us where the joint is now. To predict where it will be after the next motor command, we also need to know how its motion evolves. A dynamical system describes that evolution. Examples include mechanical systems, electrical circuits, and biological processes. For a robot, the same configuration can lead to different future motion when initial velocity or applied force changes.
 
 <!-- end present -->
 
@@ -127,7 +127,7 @@ Transfer functions and impulse responses describe input-output behavior, especia
 
 ## 5. State-space models
 
-For a deterministic system, a sufficient state contains the information needed to predict the future when future inputs and disturbances are specified. In local coordinates, write
+Two pendulums can pass through the same angle in opposite directions. The angle alone cannot tell us which way either pendulum will move next. For a deterministic system, a sufficient state contains the information needed to predict the future when future inputs and disturbances are specified. In local coordinates, write
 
 $$
 \dot x=f(x,u,d,t),
@@ -893,7 +893,7 @@ Load the real Menagerie Go2 below, inspect its meshes and collision geometry, th
 
 ## 11. Simulate the motion
 
-For a Euclidean ODE, the exact integral relation includes the initial state:
+The force balance gives acceleration at the current state. To predict a trajectory, we must advance that state in time. For a Euclidean ODE, the exact integral relation includes the initial state:
 
 $$
 x(t)=x_0+\int_{t_0}^{t} f(x(\tau),u(\tau),\tau)\,d\tau.

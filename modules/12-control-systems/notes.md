@@ -10,7 +10,7 @@ A useful robot-control system usually contains more than one algorithm. A planne
 
 ## Worked interface audit
 
-A policy trained at 50 Hz emits joint targets. The simulator runs at 1 kHz and a PD servo evaluates every physics step. Deploying the policy at 50 Hz while evaluating PD only at that same rate changes the control system. The policy weights can be identical while behavior changes substantially.
+To follow one command through the stack, count how often each component reads it. A policy trained at 50 Hz emits joint targets. The simulator runs at 1 kHz and a PD servo evaluates every physics step. Deploying the policy at 50 Hz while evaluating PD only at that same rate changes the control system. The policy weights can be identical while behavior changes substantially.
 
 <!-- end present -->
 
@@ -72,7 +72,7 @@ For legged robots, contact changes the feasible forces and dynamics. During flig
 
 ## A common push-recovery test
 
-Choose a lateral push with a declared impulse and phase. Log the COM, stance feet, actuator commands, and recovery time. For a model-based controller inspect the next pressure-center command and support limits. For a learned controller inspect the observation and commanded joint targets. In the reduced G1 balance exercise both policies see the same state and act through the same support interval. For the full Go2 actor record falls as well as tracking error. A rollout that terminates early has a different evaluation duration.
+Forward-speed tracking shows how each controller follows a command. A lateral push tests a different choice: how the controller uses its support feet to recover. Choose a lateral push with a declared impulse and phase. Log the COM, stance feet, actuator commands, and recovery time. For a model-based controller inspect the next pressure-center command and support limits. For a learned controller inspect the observation and commanded joint targets. In the reduced G1 balance exercise both policies see the same state and act through the same support interval. For the full Go2 actor record falls as well as tracking error. A rollout that terminates early has a different evaluation duration.
 
 <!-- end present -->
 

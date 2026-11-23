@@ -27,7 +27,7 @@ Choose a steady state and input $(\bar x,\bar u)$ satisfying $f_d(\bar x,\bar u)
 
 ## Choose a state cost, an input cost and a deadline
 
-Write $x=\delta x$ and $u=\delta u$ for departures from trim. Over $N$ samples choose the inputs that minimize
+The local model tells us how an input changes the next state. To choose among inputs, we still need to say how much a deviation matters and how much effort we will spend correcting it. Write $x=\delta x$ and $u=\delta u$ for departures from trim. Over $N$ samples choose the inputs that minimize
 $$
 J=\tfrac12 x_N^\top F x_N+\tfrac12\sum_{k=0}^{N-1}
 (x_k^\top Qx_k+u_k^\top Ru_k).
@@ -60,7 +60,7 @@ The expression inside the minimum assigns a cost to a **state–action pair**. T
 
 ## Work backward from the final sample
 
-For $x_{k+1}=Ax_k+Bu_k$, the minimum remaining cost is $V_k(x)=\tfrac12x^\top P_kx$. Start with $P_N=F$. At each earlier sample solve for a gain, then update the price of the state:
+Bellman’s recursion needs a starting value. At the deadline there are no actions left, so the terminal penalty gives us that value exactly. For $x_{k+1}=Ax_k+Bu_k$, the minimum remaining cost is $V_k(x)=\tfrac12x^\top P_kx$. Start with $P_N=F$. At each earlier sample solve for a gain, then update the price of the state:
 $$
 (R+B^\top P_{k+1}B)K_k=B^\top P_{k+1}A,
 $$
@@ -380,7 +380,7 @@ To test the coordinate convention, change the target heading to 90° and keep th
 
 <!-- end present -->
 
-First choose a feasible single-support equilibrium. Bend the supporting knee slightly, raise the right knee and spread the arms. Adjust the stance leg until the left sole is level and the vertical projection of the whole-body center of mass lies over the supporting foot. Solve for the contact compression and steady actuator inputs that balance gravity. A one-step rollout from this pose is a check on the trim. Gravity and the ground reaction still act when the feedback error is zero. [@mit-legged]
+At hover, thrust balances weight. In single support, the foot also has to supply a feasible contact force. Before computing a gain, choose a feasible single-support equilibrium. Bend the supporting knee slightly, raise the right knee and spread the arms. Adjust the stance leg until the left sole is level and the vertical projection of the whole-body center of mass lies over the supporting foot. Solve for the contact compression and steady actuator inputs that balance gravity. A one-step rollout from this pose is a check on the trim. Gravity and the ground reaction still act when the feedback error is zero. [@mit-legged]
 
 <!-- present -->
 

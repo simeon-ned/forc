@@ -12,7 +12,7 @@ A smooth plant obeys $\dot x=f(x,u)$. At a steady operating point $(\bar x,\bar 
 
 ## Build a local model
 
-Define $e=x-\bar x$ and $w=u-\bar u$ in local coordinates. Evaluate $A=\partial_x f$ and $B=\partial_u f$ along the reference. Over a small neighborhood $\dot e\approx Ae+Bw$. For a sampled plant differentiate its one-step map instead. Along a moving reference both matrices can change at every sample.
+Once the chosen reference satisfies the dynamics, the remaining question is what happens to a nearby motion. Define $e=x-\bar x$ and $w=u-\bar u$ in local coordinates. Evaluate $A=\partial_x f$ and $B=\partial_u f$ along the reference. Over a small neighborhood $\dot e\approx Ae+Bw$. For a sampled plant differentiate its one-step map instead. Along a moving reference both matrices can change at every sample.
 
 <!-- end present -->
 
@@ -38,7 +38,7 @@ At an autonomous equilibrium, strictly negative real parts for all eigenvalues o
 
 ## Validate a linearization with one experiment
 
-Choose one state direction and one input direction. Perturb the nonlinear system by a small amount, predict the change with the Jacobians, and compare after one sample. Repeat at half the amplitude. A reliable one-step prediction can still accumulate visible phase or tracking error over a long rollout. Report both horizons.
+The eigenvalues describe the linear model. To see how closely that model predicts the robot, choose one state direction and one input direction. Perturb the nonlinear system by a small amount, predict the change with the Jacobians, and compare after one sample. Repeat at half the amplitude. A reliable one-step prediction can still accumulate visible phase or tracking error over a long rollout. Report both horizons.
 
 <!-- end present -->
 

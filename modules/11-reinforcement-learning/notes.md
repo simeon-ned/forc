@@ -14,7 +14,7 @@ A reward $r=-\ell$ turns a cost into a learning objective, but its meaning depen
 
 ## Bellman backup
 
-For a tabular action-value estimate,
+How can a reward received several steps from now affect today’s choice? Assign a value to taking an action now and acting well afterward. For a tabular action-value estimate,
 $$Q(s,a)\leftarrow Q(s,a)+\alpha\left[r+
 \gamma\max_{a'}Q(s',a')-Q(s,a)\right].$$
 At a true terminal state, omit the bootstrap term. A training time limit is different: if the underlying task continues and time is not part of the state, treating truncation as terminal biases the value target. A finite-horizon task can instead include remaining time in its state.
@@ -58,7 +58,7 @@ Report success, state error, constraint violations, environment transitions, and
 
 ## From tabular decisions to continuous actions
 
-Continuous state and action spaces motivate function approximation, actor-critic methods, and policy-gradient methods. Batched simulation accelerates data collection, but does not resolve observation design or sim-to-real mismatch. These are extension topics, not capabilities claimed by the tabular baseline.
+The tabular update can enumerate the next actions to find the largest value. With continuously variable joint commands, that enumeration is no longer available. Continuous state and action spaces motivate function approximation, actor-critic methods, and policy-gradient methods. Batched simulation accelerates data collection, but does not resolve observation design or sim-to-real mismatch. These are extension topics, not capabilities claimed by the tabular baseline.
 
 <!-- end present -->
 

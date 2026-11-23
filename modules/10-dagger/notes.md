@@ -37,7 +37,7 @@ The practice implements the pure-student rollout variant after initialization. T
 
 ## Fair comparisons
 
-Compare BC and DAgger under a declared expert-label budget. Report both the number of episodes and the number of queries. Evaluate every saved policy on the same independent initial states and disturbances. Do not tune the mixture schedule on the final test set.
+Each pass through the loop costs expert time. To measure what aggregation buys for that effort, compare BC and DAgger under a declared expert-label budget. Report both the number of episodes and the number of queries. Evaluate every saved policy on the same independent initial states and disturbances. Do not tune the mixture schedule on the final test set.
 
 <!-- end present -->
 
@@ -47,7 +47,7 @@ Aggregation changes which states dominate the loss. A large old dataset can dilu
 
 ## Worked boundary case
 
-Suppose the student reaches a state from which the actuator cannot prevent failure. The expert label can still be well-defined, but no algorithm can turn that state into a successful recovery if the physics forbids it. Aggregation may help the student avoid entering it in future episodes. It cannot guarantee recovery at every labeled state.
+Even a perfectly labeled observation can arrive too late for recovery. Suppose the student reaches a state from which the actuator cannot prevent failure. The expert label can still be well-defined, but no algorithm can turn that state into a successful recovery if the physics forbids it. Aggregation may help the student avoid entering it in future episodes. It cannot guarantee recovery at every labeled state.
 
 <!-- end present -->
 

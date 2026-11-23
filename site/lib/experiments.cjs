@@ -11,7 +11,7 @@ module.exports = function(config) {
       entryPoints: { control: 'experiments/control/control.mjs', main: 'experiments/go2/main.mjs', worker: 'experiments/go2/worker.mjs' },
       outdir: '.lab-build', bundle: true, format: 'esm', splitting: true, platform: 'browser',
       external: ['module'], // Emscripten's Node-only branch; never executed by the browser.
-      target: ['es2022'], loader: { '.wasm': 'file' }, assetNames: 'assets/[name]-[hash]',
+      target: ['es2022'], loader: { '.wasm': 'file', '.zip': 'file' }, assetNames: 'assets/[name]-[hash]',
       minify: true, sourcemap: true, logLevel: 'warning',
     });
     await fs.copyFile(path.join(root, 'experiments/go2/NOTICE.txt'), path.join(root, '.lab-build/NOTICE.txt'));

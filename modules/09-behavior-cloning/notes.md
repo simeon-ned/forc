@@ -24,7 +24,7 @@ The minimizing action is the conditional mean. If the expert turns left or right
 
 ## Demonstration collection
 
-Run the expert from diverse initial conditions with a fixed controller rate and actuator limits. Save complete episodes with their initial state, observations, actions, and termination reason. Split by episode and initial-condition regime. A random row split leaks almost identical neighboring states between training and test sets.
+The loss averages over the examples we collect, so the choice of demonstrations determines which errors training can see. Run the expert from diverse initial conditions with a fixed controller rate and actuator limits. Save complete episodes with their initial state, observations, actions, and termination reason. Split by episode and initial-condition regime. A random row split leaks almost identical neighboring states between training and test sets.
 
 <!-- end present -->
 
@@ -48,7 +48,7 @@ Use the P06 double integrator. At the center of the track the expert law is $u_E
 
 ## Evaluation before more training
 
-Report action prediction error on held-out demonstrations separately from rollout return, success rate, constraint violations, and expert-query count. Evaluate nominal and perturbed starts. Repeat training with several seeds when the fitting procedure or dataset is stochastic.
+To detect the drift in the example above, let the learner choose several actions in succession and measure where it ends up. Report action prediction error on held-out demonstrations separately from rollout return, success rate, constraint violations, and expert-query count. Evaluate nominal and perturbed starts. Repeat training with several seeds when the fitting procedure or dataset is stochastic.
 
 <!-- end present -->
 

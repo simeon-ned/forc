@@ -22,7 +22,7 @@ Define a scalar performance measure before tuning gains. For position tracking, 
 
 ## PD as state feedback
 
-For one inertial joint, approximate $I\ddot q=u$ near an operating point. With $e=q-q^\star$ and $u=-k_pe-k_d\dot e$,
+Start with regulation: hold one joint at a fixed angle. Near the operating point, approximate the joint dynamics by $I\ddot q=u$. With $e=q-q^\star$ and $u=-k_pe-k_d\dot e$,
 $$I\ddot e+k_d\dot e+k_pe=0.$$
 The characteristic polynomial gives natural frequency $\omega_n=\sqrt{k_p/I}$ and damping ratio $\zeta=k_d/(2\sqrt{Ik_p})$. Positive gains stabilize this ideal continuous scalar system. A coupled robot, sampled controller, or delayed measurement requires additional analysis.
 
@@ -61,7 +61,7 @@ This calculation is a starting point for tuning, not a guarantee for the full ro
 
 ## Integral action
 
-For the same error convention, let $\dot z=e$ and $u_{\rm raw}=-k_pe-k_dv-k_iz$. A constant disturbance can be rejected at equilibrium because $z$ supplies the required steady force. But if the actuator clips while the error persists, $z$ keeps growing. Once the target becomes reachable, the accumulated integral can cause a large overshoot.
+The gains above set the transient response. If a constant load also acts on the joint, PD control needs a position offset to produce a steady holding torque. To accumulate that persistent error, let $\dot z=e$ and $u_{\rm raw}=-k_pe-k_dv-k_iz$. A constant disturbance can be rejected at equilibrium because $z$ supplies the required steady force. But if the actuator clips while the error persists, $z$ keeps growing. Once the target becomes reachable, the accumulated integral can cause a large overshoot.
 
 <!-- end present -->
 

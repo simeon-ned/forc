@@ -7,7 +7,7 @@ https://github.com/mrdoob/three.js/blob/master/LICENSE
 uPlot: Leon Sorokin, MIT License.
 https://github.com/leeoniya/uPlot/blob/master/LICENSE
 
-Robot assets are fetched unchanged from the pinned MuJoCo Menagerie revision
+Robot assets are bundled unchanged from the pinned MuJoCo Menagerie revision
 in model.json. Unitree Go2 model copyright and redistribution terms:
 Copyright (c) 2016-2022 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree Robotics")
 All rights reserved.

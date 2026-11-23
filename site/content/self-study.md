@@ -12,7 +12,7 @@ For the unforced undamped pendulum, draw contours of kinetic plus gravitational 
 
 ## Does decreasing energy prove convergence?
 
-At the bottom equilibrium use mechanical energy relative to the bottom as a local Lyapunov function. Its derivative vanishes whenever velocity is zero, including turning points. LaSalle's principle asks which trajectories can stay in that set. **Try:** release from rest at three angles. **Check:** a turning point leaves the zero-velocity set unless gravitational torque also vanishes. Limit the energy sublevel to exclude the upright equilibrium before claiming convergence to the bottom. Read Slotine & Li, chapters 3–4 [@slotine].
+Damping makes the pendulum lose energy, but it momentarily stops losing energy at every turning point. Does it still settle at the bottom? Measure energy relative to the bottom equilibrium and use it as a local Lyapunov function. Its derivative vanishes whenever velocity is zero, including turning points. LaSalle's principle asks which trajectories can stay in that set. **Try:** release from rest at three angles. **Check:** a turning point leaves the zero-velocity set unless gravitational torque also vanishes. Limit the energy sublevel to exclude the upright equilibrium before claiming convergence to the bottom. Read Slotine & Li, chapters 3–4 [@slotine].
 
 ## When does feedback linearization work?
 
@@ -20,11 +20,11 @@ For a fully actuated arm, inverse dynamics can impose a desired joint accelerati
 
 ## What if the payload is unknown?
 
-Use the P03 link-mass change with the controller's nominal model fixed. Let the filtered tracking error be $s=\dot e+\lambda e$. In a normalized scalar model $\dot s=d+u$ with $|d|\le D$, choose $u=-k\operatorname{sign}(s)$, $k>D$. Then $s\dot s\le -(k-D)|s|$. **Try:** smooth the switching term inside a narrow boundary layer and limit the actuator. **Check:** the ideal reaching inequality needs both sufficient control authority and the disturbance bound. Compare residual error and command variation. Read Spong, chapter 9 and Slotine & Li, chapter 7.
+The acceleration law above relies on knowing the inertia. To see what happens when the model is wrong, use the P03 link-mass change with the controller's nominal model fixed. Let the filtered tracking error be $s=\dot e+\lambda e$. In a normalized scalar model $\dot s=d+u$ with $|d|\le D$, choose $u=-k\operatorname{sign}(s)$, $k>D$. Then $s\dot s\le -(k-D)|s|$. **Try:** smooth the switching term inside a narrow boundary layer and limit the actuator. **Check:** the ideal reaching inequality needs both sufficient control authority and the disturbance bound. Compare residual error and command variation. Read Spong, chapter 9 and Slotine & Li, chapter 7.
 
 ## Can a tracking controller learn the mass?
 
-For a horizontal mass with known reference acceleration, use a mass estimate in the feedforward force and update the estimate from a filtered tracking error. A constant reference at rest supplies little information about inertia. **Try:** compare a constant target with a sequence of accelerations. **Check:** small tracking error alone does not identify mass. Plot parameter error and tracking error separately. Read the legacy adaptive-control lecture and Slotine & Li, chapter 8.
+The switching law used a bound on the uncertainty. If the main uncertainty is a single persistent parameter, the measured error can also guide an estimate of it. For a horizontal mass with known reference acceleration, use a mass estimate in the feedforward force and update the estimate from a filtered tracking error. A constant reference at rest supplies little information about inertia. **Try:** compare a constant target with a sequence of accelerations. **Check:** small tracking error alone does not identify mass. Plot parameter error and tracking error separately. Read the legacy adaptive-control lecture and Slotine & Li, chapter 8.
 
 ## What makes a gait repeatable?
 

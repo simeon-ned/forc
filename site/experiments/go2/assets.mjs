@@ -1,29 +1,35 @@
+import { unzipSync } from 'three/addons/libs/fflate.module.js';
 import manifest from './model.json';
 export { manifest };
 
-export async function loadAssets(mj, progress) {
-  let cache;
-  try { cache = await caches.open('forc-menagerie-v1'); } catch { /* Private browsing can disable persistent storage. */ }
-  let completed = 0;
-  const queue = [...manifest.files];
-  mj.FS.mkdirTree('/go2/assets');
-  async function read(file) {
-    const url = manifest.baseUrl + file.path;
-    let response = await cache?.match(url);
-    const cached = !!response;
-    if (!response) response = await fetch(url, { signal: AbortSignal.timeout(60000) });
-    if (!response.ok) throw new Error(`Could not download ${file.path} (${response.status}). Check your connection and retry.`);
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), n => n.toString(16).padStart(2, '0')).join('');
-    if (bytes.length !== file.bytes || hash !== file.sha256) {
-      await cache?.delete(url);
-      throw new Error(`Model integrity check failed for ${file.path}. Retry to download a fresh copy.`);
+export async function loadAssets(mj, url, progress) {
+  let cache, stored;
+  try {
+    cache = await caches.open('forc-go2-archives-v1');
+    stored = await cache.match(url);
+  } catch { /* Persistent storage is optional. */ }
+  const response = stored ?? await fetch(url, { signal: AbortSignal.timeout(90000) });
+  if (!response.ok) throw new Error(`Go2 model download failed (HTTP ${response.status}).`);
+  const archive = await response.arrayBuffer();
+  try {
+    const files = unzipSync(new Uint8Array(archive));
+    mj.FS.mkdirTree('/go2/assets');
+    for (const [i, file] of manifest.files.entries()) {
+      const bytes = files[file.path];
+      if (bytes?.length !== file.bytes) throw new Error(`Incorrect size for ${file.path}.`);
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+      const hash = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
+      if (hash !== file.sha256) throw new Error(`Checksum failed for ${file.path}.`);
+      mj.FS.writeFile('/go2/' + file.path, bytes);
+      progress(i + 1, manifest.files.length);
     }
-    if (!cached && cache) { try { await cache.put(url, new Response(bytes)); } catch { /* Quota failure must not prevent simulation. */ } }
-    mj.FS.writeFile('/go2/' + file.path, bytes);
-    progress(++completed, manifest.files.length);
+  } catch (error) {
+    if (stored) await cache.delete(url);
+    throw error;
   }
-  await Promise.all(Array.from({ length: 4 }, async () => { while (queue.length) await read(queue.shift()); }));
+  if (!stored && cache) {
+    try { await cache.put(url, new Response(archive)); } catch { /* Storage can be full. */ }
+  }
 }
 
 // Render MuJoCo's compiled mesh coordinates, not unprocessed OBJ coordinates.

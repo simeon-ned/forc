@@ -37,15 +37,9 @@ practices remain pinned to 3.13.0 pending a separate migration.
 ### Model assets
 
 `experiments/go2/model.json` pins the Menagerie revision, complete file list,
-byte sizes, and SHA-256 checksums. The 28.4 MB Go2 asset set is fetched from
-`raw.githubusercontent.com` only after **Load Go2**. Files are cached in browser
-CacheStorage when available, verified before compilation, and mounted in the
-WASM filesystem. Neither meshes nor model XML are committed to the course.
-First load requires network access to GitHub. Browser caching can be disabled or
-evicted; it is an optimization, not a guarantee of offline availability.
+byte sizes, and SHA-256 checksums. The viewer fetches the compressed `unitree_go2.zip` archive from the course site on first use, checks its contents, and mounts the files into the WASM filesystem. CacheStorage can retain the verified archive for the next lesson.
 
-To update the robot, review upstream XML/includes and all dependencies, update
-all manifest checksums and sizes, and rerun both test suites. The Go2 license is
+To update the robot, replace the archive with the pinned model files and LICENSE, update the manifest checksums and sizes, and rerun both test suites. The Go2 license is
 retained in `experiments/go2/NOTICE.txt`. The rendered page links to the pinned
 source and license.
 

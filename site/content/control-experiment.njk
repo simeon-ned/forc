@@ -41,7 +41,7 @@ permalink: /experiments/control/
 <output id="force-value" aria-live="off" aria-label="Applied disturbance" hidden>0 N</output>
 </div>
 <p class="motion-hint">Drag to orbit · <kbd>Ctrl</kbd> + right drag to push · <kbd>Ctrl</kbd> + left drag to twist · <kbd>Space</kbd> to pause or resume</p>
-<div class="lab-controls"><button id="run" disabled>Run</button><button id="reset" disabled>Reset</button><span id="time"></span><span id="status" role="status">Loading…</span></div>
+<div class="lab-controls"><button id="run" disabled>Run</button><button id="reset" disabled>Reset</button><button type="button" id="retry" hidden>Retry loading</button><span id="time"></span><span id="status" role="status">Loading…</span></div>
 <p id="signal" aria-live="off"></p>
 </section>
 
@@ -53,4 +53,5 @@ if (['ur5e','panda','upright','stance','hover','cartpole','g1','go2','balance'].
   document.querySelector('.control-studio').hidden = false;
 }
 </script>
-<script type="module" src="{{ '/demos/lab/control.js' | url }}"></script>
+{% set viewerEntry = "/demos/lab/control.js" %}
+{% include "sim-entry.njk" %}

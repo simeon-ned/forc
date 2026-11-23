@@ -16,7 +16,7 @@ At zero velocity, c is the gravity bias for a conventional mechanical model. Wit
 
 ## Computed torque
 
-For hinge coordinates with $e=q-q^\star$, define
+Gravity compensation can hold a stationary pose. A moving reference also calls for acceleration, so we first design an acceleration command and then compute the torque that realizes it. For hinge coordinates with $e=q-q^\star$, define
 $$a^\star=\ddot q^\star-K_d(v-v^\star)-K_pe.$$
 Then request
 $$u=M(q)a^\star+c(q,v)-\tau_{\rm passive}.$$
@@ -43,7 +43,7 @@ Underactuated robots cannot realize an arbitrary generalized force. With $u=B(q)
 
 ## What uncertainty can feedback tolerate?
 
-Specify which mass, friction, external force or sensor error can vary, and what performance you require across that set. For an additive matched torque error with a known bound, a feedback margin can keep tracking errors within a chosen band. A motor limit restricts the margin you can actually deliver.
+Computed torque cancels the dynamics represented in the controller. A payload change leaves a residual that the feedback must reject. To assess robustness, specify which mass, friction, external force or sensor error can vary, and what performance you require across that set. For an additive matched torque error with a known bound, a feedback margin can keep tracking errors within a chosen band. A motor limit restricts the margin you can actually deliver.
 
 <!-- end present -->
 
