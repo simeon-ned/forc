@@ -1,18 +1,18 @@
 import { unzipSync } from 'three/addons/libs/fflate.module.js';
+import { assetUrl, downloadParts } from '../download.mjs';
 import manifest from './model.json';
 export { manifest };
 
-export async function loadAssets(mj, url, progress) {
+export async function loadAssets(mj, report) {
+  const url = assetUrl(FORC_GO2.files[0]) + '?assembled';
   let cache, stored;
   try {
     cache = await caches.open('forc-go2-archives-v1');
     stored = await cache.match(url);
   } catch { /* Persistent storage is optional. */ }
-  const response = stored ?? await fetch(url, { signal: AbortSignal.timeout(90000) });
-  if (!response.ok) throw new Error(`Go2 model download failed (HTTP ${response.status}).`);
-  const archive = await response.arrayBuffer();
+  const archive = stored ? new Uint8Array(await stored.arrayBuffer()) : await downloadParts(FORC_GO2, 'Go2', report);
   try {
-    const files = unzipSync(new Uint8Array(archive));
+    const files = unzipSync(archive);
     mj.FS.mkdirTree('/go2/assets');
     for (const [i, file] of manifest.files.entries()) {
       const bytes = files[file.path];
@@ -21,7 +21,7 @@ export async function loadAssets(mj, url, progress) {
       const hash = Array.from(digest, n => n.toString(16).padStart(2, '0')).join('');
       if (hash !== file.sha256) throw new Error(`Checksum failed for ${file.path}.`);
       mj.FS.writeFile('/go2/' + file.path, bytes);
-      progress(i + 1, manifest.files.length);
+      report(`Checking Go2 model files · ${i + 1}/${manifest.files.length}`);
     }
   } catch (error) {
     if (stored) await cache.delete(url);

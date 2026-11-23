@@ -314,7 +314,7 @@ async function load() {
     file((isArm ? mode : files[mode]) + ".json"),
     file((isArm ? mode : { upright: "cartpole", stance: "g1-balance-live", hover: "quadrotor", cartpole: "cartpole", go2: "go2",
            g1: "g1-flip-live", balance: "g1-balance-live" }[mode]) + ".xml", "text"),
-    getMujoco(),
+    getMujoco(message => { if (ticket === setup) $("status").textContent = message; }),
     recorded ? Promise.all((mode === "g1" ? ["g1-flip"] : ["g1-balance-MPC", "g1-balance-PPO"])
       .map(async name => new Float32Array(await file(name + ".bin", "arrayBuffer")))) : null,
   ]);

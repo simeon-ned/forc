@@ -1,11 +1,16 @@
 import createMujoco from '@mujoco/mujoco';
-import wasm from '@mujoco/mujoco/mujoco.wasm';
+import { gunzipSync } from 'three/addons/libs/fflate.module.js';
+import { downloadParts } from './download.mjs';
 
 let runtime;
-export function getMujoco() {
-  runtime ??= createMujoco({
-    locateFile: path => path.endsWith('.wasm') ? new URL(wasm, import.meta.url).href : path,
-  }).catch(error => {
+async function start(report) {
+  const compressed = await downloadParts(FORC_ENGINE, 'MuJoCo', report);
+  report('Starting MuJoCo…');
+  return createMujoco({ wasmBinary: gunzipSync(compressed) });
+}
+
+export function getMujoco(report) {
+  runtime ??= start(report).catch(error => {
     runtime = undefined;
     throw error;
   });

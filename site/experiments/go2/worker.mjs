@@ -1,5 +1,4 @@
 import { getMujoco } from '../mujoco.mjs';
-import archive from './unitree_go2.zip';
 import { Experiment, DT, FRAME_STEPS } from './engine.mjs';
 import { loadAssets, describeScene, manifest } from './assets.mjs';
 let experiment, playing = false, timer, deadline = 0, run = 0, sequence = 0, initializing = false;
@@ -25,9 +24,9 @@ onmessage = async ({ data: message }) => {
     if (message.type === 'init') {
       if (initializing || experiment) return;
       initializing = true;
-      send('progress', { message: 'Starting MuJoCo 4…' });
-      const mj = await getMujoco();
-      await loadAssets(mj, new URL(archive, import.meta.url).href, (done, total) => send('progress', { message: `Loading Go2 assets: ${done}/${total}` }));
+      const report = message => send('progress', { message });
+      const mj = await getMujoco(report);
+      await loadAssets(mj, report);
       send('progress', { message: 'Compiling the Go2 model…' });
       experiment = new Experiment(mj, mj.MjModel.from_xml_path('/go2/' + manifest.entry));
       experiment.configure(message.settings);

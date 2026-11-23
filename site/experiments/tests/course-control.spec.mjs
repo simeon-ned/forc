@@ -309,13 +309,13 @@ test("orbit moves the camera at rest and Ctrl-left drag twists the hovering X2",
   await page.mouse.up();
 });
 
-test("a failed hover model request can be retried in place", async ({page}) => {
-  const model = "**/data/hover.json";
-  await page.route(model, route => route.abort());
+test("a failed MuJoCo runtime download can be retried in place", async ({page}) => {
+  const part = "**/assets/mujoco-*-0.bin";
+  await page.route(part, route => route.abort());
   await page.goto("experiments/control/?task=hover");
   const retry = page.getByRole("button", {name: "Retry loading"});
   await expect(retry).toBeVisible();
-  await page.unroute(model);
+  await page.unroute(part);
   await retry.click();
   await expect(page.locator("#run")).toBeEnabled();
   await expect(page.locator("#robot-view canvas")).toBeVisible();
