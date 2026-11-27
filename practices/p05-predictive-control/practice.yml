@@ -1,5 +1,5 @@
 id: p05-predictive-control
-title: 5. MPC, trajectory optimization and sampling
+title: 5. Trajectory optimization, MPC and sampling
 week: 4
 duration: 120
 references:
@@ -11,7 +11,7 @@ config: config.yml
 aliases:
 - p04-predictive-control
 notebooks:
-- predictive.ipynb
 - swingup.ipynb
+- predictive.ipynb
 - g1_flip.ipynb
 - flight.ipynb

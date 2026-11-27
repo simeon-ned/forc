@@ -42,6 +42,6 @@ This is a teaching draft with original explanations and links to the requested C
 
 ## Seven-week teaching sequence
 
-The first seven lectures follow the archived sequence through trajectory optimization. Week 4 treats both collocation and iLQR and introduces MPPI. Weeks 5–6 cover BC, DAgger and RL. Week 7 is reserved for guests and the project exam. See the [calendar](site/content/syllabus.md), [guided self-study](site/content/self-study.md), and [legged practice instructions](practices/legged/README.md).
+Week 3 moves from LQR at an equilibrium to tracking and optimizing a cart-pole swing-up. Week 4 turns a finite-horizon plan into an MPC controller and introduces MPPI. Weeks 5–6 cover BC, DAgger and RL. Week 7 is reserved for guests and the project exam. See the [calendar](site/content/syllabus.md), [guided self-study](site/content/self-study.md), and [legged practice instructions](practices/legged/README.md).
 
 With the local site running, open [Control experiments](http://localhost:8080/experiments/control/) for quadrotor hover, cart-pole swing-up, live Go2 joystick inference and G1 tracking/recovery replays. Practice notebooks use the same model parameters and exported policy. Publishable lecture content is in notes.md; marked excerpts also generate the slide deck linked at the top of each lecture.

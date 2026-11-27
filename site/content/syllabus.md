@@ -12,8 +12,8 @@ In six weeks of lectures and a final guest and project week, you will model robo
 | --- | --- | --- | --- |
 | 1 | Robots and simulation | Linear systems and feedback | P01. Inspect the UR5e, Go2 and G1. |
 | 2 | Nonlinear behavior and linearization | Inverse dynamics | Prepare selected P02 cells before class. Use P03 for arm tracking. |
-| 3 | Linear quadratic regulation | Model predictive control | P04. Recover from a tilt and start TH1. |
-| 4 | Trajectory optimization, collocation and iLQR | MPPI | P05. Plan cart-pole swing-up, inspect G1 flip tracking and finish TH1. |
+| 3 | Linear quadratic regulation | Trajectory optimization, collocation and iLQR | P04. Recover from a tilt and start TH1. |
+| 4 | Model predictive control | MPPI | P05. Replay the swing-up, inspect replanning on G1 and finish TH1. |
 | 5 | Behavior cloning | DAgger | P06. Start TH2 with paired imitation rollouts. |
 | 6 | Reinforcement learning | Control architectures and evaluation | P07. Train a small policy and drive Go2. Finish TH2. |
 | 7 | Guest session, speaker to be confirmed | Guest session, speaker to be confirmed | P08. Demonstrate and defend the project. |

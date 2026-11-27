@@ -1,6 +1,6 @@
 ## Aim
 
-Use the vertical-flight model to compare MPC and sampling. For the trajectory optimization lecture, start with the swing-up notebook below. Solve the same maneuver with collocation and iLQR, then inspect how the G1 tracker follows a supplied flip.
+Start with the swing-up notebook from lecture 6. Solve the same maneuver with iLQR and collocation and replay both plans. For lectures 7 and 8, use the vertical-flight model to compare constrained MPC with sampling, then inspect the G1 tracker's overlapping plans for a supplied flip.
 
 **Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
 

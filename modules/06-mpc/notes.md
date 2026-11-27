@@ -1,12 +1,28 @@
-The LQR lecture ended with an actuator that could saturate after the gain had been computed. Suppose a cart must also stop within a marked bay. How can the controller choose today's force with the last few centimetres of travel already in view?
+Halfway through the cart-pole swing from lecture 6, a push sends the cart toward the rail. The saved force sequence was computed from the hanging start. A time-varying LQR tracker can correct small departures, but its gain has no explicit rail constraint. We now have a new measured state, a motor limit and less room to catch the pole. Which force should we apply next?
 
 <!-- present -->
 
-## Planning repeatedly
+## Start a fresh plan at the measured state
 
-Model predictive control solves a finite-horizon problem from the latest measured state, applies the first input, then solves again. Prediction makes constraints visible before they become active. Replanning provides feedback when the measured trajectory differs from the prediction.
+At control update $t$, set $x_{0|t}=\hat x_t$ and solve for $N$ predicted inputs. The first command $u_{0|t}^\star$ goes to the motor. One sample later, replace the predicted $x_{1|t}^\star$ with the measured $\hat x_{t+1}$ as the start of a new solve. The map from the measurement to that first command is the MPC feedback law. [@mit-trajopt]
 
 <!-- end present -->
+
+The two subscripts answer different questions. In $x_{j|t}$, $j$ counts steps ahead and $t$ identifies when the prediction was made. To warm-start the next solve, shift the unused controls one slot and append a guess for the last one. A fixed-length horizon now reaches one sample farther into the future. If the swing must end at a prescribed clock time, keep that physical deadline in the reference or shorten the remaining horizon.
+
+<!-- present -->
+
+## Read two predictions for the same takeoff
+
+<figure class="lecture-figure"><img src="images/planning-windows.png" alt="Realized pelvis height and predictions from two consecutive G1 planning windows."><figcaption>Each solve predicts 50 control intervals. Shading marks the 10 intervals committed from the first window before the second plan begins. Both dashed traces are saved solver predictions.</figcaption></figure>
+
+<!-- end present -->
+
+At 20 ms per interval, the two solves start 0.2 s apart and their predictions overlap for 0.8 s. Choose a future instant in that overlap, for example 2.4 s. There can be two predictions and one realized height for that instant. To judge a prediction, name the time at which it was made. The solver uses a moving reference through the flip. The G1 tracker uses the iLQR update from lecture 6 to improve each window. Committing ten commands fixes the next 0.2 s of motion before the tracker can optimize again. The usual single-command loop can respond at the next sample. [@g1-flip]
+
+## Build one linear MPC update
+
+The G1 predictions use nonlinear robot dynamics. To calculate the effect of replanning by hand, use a linear sampled model with position and input bounds. The execution rule is the same.
 
 Use $k=0,\ldots,N$ for time **inside one prediction**. At every solve $x_0=\hat x$ is the latest state estimate. In deviations from a fixed trim, the finite-horizon problem is
 $$
@@ -152,6 +168,21 @@ This distinction matters in controller reports: infeasibility can mean the state
 
 <!-- present -->
 
+### Translate a ceiling into a bound on future commands
+
+Let $z$ be height, $v$ upward velocity and $a=T/m-g$ acceleration relative to hover. A held input gives $z^+=z+hv+h^2a/2$ and $v^+=v+ha$. Start at 1.86 m, climbing at 1 m/s toward a 2 m ceiling, with up to 4 m/s² of braking. Can the vehicle coast for one 50 ms sample before braking?
+
+<!-- end present -->
+<!-- discuss -->
+
+**Discuss.** Braking now leaves 1.5 cm of clearance. Coasting one sample consumes 5 cm and leaves the vehicle 3.5 cm above the ceiling at its eventual peak. The next predicted height alone would admit the coast command.
+
+<!-- end discuss -->
+
+To build the QP for this model, use $x=(z-z_{\rm ref},v)$, $A=\left[\begin{smallmatrix}1&h\\0&1\end{smallmatrix}\right]$ and $B=(h^2/2,h)^\top$. Select the first component of each predicted state, add back $z_{\rm ref}$ and bound the resulting heights. The P05 baseline predicts 20 samples at 50 ms, checks both height bounds and shifts the remaining accelerations after each solve. Its implementation prices every predicted state and adds a terminal penalty, so its last predicted state receives both weights. Use the same cost convention when comparing solvers. The full attitude/thrust model from the LQR practice becomes the take-home extension. [Open the predictive-control practice](../../practices/p05-predictive-control/README.md)
+
+<!-- present -->
+
 ## Feasibility and safety
 
 If the cart is already inside its stopping distance, changing the solver cannot make a collision-free stop feasible. We must decide how the controller should report or handle that conflict. Soft constraints add penalized slack and can keep a numerical problem solvable. They also permit the modeled violation. Never label a softened collision constraint as a guarantee of collision avoidance. Terminal costs and invariant terminal sets can support stability and recursive-feasibility results under stated assumptions; a finite horizon by itself does not provide those results.
@@ -168,42 +199,6 @@ If the terminal cost also satisfies $V_f(f(x,\kappa(x)))-V_f(x)\le-\ell(x,\kappa
 </details>
 
 For a soft upper limit write $Cx_k\le d+s_k$, $s_k\ge0$, and add $\rho s_k$ to the stage cost. The reported slack has the same units as $Cx_k$. Log the largest slack, the largest hard-bound residual and the solver status separately. In P05 the flight controller falls back to clipped LQR after a failed solve. That command respects the actuator bounds. Check the realized height to find out whether the vehicle stayed in its allowed interval.
-
-<!-- present -->
-
-## Exercise and comparison
-
-Compare MPC with LQR followed by clipping, using identical initial states, bounds, and simulation rates. Plot predicted versus realized motion and count constraint violations. Explain what changes when the horizon doubles.
-
-<!-- end present -->
-
-**Answer guide:** a longer horizon may anticipate braking earlier, but increases computation. It does not automatically improve a poor model or rescue an already infeasible state. See the trajectory-optimization notes for related finite-horizon formulations [@mit-trajopt].
-
-
-<!-- present -->
-
-### Translate a ceiling into a bound on future commands
-
-Let $z$ be height, $v$ upward velocity and $a=T/m-g$ acceleration relative to hover. A held input gives $z^+=z+hv+h^2a/2$ and $v^+=v+ha$. Start at 1.86 m, climbing at 1 m/s toward a 2 m ceiling, with up to 4 m/s² of braking. Can the vehicle coast for one 50 ms sample before braking?
-
-<!-- end present -->
-<!-- discuss -->
-
-**Discuss.** Braking now leaves 1.5 cm of clearance. Coasting one sample consumes 5 cm and leaves the vehicle 3.5 cm above the ceiling at its eventual peak. The next predicted height alone would admit the coast command.
-
-<!-- end discuss -->
-
-To build the QP for this model, use $x=(z-z_{\rm ref},v)$, $A=\left[\begin{smallmatrix}1&h\\0&1\end{smallmatrix}\right]$ and $B=(h^2/2,h)^\top$. Select the first component of each predicted state, add back $z_{\rm ref}$ and bound the resulting heights. The P05 baseline predicts 20 samples at 50 ms, checks both height bounds and shifts the remaining accelerations after each solve. Its implementation prices every predicted state and adds a terminal penalty, so its last predicted state receives both weights. Use the same cost convention when comparing solvers. The full attitude/thrust model from the LQR practice becomes the take-home extension. [Open the predictive-control practice](../../practices/p05-predictive-control/README.md)
-
-<!-- present -->
-
-## Application: two plans for the same takeoff
-
-<figure class="lecture-figure"><img src="images/planning-windows.png" alt="Realized pelvis height and predictions from two consecutive G1 planning windows."><figcaption>Each solve predicts 50 control intervals. Shading marks the 10 intervals committed from the first window before the second plan begins. Both dashed traces are saved solver predictions.</figcaption></figure>
-
-<!-- end present -->
-
-At 20 ms per interval, the two solves start 0.2 s apart and their predictions overlap for 0.8 s. Choose a future instant in that overlap, for example 2.4 s. There can be two predictions and one realized height for that instant. To judge a prediction, name the time at which it was made. The solver uses a moving reference through the flip. Its local trajectory improvement is the iLQR method developed in lecture 7. Here the important design decision is how often to commit controls and replan. [@g1-flip]
 
 <!-- present -->
 
@@ -249,3 +244,13 @@ Watch the G1 center of mass after the lateral push. Which part of the recovery r
 Hold Ctrl and right-drag during playback to start a live MuJoCo run from that frame. The browser replays the saved actuator commands after your push. Compare its response with the original recording on the next loop. This tests sensitivity to a disturbance while holding the command sequence fixed.
 
 <iframe allowfullscreen loading="lazy" class="lecture-experiment" height="540" title="G1 fixed-support MPC after a lateral push" src="../../experiments/control/?task=balance&amp;controller=MPC&amp;embed=1"></iframe>
+
+<!-- present -->
+
+## Exercise and comparison
+
+Compare MPC with LQR followed by clipping, using identical initial states, bounds, and simulation rates. Plot predicted versus realized motion and count constraint violations. Double the horizon while keeping the sample period fixed. At the same measured state, compare the first command and the peak predicted height.
+
+<!-- end present -->
+
+**Answer guide:** a longer horizon may anticipate braking earlier, but increases computation. It does not automatically improve a poor model or rescue an already infeasible state. The next lecture keeps the measure–plan–act loop and chooses the next input by evaluating sampled trajectories. [Lecture 8 · MPPI](../../modules/08-mppi/notes.md)

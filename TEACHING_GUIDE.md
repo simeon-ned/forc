@@ -50,13 +50,13 @@ Practice 02 bridges simulation and manipulator control. Its self-contained `tuto
 
 ## Seven-week teaching edition
 
-Follow the site syllabus for the current lecture order. Weeks 1–4 follow the seven archived lectures, then add MPPI. Teach collocation and iLQR on the same cart-pole task and use the supplied G1 replay for transfer. Weeks 5–6 cover BC, DAgger and RL. Week 7 reserves two guest slots and the project exam. Select the core P02 cells before the P03 arm practice.
+Follow the site syllabus for the current lecture order. End L05 at the upright cart-pole. Start L06 by moving the linearization along a feasible swing, then use iLQR and collocation to construct that swing. Compare the planned and replayed terminal angles. Open L07 by pausing the same swing after a push and asking which inputs the controller can still change. Use the G1 planning windows to discuss commitment time before introducing MPPI in L08. Weeks 5–6 cover BC, DAgger and RL. Week 7 reserves two guest slots and the project exam. Select the core P02 cells before the P03 arm practice.
 
 Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. A slides.md file points to the rendered deck. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
 
 ## Teaching with the worked figures
 
-In the lecture page, **Discuss** gives a question and an answer to use when interpreting a figure. In presentation mode the same text appears in Reveal's speaker view (press **S**). Give students a moment to predict the sign, timing, or failure before explaining the trace. For example, pause L05 when pitch first passes through zero. In L07, ask whether an accurate collocation solution will stay inside the rail during open-loop replay.
+In the lecture page, **Discuss** gives a question and an answer to use when interpreting a figure. In presentation mode the same text appears in Reveal's speaker view (press **S**). Give students a moment to predict the sign, timing, or failure before explaining the trace. For example, pause L05 when pitch first passes through zero. In L06, ask whether an accurate collocation solution will stay inside the rail during open-loop replay.
 
 The per-lecture reading questions are on the [source map](site/content/sources.md). To regenerate the analytical plots and figures from saved experiments, use `python scripts/lecture_case_figures.py` in the course environment. The three-robot and G1 flip renders use the P01 environment and its cached assets with `MUJOCO_GL=egl python scripts/lecture_robot_plate.py`.
 

@@ -1,11 +1,12 @@
 id: 06-mpc
-number: 6
+number: 7
 title: Model predictive control
-week: 3
+week: 4
 duration: 90
 practice: p05-predictive-control
-prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+prerequisites: Finite-horizon LQR, trajectory optimization and tracking a nominal motion.
 outcomes:
+- Turn a finite-horizon planner into a feedback controller by replanning from the measured state.
 - Formulate a finite-horizon constrained controller.
 - Explain receding-horizon execution and feasibility.
 - Compare MPC with saturated LQR fairly.

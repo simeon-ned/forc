@@ -199,14 +199,6 @@ Summing these differences recovers the accumulated cost when the terminal value 
 
 <!-- present -->
 
-## Use the same design to track a trajectory
-
-Given a feasible sequence $\bar x_{k+1}=f_d(\bar x_k,\bar u_k)$, differentiate $f_d$ at each nominal pair. The backward sweep now uses $A_k,B_k$ and returns a separate $K_k$ for each sample. Apply $u_k=\bar u_k-K_k(x_k-\bar x_k)$ in local coordinates. A planner can supply the nominal motion and a stationary regulator can take over at its final equilibrium. [@mit-lqr]
-
-<!-- end present -->
-
-<!-- present -->
-
 ## First application · catch an upright cart-pole
 
 Let $p$ be the cart position and $\theta$ the pole angle measured from upright, positive when the tip leans right. At rest over the origin, the reference state and cart force are zero. The local error is just
@@ -397,3 +389,13 @@ The simulator starts in single support and applies the illustrated push one seco
 The linearization includes the loaded contacts at the reference pose. The controller recomputes all 29 commands every 2 ms, with 12 leg torques and 17 upper-body servo targets clipped to their respective limits. A disturbance that unloads the stance foot changes the dynamics. Deciding when and where to take a recovery step is a planning problem for the later lectures. [@mit-legged]
 
 <iframe allowfullscreen loading="lazy" class="lecture-experiment" height="740" title="Keep G1 balanced on its left foot" src="../../experiments/control/?task=stance&amp;embed=1"></iframe>
+
+<!-- present -->
+
+## Where should we linearize during a swing-up?
+
+Return to the cart-pole. At upright, a fixed state and zero force define the trim. Halfway through a swing, the pole can pass through horizontal with considerable angular velocity. If the cart and pole are exactly on the desired swing at that instant, the tracking error should be zero. Which state and force would you use as the reference for the **next** sample?
+
+<!-- end present -->
+
+To follow a supplied motion, move the reference at every sample. Linearize at each nominal state and force and use the finite-horizon Riccati recursion to compute a gain for each time. This leaves one design question open. Starting from rest with the pole hanging down, which sequence of cart forces produces a swing worth tracking? [Lecture 6 · Trajectory optimization](../../modules/07-trajectory-optimization/notes.md)

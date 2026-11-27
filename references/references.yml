@@ -91,6 +91,12 @@ mit-trajopt-2009:
   author: Russ Tedrake
   url: https://ocw.mit.edu/courses/6-832-underactuated-robotics-spring-2009/2edea6101a80fc202f5ef7472956b580_MIT6_832s09_read_ch12.pdf
   use: Section 12.3 relates a forward shooting rollout to its backward adjoint.
+mit-trajectory-stabilization:
+  short: MIT 6.832, trajectory stabilization
+  title: Trajectory Stabilization and Iterative Linear Quadratic Regulator
+  author: Russ Tedrake
+  url: https://ocw.mit.edu/courses/6-832-underactuated-robotics-spring-2009/resources/lecture-10-trajectory-stabilization-and-iterative-linear-quadratic-regulator/
+  use: Follow the change from fixed-point coordinates to errors about a moving nominal trajectory.
 al-ilqr:
   short: Jackson, AL-iLQR
   title: AL-iLQR Tutorial

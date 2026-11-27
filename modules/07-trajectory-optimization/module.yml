@@ -1,15 +1,18 @@
 id: 07-trajectory-optimization
-number: 7
+number: 6
 title: 'Trajectory optimization: collocation and iLQR'
-week: 4
+week: 3
 duration: 90
 practice: p05-predictive-control
-prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
+prerequisites: Equilibrium linearization and the finite-horizon LQR recursion from lecture 5.
 outcomes:
+- Derive the local error dynamics along a feasible motion and use them for time-varying LQR.
 - Formulate a finite-horizon maneuver.
 - Explain how collocation and iLQR construct a trajectory.
 - Check the trajectory in simulation and inspect constraint violations.
 references:
+- mit-lqr
+- mit-trajectory-stabilization
 - kelly-collocation
 - rawlings-mpc
 - mit-trajopt
