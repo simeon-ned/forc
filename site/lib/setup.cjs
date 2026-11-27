@@ -23,6 +23,8 @@ module.exports = function(config) {
   config.addPassthroughCopy({"node_modules/katex/dist":"vendor/katex"});
   config.addPassthroughCopy({"../CITATION.cff":"CITATION.cff"});
   config.addPassthroughCopy({"../_legacy/content/_sort/05_lqr/04_lqr.pdf":"downloads/legacy-lqr.pdf"});
+  config.addPassthroughCopy({"../_legacy/content/_sort/06_mpc/05_mpc.pdf":"downloads/legacy-mpc.pdf"});
+  config.addPassthroughCopy({"../_legacy/content/_sort/07_trajectory_optimization/06_trajectory_optimization.pdf":"downloads/legacy-trajectory-optimization.pdf"});
   config.addPassthroughCopy({"../practices/p05-predictive-control/swingup.ipynb":"practices/p04-lqr/swingup.ipynb"});
   for (const practice of c.practices.filter(p => Number(p.id.slice(1,3)) >= 4)) {
     config.addPassthroughCopy({['../practices/'+practice.id+'/*.ipynb']:'practices/'+practice.id});

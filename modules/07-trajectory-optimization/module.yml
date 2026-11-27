@@ -10,7 +10,12 @@ outcomes:
 - Explain how collocation and iLQR construct a trajectory.
 - Check the trajectory in simulation and inspect constraint violations.
 references:
+- kelly-collocation
+- rawlings-mpc
 - mit-trajopt
+- mit-trajopt-2009
+- al-ilqr
+- ddp-rigid-body
 - cmu-index
 - g1-flip
 aliases: []

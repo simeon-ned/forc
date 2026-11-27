@@ -10,6 +10,10 @@ outcomes:
 - Explain receding-horizon execution and feasibility.
 - Compare MPC with saturated LQR fairly.
 references:
+- rawlings-mpc
+- boyd-convex
+- osqp-mpc
+- mit-lqr
 - mit-legged
 - cmu-index
 - mit-trajopt

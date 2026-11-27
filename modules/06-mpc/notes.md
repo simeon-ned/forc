@@ -1,3 +1,5 @@
+The LQR lecture ended with an actuator that could saturate after the gain had been computed. Suppose a cart must also stop within a marked bay. How can the controller choose today's force with the last few centimetres of travel already in view?
+
 <!-- present -->
 
 ## Planning repeatedly
@@ -6,16 +8,23 @@ Model predictive control solves a finite-horizon problem from the latest measure
 
 <!-- end present -->
 
-For a linear model,
-$$\min_{x_{0:N},u_{0:N-1}}
-x_N^\top P_fx_N+\sum_{k=0}^{N-1}(x_k^\top Qx_k+u_k^\top Ru_k)$$
-subject to $x_0=\hat x$, $x_{k+1}=Ax_k+Bu_k$, input bounds, and optional state inequalities. With positive semidefinite state costs, positive definite input cost, and linear constraints, this is a convex quadratic program.
+Use $k=0,\ldots,N$ for time **inside one prediction**. At every solve $x_0=\hat x$ is the latest state estimate. In deviations from a fixed trim, the finite-horizon problem is
+$$
+\min_{x_{0:N},u_{0:N-1}}\ \tfrac12 x_N^\top P_f x_N+
+\tfrac12\sum_{k=0}^{N-1}(x_k^\top Qx_k+u_k^\top Ru_k),
+\qquad x_{k+1}=Ax_k+Bu_k .
+$$
+Add admissible state and input sets at their respective samples. With $Q,P_f\succeq0$, $R\succ0$ and affine constraints this is a convex quadratic program (QP). A horizon of $N$ intervals of length $h$ looks $Nh$ seconds ahead. The usual controller commits one interval of that plan.
 
 <!-- present -->
 
 ## Condensing and implementation
 
-Each new measurement starts another optimization. To see what the solver must choose at each update, consider a small linear model. Eliminate the predicted states by repeated substitution and optimize only the control sequence. A general constrained solver can demonstrate the idea, though specialized QP solvers are preferable for larger real-time systems. Shift the previous solution to warm-start the next solve. Report solve-time distributions rather than only an average.
+Stack the future states in $X$ and commands in $U$. Repeated substitution gives $X=S_x\hat x+S_uU$. A ceiling $CX\le d$ becomes a constraint on the commands,
+$$
+CS_uU\le d-CS_x\hat x .
+$$
+When a new measurement arrives, which part of this inequality needs updating? For a fixed linear model and horizon the left-hand matrix can be built once.
 
 <!-- end present -->
 
@@ -28,6 +37,108 @@ $$x_1=A\hat x+Bu_0,\qquad x_2=A^2\hat x+ABu_0+Bu_1.$$
 Stack these as $X=S_x\hat x+S_uU$ with $U=(u_0,u_1)$. Substitution into a quadratic objective gives input Hessian $S_u^\top\bar Q S_u+\bar R$ for the half-scaled cost. A state bound $CX\le d$ becomes $CS_uU\le d-CS_x\hat x$. The measurement changes the linear term and bounds at each solve. Tedrake's trajectory optimization chapter compares eliminating states with keeping them as decision variables. [@mit-trajopt]
 
 </details>
+
+### Price a whole input sequence
+
+Stack $x_1,\ldots,x_N$ into $X$ and $u_0,\ldots,u_{N-1}$ into $U$. For $i=1,\ldots,N$, block row $i$ of $S_x$ is $A^i$. Input $u_j$ contributes $A^{i-1-j}B$ to $x_i$ when $j<i$ and zero otherwise. Each column therefore describes the future effect of one control impulse. With $n$ states and $m$ inputs, $S_u$ has $Nn$ rows and $Nm$ columns.
+
+Use $\bar Q=\operatorname{diag}(Q,\ldots,Q,P_f)$ with $N$ blocks and $\bar R=I_N\otimes R$. The price of $x_0$ is constant during this solve. Substitution leaves
+$$
+J(U)=\tfrac12 U^\top H U+g^\top U+c(\hat x),\qquad
+H=\bar R+S_u^\top\bar Q S_u,\quad g=S_u^\top\bar Q S_x\hat x .
+$$
+Without bounds, solve $HU=-g$. Positive input curvature makes the minimizer unique. Its first block is exactly the first finite-horizon LQR action for the same weights. If $P_f$ is the stabilizing discrete Riccati solution, the backward recursion starts at its fixed point, so this action agrees with infinite-horizon LQR for every $N\ge1$. The same plan solves the constrained problem whenever it satisfies every bound. [@mit-lqr]
+
+<!-- present -->
+
+## Work a terminal bound by hand
+
+Move a slider with $x_{k+1}=x_k+u_k$ in normalized units. Start at $x_0=1$ and take two steps with $Q=R=P_f=1$. LQR chooses $U=(-0.6,-0.2)$ and ends at $x_2=0.2$. Both commands fit the actuator bound $|u_k|\le0.7$. Now require $|x_2|\le0.1$. Which command must change first?
+
+<!-- end present -->
+<!-- discuss -->
+
+**Discuss.** Clipping either LQR command leaves the original plan intact. The tighter docking tolerance changes the first action even though the actuator has room in both directions.
+
+<!-- end discuss -->
+
+The unrestricted minimum lies above the terminal interval. At its upper face, $u_1=-0.9-u_0$. Insert this into the cost and differentiate along the face to obtain $3u_0+1.9=0$. Thus $u_0=-19/30$, $u_1=-4/15$, and both commands still fit.
+
+<details class="derivation">
+<summary>How can we certify that this choice of active bound is correct?</summary>
+
+Write all bounds as $GU\le b$. At a candidate solution, a row is **active** when it holds with equality. Assign each row a multiplier $\lambda_i$ and form the Lagrangian $J(U)+\lambda^\top(GU-b)$. The Karush–Kuhn–Tucker (KKT) conditions for this QP are
+$$
+GU\le b,\quad \lambda\ge0,\quad HU+g+G^\top\lambda=0,\quad
+\lambda_i(G_iU-b_i)=0\quad\text{for each row }i .
+$$
+The last condition is *complementary slackness*. A bound with room to spare has zero multiplier. At the proposed docking solution the cost gradient is $(-1/6,-1/6)^\top$. The upper docking row has normal $(1,1)$, so assigning it $\lambda=1/6$ and all other rows zero cancels that gradient. The commands are feasible and the cost is strictly convex, so this certifies the unique minimum. Widen just the upper docking bound by a small $\epsilon$. The optimal cost falls by approximately $\epsilon/6$ while this active set persists. [@boyd-convex]
+
+</details>
+
+### Implement two MPC updates
+
+Run this example in the P05 Python environment. The two rows of the prediction matrix give $x_1=x_0+u_0$ and $x_2=x_0+u_0+u_1$. The terminal interval becomes two bounds on a single row. Only the measurement-dependent terms need updating between solves.
+
+~~~python
+import numpy as np
+from scipy.optimize import LinearConstraint, minimize
+
+Su = np.array([[1., 0.], [1., 1.]])
+H = np.eye(2) + Su.T @ Su
+
+def plan(measured, guess):
+    free = np.full(2, measured)
+    g = Su.T @ free
+    dock = LinearConstraint(Su[-1:], -0.1 - measured, 0.1 - measured)
+    result = minimize(lambda u: 0.5 * u @ H @ u + g @ u, guess,
+                      jac=lambda u: H @ u + g, method="SLSQP",
+                      bounds=[(-0.7, 0.7)] * 2, constraints=[dock],
+                      options={"ftol": 1e-12})
+    if not result.success:
+        raise RuntimeError(result.message)
+    return result.x, free + Su @ result.x
+
+u, x = plan(1., np.zeros(2))
+np.testing.assert_allclose(u, [-19/30, -4/15], atol=1e-7)
+measured = x[0] + 0.1                  # disturbance after the first action
+next_u, next_x = plan(measured, [u[1], 0.])
+print(u[1], next_u[0], next_x[-1])
+~~~
+
+The old second command is about $-0.267$. After the disturbance the measured state is $0.467$. The new two-step problem chooses $-0.280$ and predicts a terminal state of $0.0933$, inside the docking interval. To isolate the effect of the disturbance, set it to zero and solve again. Starting at $0.367$, the new plan would choose $-0.220$. Even in that case the old second command and the new first command differ because the new deadline is one sample later. Try a measurement of $1.6$. Even two full negative commands leave $0.2$, so the new problem is infeasible. The shifted plan supplies a solver starting point, while the estimate sets the physical start.
+
+<details class="derivation">
+<summary>What does explicit MPC store for this slider?</summary>
+
+Near the origin the first command is $-3\hat x/5$ and the final state is $\hat x/5$. The terminal bound first becomes active at $\hat x=0.5$ on the positive side. With that face active, substitute $u_1=0.1-\hat x-u_0$ into the objective as above. This branch gives $u_0=(0.1-2\hat x)/3$ until the lower actuator bound is reached at $\hat x=1.1$. The two formulas agree at the switch. Each choice of active constraints gives a linear stationarity system with an affine right-hand side in the measurement. Explicit MPC precomputes such regions and evaluates the corresponding affine law online. The number of regions can grow rapidly with horizon and dimension.
+
+</details>
+
+### When to keep the state variables
+
+One equality $x_{k+1}-Ax_k-Bu_k=0$ couples only three neighboring variable blocks. Keeping these rows makes the QP larger, but its dynamics Jacobian stays sparse and a height bound can be placed directly on each height. In the condensed QP, late state bounds can involve every earlier input. For an unstable $A$, powers of $A$ can make those rows badly scaled. The legacy MPC lecture gives a third construction. Set $u_k=-Kx_k+c_k$ with a stabilizing gain and optimize the corrections $c_k$. Predictions now propagate with $A-BK$. Apply the physical bounds and effort cost to the reconstructed $u_k$. [@mit-trajopt]
+
+For output tracking with $y=Cx$, price $(Cx-r)^\top Q_y(Cx-r)/2$. The induced state curvature is $C^\top Q_y C$ and the linear coefficient is $-C^\top Q_y r$. In the one-axis flight model a height sensor sees position, while prediction also needs vertical velocity. Supply both through a state estimate. Along a moving feasible reference, use the sampled Jacobians $A_k,B_k$ at each knot and express thrust limits relative to the reference thrust there. [Original FORC MPC slides](../../downloads/legacy-mpc.pdf)
+
+The OSQP maintainers give a runnable sparse quadcopter QP. Trace the first block of equality rows in their Python example. With their sign convention those rows read $-x_0=-\hat x$, so both bounds on the rows must become $-\hat x$ at the next measurement. Their example sets up the sparse matrices once, checks the solve status, applies the first input, and updates those bounds in the existing solver. This shows which data can be reused when the model, weights, limits and reference stay fixed. [@osqp-mpc]
+
+<!-- present -->
+
+## Why can a controller that replans every step miss a fixed target?
+
+Suppose the slider drifts by a constant $d$ each sample, so the plant obeys $x^+=x+u+d$. Ask it to hold $x=r$. A planner using $x^+=x+u$ and the one-step cost $[(x+u-r)^2+u^2]/2$ chooses $u=-(x-r)/2$. The true error then obeys $e^+=e/2+d$. Where will the slider settle if $d=0.12$?
+
+<!-- end present -->
+<!-- discuss -->
+
+**Discuss.** At steady state $e=2d=0.24$. That persistent error is what makes the nominal law request the $-0.12$ holding command. To hold exactly at $r$, give the planner a model and a steady input target that account for the drift.
+
+<!-- end discuss -->
+
+In a noise-free trial, estimate the bias from one transition, $\hat d=x_k-x_{k-1}-u_{k-1}^{\rm applied}$. The target pair is now $x_s=r,\ u_s=-\hat d$. Predict with the estimated drift and price effort about $u_s$. Minimizing $[(x+u+\hat d-r)^2+(u-u_s)^2]/2$ gives $u=-\hat d-e/2$. With an accurate estimate, the error halves each step.
+
+For a linear plant $x^+=Ax+Bu+E d$ with measured output $y=Cx$, the same target calculation solves $(I-A)x_s-Bu_s=E\hat d$ and $Cx_s=r$ subject to the physical limits. Offset-free tracking requires an attainable equilibrium, enough measurements to estimate the relevant disturbance, and a stabilizing regulator. With noisy measurements, an observer can estimate state and bias together using $d^+=d$ as the disturbance prediction. Rawlings, Mayne and Diehl develop this construction in §1.5. [@rawlings-mpc]
 
 <!-- present -->
 
@@ -47,7 +158,16 @@ If the cart is already inside its stopping distance, changing the solver cannot 
 
 <!-- end present -->
 
-If a solve fails, use a declared fallback that respects actuator limits and terminate when the safe operating envelope is lost. Reusing an arbitrary stale command is not a general safe fallback.
+<details class="derivation">
+<summary>Why append a terminal controller to last time's plan?</summary>
+
+Suppose an optimal feasible plan ends in a terminal set $\mathcal X_f$. Choose a local law $\kappa$ that respects state and input limits throughout that set and sends every point in it back into the set. With exact dynamics, fixed constraints and an undisturbed first step, the next measurement equals the old $x_1$. Dropping $u_0$ and appending $\kappa(x_N)$ constructs a feasible candidate of length $N$ from that measurement. This is the recursive-feasibility argument.
+
+If the terminal cost also satisfies $V_f(f(x,\kappa(x)))-V_f(x)\le-\ell(x,\kappa(x))$ on the set, the candidate's cost is at most the old optimum less the first stage cost. The new optimum is no larger than this feasible candidate. A positive definite stage cost then gives a decrease away from the target. A disturbance can break the first equality in this argument. For the slider, $\kappa(x)=-x/2$ keeps the docking interval invariant. With this law the stage costs $5x^2/8$ and the terminal value drops by $3P_fx^2/8$. Thus $P_f\ge5/3$ suffices for this decrease proof, although the example with $P_f=1$ already has an invariant terminal interval.
+
+</details>
+
+For a soft upper limit write $Cx_k\le d+s_k$, $s_k\ge0$, and add $\rho s_k$ to the stage cost. The reported slack has the same units as $Cx_k$. Log the largest slack, the largest hard-bound residual and the solver status separately. In P05 the flight controller falls back to clipped LQR after a failed solve. That command respects the actuator bounds. Check the realized height to find out whether the vehicle stayed in its allowed interval.
 
 <!-- present -->
 
@@ -60,7 +180,20 @@ Compare MPC with LQR followed by clipping, using identical initial states, bound
 **Answer guide:** a longer horizon may anticipate braking earlier, but increases computation. It does not automatically improve a poor model or rescue an already infeasible state. See the trajectory-optimization notes for related finite-horizon formulations [@mit-trajopt].
 
 
-The practice solves a constrained vertical-flight problem. Position and velocity form a double-integrator state around hover. Input is acceleration relative to gravity, with bounds derived from thrust and mass. This is explicitly a one-axis quadrotor model. The full attitude/thrust model from Practice 4 becomes the take-home extension.
+<!-- present -->
+
+### Translate a ceiling into a bound on future commands
+
+Let $z$ be height, $v$ upward velocity and $a=T/m-g$ acceleration relative to hover. A held input gives $z^+=z+hv+h^2a/2$ and $v^+=v+ha$. Start at 1.86 m, climbing at 1 m/s toward a 2 m ceiling, with up to 4 m/s² of braking. Can the vehicle coast for one 50 ms sample before braking?
+
+<!-- end present -->
+<!-- discuss -->
+
+**Discuss.** Braking now leaves 1.5 cm of clearance. Coasting one sample consumes 5 cm and leaves the vehicle 3.5 cm above the ceiling at its eventual peak. The next predicted height alone would admit the coast command.
+
+<!-- end discuss -->
+
+To build the QP for this model, use $x=(z-z_{\rm ref},v)$, $A=\left[\begin{smallmatrix}1&h\\0&1\end{smallmatrix}\right]$ and $B=(h^2/2,h)^\top$. Select the first component of each predicted state, add back $z_{\rm ref}$ and bound the resulting heights. The P05 baseline predicts 20 samples at 50 ms, checks both height bounds and shifts the remaining accelerations after each solve. Its implementation prices every predicted state and adds a terminal penalty, so its last predicted state receives both weights. Use the same cost convention when comparing solvers. The full attitude/thrust model from the LQR practice becomes the take-home extension. [Open the predictive-control practice](../../practices/p05-predictive-control/README.md)
 
 <!-- present -->
 

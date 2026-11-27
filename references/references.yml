@@ -54,13 +54,55 @@ mit-lqr:
   url: "https://underactuated.csail.mit.edu/lqr.html"
   use: "Read the LQR derivation and local stabilization discussion; translate configuration errors into MuJoCo tangent coordinates."
   accessed: "2026-09-11"
+rawlings-mpc:
+  short: Rawlings, Mayne and Diehl
+  title: "Model Predictive Control: Theory, Computation, and Design (2nd ed.)"
+  author: James B. Rawlings, David Q. Mayne and Moritz M. Diehl
+  url: https://sites.engineering.ucsb.edu/~jbraw/mpc/
+  use: Read §1.5 on steady-state targets under disturbances and §8.7.1 on sequential quadratic programming.
+boyd-convex:
+  short: Boyd and Vandenberghe
+  title: Convex Optimization
+  author: Stephen Boyd and Lieven Vandenberghe
+  url: https://web.stanford.edu/~boyd/cvxbook/
+  use: Sections 5.5–5.6 relate KKT optimality conditions to the sensitivity of the optimal cost.
+osqp-mpc:
+  short: OSQP quadcopter example
+  title: Model Predictive Control (MPC)
+  author: OSQP developers
+  url: https://osqp.org/docs/examples/mpc.html
+  use: Trace the sparse QP setup, initial-state bounds and first command in the Python example.
+kelly-collocation:
+  short: Kelly, direct collocation
+  title: "An Introduction to Trajectory Optimization: How to Do Your Own Direct Collocation"
+  author: Matthew Kelly
+  url: https://doi.org/10.1137/16M1062569
+  use: Work through the block-move and cart-pole examples, then compare the interpolation and error checks.
 mit-trajopt:
   short: "MIT trajectory optimization"
   title: "Trajectory Optimization"
   author: "Russ Tedrake"
-  url: "https://underactuated.csail.mit.edu/trajopt.html"
+  url: "https://underactuated.mit.edu/trajopt.html"
   use: "Compare shooting and transcription; the course uses small Python examples before large robot optimization."
   accessed: "2026-09-11"
+mit-trajopt-2009:
+  short: MIT 6.832, chapter 12
+  title: Trajectory Optimization, Underactuated Robotics (Spring 2009)
+  author: Russ Tedrake
+  url: https://ocw.mit.edu/courses/6-832-underactuated-robotics-spring-2009/2edea6101a80fc202f5ef7472956b580_MIT6_832s09_read_ch12.pdf
+  use: Section 12.3 relates a forward shooting rollout to its backward adjoint.
+al-ilqr:
+  short: Jackson, AL-iLQR
+  title: AL-iLQR Tutorial
+  author: Brian Jackson
+  url: https://bjack205.github.io/papers/AL_iLQR_Tutorial.pdf
+  use: Follow the backward and forward passes and the outer multiplier and penalty updates.
+ddp-rigid-body:
+  short: Nganga and Wensing, rigid-body DDP
+  title: Accelerating Second-Order Differential Dynamic Programming for Rigid-Body Systems
+  author: John N. Nganga and Patrick M. Wensing
+  url: https://arxiv.org/pdf/2103.03293
+  use: Sections II–III derive the dynamics curvature correction and its tensor-free evaluation.
 mit-multibody:
   short: "MIT multibody dynamics"
   title: "Multi-Body Dynamics"
