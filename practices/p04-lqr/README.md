@@ -1,73 +1,41 @@
-## Aim
+The practice starts with a cart that must move away from its mark to catch a leaning pole. Once we understand that first force, we can follow the same feedback calculation on a hovering X2 and on Go2 holding a handstand on its two front feet. The notebook contains the two worked examples, including a replay of the cart trajectory. In the final exercise you design the Go2 controller in a Python script. Allow about two hours for the practice. [Open the Python notebook](hover.ipynb)
 
-Build the same local stabilization pipeline for the cart-pole and Menagerie Skydio X2. The X2 trim, rotor sites and 0–13 N thrust bounds come from its MJCF.
+<details>
+<summary>Running the practice locally</summary>
 
-**Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
-
-## Run from this repository
-
-Run from the repository root. See the [shared setup guide](../README.md) for uv, conda, rendering, and installing all practices.
-
-~~~bash
-uv sync --locked --extra p04
-uv run --locked --extra p04 python practices/p04-lqr/run.py
-~~~
-
-For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+Launch JupyterLab from the repository root. The shared setup guide covers installation and rendering. [Practice setup](../README.md)
 
 ~~~bash
 uv run --locked --extra p04 --extra notebooks jupyter lab practices/p04-lqr/hover.ipynb
 ~~~
 
-With the course conda environment activated:
+Near the end of the hover section, run the viewer cell on a desktop kernel. Once the X2 settles, double-click its fuselage and Ctrl + right-drag to push it. Ctrl + left-drag applies a torque. The X2 viewer applies 10% of the native mouse force and torque. Press R to reset and close the window to return to Jupyter. Set `OPEN_VIEWER = False` to skip the window.
+
+For Go2, start the native viewer from the repository root.
 
 ~~~bash
-python scripts/setup_conda.py p04
-python practices/p04-lqr/run.py
+uv run --locked --extra p04 python practices/p04-lqr/run.py
 ~~~
 
-The program writes configuration, MuJoCo version, and metrics to outputs/p04-lqr/metrics.json. Experiments with a time history also write trajectory.csv. These are generated results and are not source material.
+On macOS use `mjpython` in place of `python` for the Go2 viewer. Double-click the trunk and use the same mouse controls as on the X2. Go2 applies 5% of the native mouse force and torque. The viewer runs until you close it. R resets the stance so you can repeat a push.
 
-Use a separate configuration and output directory for each variation:
+Start with `stance_reference` in the practice script. It loads Go2 with its trunk pitched 85° nose-down and both hind legs in the air. The script adjusts the trunk height and front-leg angles until the two front contacts balance gravity. MuJoCo inverse dynamics then gives the joint torques that hold the pose. The first TODO asks for the sampled state and input matrices around that equilibrium. The second asks for the discrete LQR gain. Run the starter once to record the zero-torque baseline. Gravity, contact and the scheduled pushes remain active. Use the MuJoCo and SciPy calls from the notebook to complete both TODOs, then repeat the trials with feedback. You can follow each applied force and foot-clearance measurement in `push_trial`. [Open the practice script](run.py)
 
 ~~~bash
-uv run --locked --extra p04 python practices/p04-lqr/run.py --config practices/p04-lqr/config.yml --output outputs/p04-lqr/baseline
+uv run --locked --extra p04 python practices/p04-lqr/run.py --headless --output outputs/p04-lqr/baseline
+# After completing both TODOs
+uv run --locked --extra p04 python practices/p04-lqr/run.py --headless --output outputs/p04-lqr/lqr
 ~~~
 
-Keep the original configuration as the baseline. Record all changes in your report; avoid changing several physical and numerical parameters at once.
+With conda, install the profile using `python scripts/setup_conda.py p04` and run `python practices/p04-lqr/run.py`. In headless mode the completed script checks the gain dimensions and closed-loop poles, then applies a 0.1 s push in each of four separate eight-second runs. The trunk receives +6 N and −6 N along world x (fore–aft), then +20 N and −20 N along world y (sideways). Each output directory contains a `metrics.json` with the controller mode, recovery metrics and, for LQR, the pole magnitude. The time histories for all four pushes are in `trajectory.csv`, with columns for horizontal COM offset, both hind-foot clearances, trunk orientation error, and whether both front feet were the only floor contacts. Use `--config` and `--output` to keep separate trials.
 
-## Tasks
+</details>
 
-1. Verify the nominal cart-pole and quadrotor states are equilibria before differentiating.
-2. Inspect A and B dimensions and compute the closed-loop eigenvalues.
-3. Run small-error nonlinear rollouts with actuator clipping and report initial/final tangent error.
-4. Increase the initial pole angle or vehicle tilt. Identify where the local controller fails.
+<details>
+<summary>Submission and reading</summary>
 
-## Expected checks
+Include your completed Go2 script, configuration, run command, and a labeled plot or numerical comparison for each application. The final notebook section lists the measurements for your discussion. The rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
 
-The full vehicle uses a 12-dimensional tangent error, 13 stored qpos-plus-qvel entries, and four thrust inputs. The closed-loop spectral radius should be below one near the tested equilibrium.
+The lecture and simulator references are [@mit-lqr], [@mit-legged], and [@mujoco-api].
 
-## Submission
-
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
-
-## Extension
-
-Implement finite-horizon time-varying LQR around a feasible reference. Compare with the fixed hover gain using paired disturbances.
-
-## Reading
-
-[@mit-lqr] · [@cmu-index] · [@mujoco-api]
-
-## Six-degree-of-freedom hover and actuator limits
-
-[Open the practice notebook](hover.ipynb). Start from a coupled translation and rotation, vary the target heading, and verify a column of the tangent-space Jacobian.
-
-[Open the hover browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=hover).
-
-
-## Compare three equilibria
-
-Begin with the [upright cart-pole](https://simeon-ned.github.io/forc/experiments/control/?task=upright). Predict the first force from the four signed state errors and the gain given in lecture 5. Follow the pole angle and cart displacement separately. In the hover notebook, identify which part of that feedback calculation changes when the configuration contains a quaternion.
-
-Finish with [G1 single-leg balance](https://simeon-ned.github.io/forc/experiments/control/?task=stance). Compare the center-of-mass excursion after the standard 15 N pulse with the excursion after a pulse of your choice. Record the minimum clearance of the raised foot. Explain why the gain was computed with the left foot already loaded.
+</details>

@@ -52,43 +52,92 @@ def linearize_equilibrium(m, d):
     A=np.zeros((n,n)); B=np.zeros((n,m.nu))
     mujoco.mj_forward(m,d)
     mujoco.mjd_transitionFD(m,d,1e-6,1,A,B,None,None)
+    # Refresh forces and accelerations at trim after the derivative probes.
+    mujoco.mj_forward(m, d)
     return A,B
 
-def lqr(cfg):
-    """Stabilize cart-pole and full free-joint quadrotor near their equilibria."""
+def _regulation_trial(model, ref, A, B, Q, effort, release, steps, save_states=False):
     import mujoco
-    from . import models
 
-    metrics={}; trace=[]
-    for name in ("cartpole","quadrotor"):
-        m=getattr(models,name)(cfg["dt"]); ref=mujoco.MjData(m)
-        if name=="quadrotor": ref.ctrl[:]=m.key("hover").ctrl
-        mujoco.mj_forward(m,ref)
-        qref=ref.qpos.copy(); vref=ref.qvel.copy(); uref=ref.ctrl.copy()
-        equilibrium_acc=float(np.linalg.norm(ref.qacc))
-        A,B=linearize_equilibrium(m,ref)
-        Q=np.diag([15,50,2,3] if name=="cartpole" else [20,20,40,10,10,5,2,2,4,1,1,1])
-        K,P=dlqr(A,B,Q,np.eye(m.nu)*0.1)
-        d=mujoco.MjData(m); d.qpos[:]=qref
-        if name=="cartpole": d.qpos[:]=[0.15,0.12]
-        else:
-            perturb=np.array([0.12,-0.10,0.12,0.06,-0.04,0.05])
-            mujoco.mj_integratePos(m,d.qpos,perturb,1.0)
-        start=float(np.linalg.norm(tangent_error(m,qref,d.qpos,vref,d.qvel)))
-        errors=[]; clips=0
-        for _ in range(cfg["steps"]):
-            e=tangent_error(m,qref,d.qpos,vref,d.qvel)
-            u=uref-K@e
-            limited=np.clip(u,m.actuator_ctrlrange[:,0],m.actuator_ctrlrange[:,1])
-            clips+=int(np.any(np.abs(limited-u)>1e-10))
-            d.ctrl[:]=limited; mujoco.mj_step(m,d)
-            en=float(np.linalg.norm(tangent_error(m,qref,d.qpos,vref,d.qvel))); errors.append(en)
-            if name=="quadrotor": trace.append([d.time,*d.qpos,*d.qvel])
-        metrics[name]={"nq":m.nq,"nv":m.nv,"equilibrium_acceleration":equilibrium_acc,
-            "closed_loop_spectral_radius":float(np.abs(np.linalg.eigvals(A-B@K)).max()),
-            "initial_error":start,"final_error":errors[-1],
-            "rms_tangent_error":float(np.sqrt(np.mean(np.square(errors)))),"saturation_fraction":clips/cfg["steps"]}
-    return metrics,(["time","x","y","z","qw","qx","qy","qz","vx","vy","vz","wx","wy","wz"],trace)
+    gain, _ = dlqr(A, B, Q, effort * np.eye(model.nu))
+    state = mujoco.MjData(model)
+    state.qpos[:] = ref.qpos
+    mujoco.mj_integratePos(model, state.qpos, np.asarray(release), 1.0)
+    errors, outside, states = [], [], []
+    peak = 0.0
+    clipped = 0
+    for k in range(steps):
+        error = tangent_error(model, ref.qpos, state.qpos, ref.qvel, state.qvel)
+        requested = ref.ctrl - gain @ error
+        state.ctrl[:] = np.clip(requested, *model.actuator_ctrlrange.T)
+        if k == 0:
+            initial = float(np.linalg.norm(error))
+            first_requested, first_applied = requested.tolist(), state.ctrl.tolist()
+        clipped += int(np.any(np.abs(requested - state.ctrl) > 1e-10))
+        peak = max(peak, float(np.max(np.abs(state.ctrl))))
+        outside.append(np.max(np.abs(error[:model.nv])) > 0.01)
+        mujoco.mj_step(model, state)
+        errors.append(np.linalg.norm(tangent_error(model, ref.qpos, state.qpos, ref.qvel, state.qvel)))
+        if save_states:
+            states.append([state.time, *state.qpos, *state.qvel])
+
+    metrics = dict(nq=model.nq, nv=model.nv, equilibrium_acceleration=float(np.linalg.norm(ref.qacc)),
+                   closed_loop_spectral_radius=float(np.max(np.abs(np.linalg.eigvals(A - B @ gain)))),
+                   initial_error=initial, final_error=float(errors[-1]),
+                   rms_tangent_error=float(np.sqrt(np.mean(np.square(errors)))),
+                   saturation_fraction=clipped / steps, clipped_samples=clipped,
+                   first_requested_N=first_requested, first_applied_N=first_applied, peak_applied_N=peak)
+    if model.nv == 6:
+        last_outside = np.flatnonzero(outside)
+        settled = int(last_outside[-1]) + 1 if last_outside.size else 0
+        metrics["pose_settling_s"] = settled * model.opt.timestep if settled < steps else None
+    return metrics, states
+
+
+def lqr(cfg):
+    """Run the configured local stabilization trials and save the baseline hover trajectory."""
+    import mujoco
+    from .models import cartpole, quadrotor
+
+    cart = cartpole(cfg["dt"])
+    upright = mujoco.MjData(cart)
+    A, B = linearize_equilibrium(cart, upright)
+    metrics = {}
+    metrics["cartpole"], _ = _regulation_trial(cart, upright, A, B, np.diag([15, 50, 2, 3]),
+                                               0.1, [0.15, 0.12], cfg["steps"])
+
+    x2 = quadrotor(cfg["dt"])
+    hover = mujoco.MjData(x2)
+    hover.ctrl[:] = x2.key("hover").ctrl
+    A, B = linearize_equilibrium(x2, hover)
+    Q = np.diag([20, 20, 40, 10, 10, 5, 2, 2, 4, 1, 1, 1])
+    release = cfg.get("hover_release", [0.12, -0.10, 0.12, 0.06, -0.04, 0.05])
+    metrics["quadrotor"], states = _regulation_trial(x2, hover, A, B, Q, 0.1, release, cfg["steps"], True)
+    if "comparison_rotor_effort" in cfg:
+        metrics["quadrotor_high_effort_penalty"], _ = _regulation_trial(
+            x2, hover, A, B, Q, cfg["comparison_rotor_effort"], release, cfg["steps"])
+
+    if "stance_push_N" in cfg:
+        from .go2_stance import push_trial, stance_reference, stance_weights
+
+        model, ref = stance_reference()
+        A, B = linearize_equilibrium(model, ref)
+        gain, _ = dlqr(A, B, *stance_weights(model))
+
+        def control(state):
+            error = tangent_error(model, ref.qpos, state.qpos, ref.qvel, state.qvel)
+            state.ctrl[:] = np.clip(ref.ctrl - gain @ error, *model.actuator_ctrlrange.T)
+
+        fore_aft = cfg["stance_push_N"]
+        lateral = cfg.get("stance_lateral_push_N", fore_aft)
+        pushes = ((fore_aft, 0), (-fore_aft, 0), (0, lateral), (0, -lateral))
+        metrics["go2_stance"] = {
+            "closed_loop_spectral_radius": float(np.max(np.abs(np.linalg.eigvals(A - B @ gain)))),
+            "trials": [push_trial(model, ref, control, fx, fy)[0] for fx, fy in pushes],
+        }
+    columns = ["time", "x", "y", "z", "qw", "qx", "qy", "qz", "vx", "vy", "vz", "wx", "wy", "wz"]
+    return metrics, (columns, states)
+
 
 def predictive(cfg):
     """Compare MPC, clipped LQR, and MPPI-inspired weighted shooting in vertical flight."""

@@ -26,7 +26,9 @@ def main():
             env.pop("CONDA_PREFIX", None)
             env["UV_PROJECT_ENVIRONMENT"] = str(directory / "venv")
             python = directory / "venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-            entry = PRACTICES[profile] / ("check.py" if profile == "p01" else "run.py")
+            entry = PRACTICES[profile] / "check.py"
+            if not entry.is_file():
+                entry = entry.with_name("run.py")
             reference = ([str(python), str(entry), "--output", str(directory / "output")]
                          if entry.exists() else
                          [str(python), str(ROOT / "scripts/run_practices.py"), "--practice", profile])

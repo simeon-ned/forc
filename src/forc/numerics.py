@@ -43,10 +43,13 @@ def rk4(f, x, dt):
     k1=f(x); k2=f(x+dt*k1/2); k3=f(x+dt*k2/2); k4=f(x+dt*k3)
     return x+dt*(k1+2*k2+2*k3+k4)/6
 
-def run_cli(experiment, practice_dir):
+def run_cli(experiment, practice_dir, *, viewer=None):
     parser=argparse.ArgumentParser(description=experiment.__doc__)
     parser.add_argument("--config", type=Path, default=practice_dir/"config.yml")
     parser.add_argument("--output", type=Path)
+    if viewer is not None:
+        parser.add_argument("--headless", action="store_true",
+                            help="Run and save the scripted trials. Supplying --output also selects this mode.")
     args=parser.parse_args()
     with args.config.open() as stream:
         config=yaml.safe_load(stream)
@@ -57,6 +60,9 @@ def run_cli(experiment, practice_dir):
         raise ValueError("dt must be a finite positive number.")
     if not isinstance(config.get("seed", 0), int):
         raise ValueError("seed must be an integer.")
+    if viewer is not None and not args.headless and args.output is None:
+        viewer(config)
+        return
     output=args.output or practice_dir.parents[1]/"outputs"/practice_dir.name
     output.mkdir(parents=True, exist_ok=True)
     metrics, trace=experiment(config)

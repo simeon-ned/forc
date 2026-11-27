@@ -36,6 +36,8 @@ module.exports = function(config) {
   config.addPassthroughCopy({"../practices/p01-simulation/tutorial.ipynb":"practices/p01-simulation/tutorial.ipynb"});
   config.addPassthroughCopy({"../practices/p01-simulation/run.py":"practices/p01-simulation/run.py"});
   config.addPassthroughCopy({"../practices/p03-manipulator/pose-error-nullspace.pdf":"practices/p03-manipulator/pose-error-nullspace.pdf"});
+  config.addPassthroughCopy({"../practices/p04-lqr/run.py":"practices/p04-lqr/run.py"});
+  config.addPassthroughCopy({"../practices/p04-lqr/hover_viewer.py":"practices/p04-lqr/hover_viewer.py"});
   config.addPassthroughCopy({"../practices/p03-manipulator/panda_cube.py":"practices/p03-manipulator/panda_cube.py"});
   config.addPassthroughCopy({"../practices/p03-manipulator/*.ipynb":"practices/p03-manipulator"});
   config.addPassthroughCopy({"../practices/p02-control-basics/tutorial.ipynb":"practices/p02-control-basics/tutorial.ipynb"});

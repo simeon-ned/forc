@@ -16,7 +16,7 @@ from scipy.optimize import least_squares
 from forc.labs import dlqr, linearize_equilibrium
 from forc.scenes import load_robot
 from forc.models import cartpole
-from forc.numerics import tangent_error
+from forc.stance import stance_rollout, stance_weights
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "site/public/experiments/control/data"
@@ -143,31 +143,15 @@ def main():
     cart_response(cart, trim, K)
     m = mujoco.MjModel.from_xml_path(str(DEST / "g1-balance-live.xml"))
     ref = stance_trim(m)
-    Q = np.diag(np.r_[[400, 600, 500, 250, 200, 60], np.full(m.nu, 8.0),
-                      np.full(6, 8.0), np.full(m.nu, 0.15)])
-    R = np.diag(np.where(m.actuator_gainprm[:, 0] == 1, 0.001, 8.0))
+    Q, R = stance_weights(m)
     gain = export("stance", m, ref, Q, R)
     stance_figure(ref, verify_stance(m, ref, gain))
 
 
 def verify_stance(m, ref, gain):
-    d = mujoco.MjData(m)
-    d.qpos[:] = ref.qpos
-    pelvis = m.body("pelvis").id
-    left, right = [m.body(side + "_ankle_roll_link").id for side in ("left", "right")]
-    pads = np.flatnonzero(m.geom_bodyid == right)
-    trace = []
-    for k in range(4000):
-        e = tangent_error(m, ref.qpos, d.qpos, ref.qvel, d.qvel)
-        d.ctrl[:] = np.clip(ref.ctrl - gain @ e, *m.actuator_ctrlrange.T)
-        d.xfrc_applied[pelvis, 1] = 15 if 500 <= k < 550 else 0
-        mujoco.mj_step(m, d)
-        mujoco.mj_forward(m, d)
-        contact_bodies = {m.geom_bodyid[g] for c in d.contact for g in c.geom}
-        assert left in contact_bodies and contact_bodies <= {0, left}, (k, contact_bodies)
-        clearance = min(d.geom_xpos[pads, 2] - m.geom_size[pads, 0])
-        trace.append([d.time, d.subtree_com[pelvis, 1]-ref.subtree_com[pelvis, 1], clearance])
-    trace = np.asarray(trace)
+    response = stance_rollout(m, ref, lambda e: ref.ctrl - gain @ e)
+    assert response[:, 3].all(), "Ground support changed during the lecture rollout"
+    trace = response[:, :3]
     print("15 N lateral push: peak COM error, min clearance, final COM error",
           abs(trace[:, 1]).max(), trace[:, 2].min(), trace[-1, 1])
     assert trace[:, 2].min() > 0.18 and abs(trace[-1, 1]) < 0.001

@@ -36,7 +36,7 @@ def main():
             continue
         spec = yaml.safe_load(metadata.read_text())
         entry = metadata.parent / spec['entrypoint']
-        if metadata.parent.name == 'p01-simulation':
+        if entry.with_name('check.py').is_file():
             entry = entry.with_name('check.py')
         print(f'\nRunning {metadata.parent.name}', flush=True)
         if entry.suffix == '.ipynb':

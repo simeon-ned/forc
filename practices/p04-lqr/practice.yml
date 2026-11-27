@@ -1,11 +1,12 @@
 id: p04-lqr
-title: 4. Cart-pole and quadrotor LQR
+title: 4. LQR for cart-pole, hover, and a Go2 handstand
 week: 3
 duration: 120
 references:
 - mit-lqr
 - cmu-index
 - mujoco-api
+- mit-legged
 entrypoint: run.py
 config: config.yml
 aliases:

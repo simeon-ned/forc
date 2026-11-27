@@ -14,10 +14,24 @@ def test_lqr_scalar_solution():
 
 def test_robot_lqr_stabilizes():
     result,_=labs.lqr(config("p04-lqr"))
-    for r in result.values():
+    for key in ("cartpole", "quadrotor", "quadrotor_high_effort_penalty"):
+        r = result[key]
         assert r["equilibrium_acceleration"]<1e-10
         assert r["closed_loop_spectral_radius"]<1
         assert r["final_error"]<r["initial_error"]*0.01
+
+    assert 10 < result["cartpole"]["first_requested_N"][0] < 11
+    assert result["quadrotor"]["clipped_samples"] > result["quadrotor_high_effort_penalty"]["clipped_samples"]
+    stance = result["go2_stance"]
+    assert stance["closed_loop_spectral_radius"] <= 1 + 1e-8
+    trials = stance["trials"]
+    assert {(t["push_x_N"], t["push_y_N"]) for t in trials} == {(6, 0), (-6, 0), (0, 20), (0, -20)}
+    for trial in trials:
+        assert trial["front_feet_only"] and trial["min_clearance_cm"] > 90
+        assert 0.5 < trial["peak_orientation_error_deg"] < 3
+        assert trial["final_orientation_error_deg"] < 0.05
+        assert 0 <= trial["final_COM_mm"] < 0.05 * trial["peak_COM_mm"]
+
 
 def test_manipulator_torque_tracking_and_redundancy():
     result, _ = labs.manipulator(config("p03-manipulator"))

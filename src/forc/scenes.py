@@ -10,7 +10,11 @@ THEME = Path(__file__).with_name("studio.xml")
 
 def studio_spec(name):
     """Retain the shipped scene's physics, and change its lighting and backdrop."""
-    scene = menagerie.get(name).spec()
+    return apply_studio_style(menagerie.get(name).spec(), name)
+
+
+def apply_studio_style(scene, name):
+    """Apply course lighting and materials to a Menagerie scene before compilation."""
     studio = mujoco.MjSpec.from_file(str(THEME))
     for texture in scene.textures:
         if texture.type == mujoco.mjtTexture.mjTEXTURE_SKYBOX:
