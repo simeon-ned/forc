@@ -37,7 +37,7 @@ def main():
                 [uv, "pip", "check", "--python", str(python)],
                 reference,
             ]
-            # Guard the import boundary: simple learning labs do not need a physics engine.
+            # The course lock stays on MuJoCo 3.13. Practice 7's Go2 batch is a separate environment.
             absent = []
             if profile in {"p05", "p06", "p07"}:
                 absent += ["mujoco"]

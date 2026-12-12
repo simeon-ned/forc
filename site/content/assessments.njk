@@ -3,7 +3,7 @@ layout: course.njk
 title: Assessments and project
 permalink: /assessments/
 ---
-<p>Practices contribute 20%, each take-home 25%, and the final project 30%. Calendar dates remain for the instructor to set.</p>
+<p>Practices contribute 20%, each take-home 25%, and the final project 30%. Practice reports from practice 2 on include the <a href="{{ '/controller-card/' | url }}">controller card</a>. Project dates are on the <a href="{{ '/syllabus/' | url }}">syllabus</a>.</p>
 <ul>{% for a in assessments %}<li><a href="{{ ('/assessments/' + a.id + '/') | url }}">{{ a.title }}</a> ({{ a.weight }}%)</li>{% endfor %}</ul>
 <h2>Common submission standard</h2><p>Include equations and assumptions, code, a YAML configuration, a locked environment, numerical results with units, and a failure analysis. Cite external ideas and respect source licenses. Disclose assistance and keep responsibility for verifying all submitted claims.</p>
-<p>The weekly reference practices are formative material. Assessment requires the additional experiments and analysis specified in each brief. This draft has no announced dates or institution-specific late-work policy.</p>
+<p>The weekly reference practices are formative material. Assessment requires the additional experiments and analysis specified in each brief. The practice rubric is 40% checks, 30% comparison, 20% interpretation, and 10% reproducibility. This draft has no institution-specific late-work policy.</p>

@@ -1,8 +1,12 @@
 A robot’s pose tells us where it is. To predict what happens next, we also need its velocity, the forces acting on it, and a model of how those forces produce motion.
 
-This lecture builds that model step by step: **describe the system → choose its state → write the equations → simulate its motion**. We use the original modeling figures and examples, then connect them to MuJoCo’s UR5e, G1, and Go2 models in [practice 01](../../practices/p01-simulation/README.md).
+This lecture builds that model step by step: **describe the system → choose its state → write the equations → simulate its motion**. We use the original modeling figures and examples. Sections 1–8 are the class. Sections 9–12, including the MuJoCo contract for the UR5e, G1, and Go2, are the reading before [practice 01](../../practices/p01-simulation/README.md).
 
 > **Keep this question in mind:** what information is missing when you see only a still image of a robot?
+
+## In class
+
+Sections 1–8. Stop after the cart-pole example.
 
 <!-- present -->
 
@@ -483,6 +487,10 @@ B=\begin{bmatrix}1\\0\end{bmatrix}.
 $$
 
 Choosing $(0,1)^{\mathsf T}$ would instead actuate the pole joint. The lesson for a robot is to inspect the actuator transmission before interpreting its control vector.
+
+## Before practice 1
+
+Sections 9–12. Read this before the lab: other model classes, the MuJoCo contract, simulation, and the understanding checks.
 
 <!-- present -->
 

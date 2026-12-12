@@ -1,3 +1,6 @@
+- id: practices
+  title: "Weekly practices"
+  weight: 20
 - id: th1
   title: "TH1: Constrained quadrotor motion"
   weight: 25

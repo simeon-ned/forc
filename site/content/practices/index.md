@@ -21,7 +21,7 @@ uv run --locked --extra all python scripts/run_practices.py
 
 ## Assessments
 
-[TH1: constrained quadrotor motion]({{ '/assessments/th1/' | url }}) extends the full quadrotor LQR model with trajectory optimization and MPC. [TH2: learning]({{ '/assessments/th2/' | url }}) compares imitation and reward-based control. The [final project]({{ '/assessments/project/' | url }}) requires a bounded new question and reproducible evidence.
+[TH1: constrained quadrotor motion]({{ '/assessments/th1/' | url }}) starts from the practice 4 hover plant and adds a short constrained move with receding-horizon tracking. [TH2: learning]({{ '/assessments/th2/' | url }}) compares imitation and reward-based control on a pendulum or a cart-pole. Practice 7 is the Go2 PPO batch. The [final project]({{ '/assessments/project/' | url }}) requires a bounded new question and reproducible evidence.
 
 ## Legged practice extensions
 

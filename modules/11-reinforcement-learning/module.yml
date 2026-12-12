@@ -6,10 +6,17 @@ duration: 90
 practice: p07-reinforcement-learning
 prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.
 outcomes:
-- Define an MDP and a discounted return.
-- Implement a small tabular Q-learning baseline.
-- Distinguish termination, time limits, and reward design.
+- Specify a robotics MDP and distinguish state from observation.
+- Compute reward, discounted return, state value, action-value, and advantage for a walking policy.
+- Distinguish a fall from a time limit in a PPO return.
+- Run one clipped update on a batched Go2 rollout.
+- Trace a quadruped command through observations, joint targets, reward and a PPO update.
+- Explain how domain randomization and history-based adaptation address changes in dynamics.
 references:
+- quadruped-walk
+- argo-locomotion
+- tan-quadruped
+- rma-legged
 - ppo-paper
 - mit-manipulation-rl
 - cmu-control

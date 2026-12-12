@@ -22,7 +22,7 @@ uv run --locked --extra p05 python practices/p05-predictive-control/run.py
 uv run --locked --extra p05 --extra notebooks jupyter lab practices/p05-predictive-control/swingup.ipynb
 ~~~
 
-Profiles `p01` through `p08` install only their required features. Combine multiple `--extra` flags to keep several selected. The p01 and p03 profiles include their notebooks and Menagerie; p02 adds SciPy for control basics; p05–p07 do not require MuJoCo. uv manages `.venv`; select it in your editor. Keep the profile on `uv run`, which also synchronizes dependencies.
+Profiles `p01` through `p08` install only their required features. Combine multiple `--extra` flags to keep several selected. The p01 and p03 profiles include their notebooks and Menagerie; p02 adds SciPy for control basics; p05 and p06 do not require MuJoCo. Practice 7's Go2 batch uses a separate environment, because mjbatch pins MuJoCo 3.14 and this course pins 3.13. uv manages `.venv`; select it in your editor. Keep the profile on `uv run`, which also synchronizes dependencies.
 
 ## Python with conda
 

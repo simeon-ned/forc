@@ -39,6 +39,10 @@ uv run --locked --extra p02 python scripts/run_practices.py --practice p02
 
 Rendering needs OpenGL and FFmpeg. On headless Linux, set `MUJOCO_GL=osmesa` (Mesa) or `MUJOCO_GL=egl` (EGL driver) **before starting Python or the notebook kernel**. The numeric checker runs the notebook's own calculations with visualization disabled.
 
+## Submission
+
+Paste the [controller card](../../site/content/controller-card.md) into the report with the checks from section 8 of the notebook. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
+
 ## Lesson map
 
 1. [State, input, and the simulation loop](#1-state-input-and-the-simulation-loop)

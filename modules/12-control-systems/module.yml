@@ -1,7 +1,7 @@
 id: 12-control-systems
 number: 12
 title: Control architectures and controller evaluation
-week: 6
+week: 7
 duration: 90
 practice: p08-project
 prerequisites: Linear algebra, ODEs, and earlier lectures in this sequence.

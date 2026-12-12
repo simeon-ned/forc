@@ -4,7 +4,7 @@ title: Nonlinear control and stability
 permalink: /self-study/
 ---
 
-Choose a question from a lecture and work through its example. The exercises assume the state-space and mechanical models from weeks 1–2. The archived notebooks contain the longer derivations.
+Choose a question from a lecture and work through its example. The exercises on this page are part of the current course and use its notation. The linked notebooks in `_legacy/` use the old notation and are not required. The pendulum energy check in the first two sections needs no legacy notebook. The exercises assume the state-space and mechanical models from weeks 1–2.
 
 ## Why do pendulum trajectories follow curves?
 

@@ -1,65 +1,45 @@
 ## Aim
 
-Implement and inspect reward-based learning before moving to neural robot policies.
+Walk one PPO iteration on a CPU batch of Go2 robots, then compare that short run with the saved walking policy.
 
-**Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
+**Time:** about 120 minutes. The robots are Unitree Go2. The training loop is the course port of Kevin Zakka's [Go1 joystick example](https://github.com/kevinzakka/mjbatch/blob/main/examples/go1_joystick.py), which runs many MuJoCo simulations in one process through [mjbatch](https://github.com/kevinzakka/mjbatch). A few updates are the class. The 600-iteration reproduction is `practices/legged/README.md`, also on the [reproduction page](https://simeon-ned.github.io/forc/legged-setup/).
 
 ## Run from this repository
 
-Run from the repository root. See the [shared setup guide](../README.md) for uv, conda, rendering, and installing all practices.
+mjbatch 0.1.4 requires MuJoCo 3.14. The rest of the course stays on MuJoCo 3.13, so this practice uses its own environment. From the repository root:
 
 ~~~bash
-uv sync --locked --extra p07
-uv run --locked --extra p07 python practices/p07-reinforcement-learning/run.py
+uv venv /tmp/forc-p07 --python 3.12
+uv pip install --python /tmp/forc-p07/bin/python mjbatch==0.1.4 mujoco-menagerie==2026.9.0
+uv pip install --python /tmp/forc-p07/bin/python torch==2.9.0 --index-url https://download.pytorch.org/whl/cpu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
+/tmp/forc-p07/bin/python practices/p07-reinforcement-learning/run.py
 ~~~
 
-For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+`run.py` stops until `bootstrap_mask` in `ppo.py` treats a time limit as continuing and a fall as terminal. After that, the same command prints the seven steps. The script prints them. It does not write a metrics file.
 
-~~~bash
-uv run --locked --extra p07 --extra notebooks jupyter lab practices/p07-reinforcement-learning/learning.ipynb
-~~~
-
-With the course conda environment activated:
-
-~~~bash
-python scripts/setup_conda.py p07
-python practices/p07-reinforcement-learning/run.py
-~~~
-
-The program writes configuration, available MuJoCo version (null when not installed), and metrics to outputs/p07-reinforcement-learning/metrics.json. Experiments with a time history also write trajectory.csv. These are generated results and are not source material.
-
-Use a separate configuration and output directory for each variation:
-
-~~~bash
-uv run --locked --extra p07 python practices/p07-reinforcement-learning/run.py --config practices/p07-reinforcement-learning/config.yml --output outputs/p07-reinforcement-learning/baseline
-~~~
-
-Keep the original configuration as the baseline. Record all changes in your report; avoid changing several physical and numerical parameters at once.
+On a desktop, the saved policy can also be driven from the legged script: `/tmp/forc-p07/bin/python practices/legged/go2_joystick.py --play`.
 
 ## Tasks
 
-1. Write out the 41-state position-regulation MDP and three actions. The dt field labels the experiment clock; transitions are the specified discrete grid moves.
-2. Verify the Bellman arithmetic from Lecture 11, including the terminal case.
-3. Compare the frozen learned policy with random and hand-designed baselines from every nonterminal state.
-4. Sweep exploration and discount. Keep training cutoffs separate from true goal termination.
+1. Read the observation printed in step 1. Name one quantity the reward uses that the actor never sees.
+2. Fill `bootstrap_mask`. Rerun and confirm step 3. In step 2, say which reward term should be worst when the command is forward and the action is zero.
+3. Compare the untrained fall fraction in step 4 with the saved policy in step 7, on the same command.
+4. Change `num_envs` or `horizon` in a copy of the configuration. Predict whether the step-6 track number has to rise, then record what it did.
 
 ## Expected checks
 
-Evaluation disables exploration. The hand-designed policy moves toward the center and supplies a transparent reference. This exercise does not claim to train a continuous-control or locomotion policy.
+Eight robots and two updates do not learn to walk. The saved checkpoint is a different experiment: 256 environments and 600 iterations. Foot friction is redrawn at reset and is absent from the 50-entry observation.
 
 ## Submission
 
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
-
-## Extension
-
-Replace the finite-state task with a continuous pendulum and document what changes in observation, action, approximation, and evaluation. Treat that as a new experiment.
+Submit the mask, the configuration you ran, the step 2 and step 7 numbers, and a paragraph on one failure. Include the exact command. Paste the [controller card](../../site/content/controller-card.md) into the report. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
 
 ## Reading
 
-[@cmu-control] · [@mit-underactuated]
+[Go1 joystick, mjbatch](https://github.com/kevinzakka/mjbatch/blob/main/examples/go1_joystick.py) · [@ppo-paper] · [@go2-ppo]
 
-## From a Bellman update to a Go2 joystick command
+## One batch, then the saved gait
 
 [Open the practice notebook](learning.ipynb).
 

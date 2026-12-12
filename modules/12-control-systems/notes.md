@@ -10,6 +10,14 @@ A useful robot-control system usually contains more than one algorithm. A planne
 
 ## Worked interface audit
 
+Fill the [controller card](../../site/content/controller-card.md) for one command before comparing algorithms. For the walking policy in lecture 11:
+
+- **Observation:** joint encoders, body angular velocity, the previous action, and the velocity command.
+- **Action and units:** joint-position targets, in radians.
+- **Rates:** the policy updates at 50 Hz. The plant and the PD servo update at 1 kHz.
+- **Not allowed:** simulator contact forces and the true friction coefficient. The deployed policy does not read them.
+- **Expected failure:** evaluating the PD servo only at 50 Hz changes the sampled plant. The policy weights can be identical while the behavior changes.
+
 To follow one command through the stack, count how often each component reads it. A policy trained at 50 Hz emits joint targets. The simulator runs at 1 kHz and a PD servo evaluates every physics step. Deploying the policy at 50 Hz while evaluating PD only at that same rate changes the control system. The policy weights can be identical while behavior changes substantially.
 
 <!-- end present -->

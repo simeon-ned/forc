@@ -292,3 +292,27 @@ mit-manipulation-rl:
   author: Russ Tedrake
   url: https://manipulation.csail.mit.edu/rl.html
   use: Connect policy gradients and PPO to a continuous-action box flip-up task.
+quadruped-walk:
+  short: Sarrocco & Bertelli, learning to walk
+  title: "Making quadrupeds Learning to walk: Step-by-Step Guide"
+  author: Federico Sarrocco and Leonardo Bertelli
+  url: https://federicosarrocco.com/blog/Making-Quadrupeds-Learning-To-Walk
+  use: Source of the quadruped walkthrough, four diagrams, policy animation and simulation video.
+argo-locomotion:
+  short: Argo-Robot locomotion
+  title: Quadruped locomotion training environment
+  author: Argo-Robot
+  url: https://github.com/Argo-Robot/quadrupeds_locomotion
+  use: Companion implementation for the quadruped walkthrough.
+tan-quadruped:
+  short: Tan et al., sim-to-real locomotion
+  title: "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots"
+  author: Jie Tan et al.
+  url: https://arxiv.org/abs/1804.10332
+  use: Relate actuator modeling, latency and training variation to transfer experiments.
+rma-legged:
+  short: Kumar et al., rapid motor adaptation
+  title: "RMA: Rapid Motor Adaptation for Legged Robots"
+  author: Ashish Kumar, Zipeng Fu, Deepak Pathak and Jitendra Malik
+  url: https://arxiv.org/abs/2107.04034
+  use: Compare the information the encoder sees in simulation with the history available on the robot.

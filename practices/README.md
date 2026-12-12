@@ -32,7 +32,7 @@ The profiles follow the code's actual dependencies:
 - `p04` — [LQR](p04-lqr/README.md): MuJoCo and SciPy.
 - `p05` — [predictive control](p05-predictive-control/README.md): SciPy; no physics engine required.
 - `p06` — [imitation learning](p06-imitation/README.md): NumPy and YAML only.
-- `p07` — [reinforcement learning](p07-reinforcement-learning/README.md): NumPy and YAML only.
+- `p07` — [PPO locomotion](p07-reinforcement-learning/README.md): the checked mask is NumPy. The Go2 batch is a separate environment with mjbatch and MuJoCo 3.14.
 - `p08` — [project reference](p08-project/README.md): MuJoCo and SciPy.
 
 Every profile includes the local editable `forc` package, NumPy, and PyYAML. The `all` profile combines all eight, including the tutorial. The learning reference experiments use NumPy; PyTorch and GPU libraries are not needed. Install `--extra sim` for only the headless simulation stack, or add `--extra notebooks` to another profile for Jupyter and plotting. Optional `mjx` and `comparison` extras remain available for extensions; they are not required by the current sessions.
@@ -111,4 +111,4 @@ Robot modeling is part of the [p01 MuJoCo tutorial](p01-simulation/tutorial.ipyn
 
 ## Teaching notebooks for weeks 3–7
 
-P04 contains hover LQR. P05 compares collocation and iLQR on swing-up, rehearses constrained flight and tracks the G1 flip. P06 compares label budgets. P07 pairs tabular learning with the trained Go2 joystick actor. P08 includes paired G1 recovery traces. Run these notebooks with the course's `all` profile from this checkout. [Optional legged training and replanning](legged/README.md) uses an isolated batch runtime.
+P04 contains hover LQR. P05 compares collocation and iLQR on swing-up, rehearses constrained flight and tracks the G1 flip. P06 compares label budgets. P07 steps through PPO on a CPU batch of Go2, then loads the saved policy. P08 includes paired G1 recovery traces. Run these notebooks with the course's `all` profile from this checkout. [Optional legged training and replanning](legged/README.md) uses an isolated batch runtime.

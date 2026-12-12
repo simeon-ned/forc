@@ -8,13 +8,13 @@ When does a constrained predictive controller improve on local LQR for a quadrot
 
 ### Plant and conventions
 
-Use the full free-joint vehicle from src/forc/models.py, not only the vertical-flight approximation. Keep scalar-first quaternions and a 12-dimensional local state error. Controls are four nonnegative rotor thrusts with the model's moment coefficients. Declare mass, gravity, timestep, policy rate, thrust limits, and target poses.
+Start from the [practice 4](../practices/p04-lqr/README.md) hover equilibrium, the 12-dimensional tangent error, and the four thrust limits already in `src/forc/models.py`. Keep scalar-first quaternions. Declare mass, gravity, timestep, policy rate, and the two target poses. The one-axis vertical model from practice 5 is not this plant.
 
 ### Required work
 
-1. Reproduce the hover equilibrium and local LQR baseline. Verify transition dimensions and the equilibrium residual. Explain why subtracting seven qpos values does not produce six configuration-error coordinates.
-2. Construct a feasible rest-to-rest reference between two nearby positions. Implement direct shooting or transcription with explicit dynamics constraints. Penalize orientation using tangent errors and include rotor limits. Report the final optimization residual and whether the solution actually reaches the target.
-3. Implement receding-horizon tracking. A sequential linear MPC around the reference is acceptable. Explain how you construct A, B, affine defects, terminal cost, and control bounds. Report the solver status and a declared fallback.
+1. Start from the practice 4 hover equilibrium and local LQR baseline. Verify transition dimensions and the equilibrium residual. Explain why subtracting seven qpos values does not produce six configuration-error coordinates.
+2. Construct a feasible rest-to-rest reference between two nearby positions. Penalize orientation using tangent errors and include rotor limits. Report whether the reference reaches the target. A general-purpose nonlinear transcription is optional.
+3. Implement receding-horizon tracking with sequential linear MPC around that reference. Explain how you construct A, B, affine defects, terminal cost, and control bounds. Report the solver status and a declared fallback.
 4. Compare with clipped hover LQR and, if used, a trajectory-tracking baseline. Use at least ten paired initial conditions or disturbances. Include one case where constraints become active and one deliberately infeasible or unrecoverable case.
 5. Perform one ablation: horizon, timestep, terminal penalty, or model mismatch. Keep other factors fixed.
 
@@ -28,7 +28,7 @@ Report position RMS and peak error in metres, attitude error in radians, thrust 
 - 25%: feasible reference formulation and numerical verification.
 - 30%: predictive controller implementation and constraint handling.
 - 20%: fair comparison, ablation, and failure interpretation.
-- 10%: reproducible commands, configuration, and readable report.
+- 10%: reproducible commands, configuration, and readable report. A missing [controller card](../site/content/controller-card.md) costs these points.
 
 ### Submission
 

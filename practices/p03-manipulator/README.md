@@ -31,3 +31,7 @@ uv run --locked --extra p03 python practices/p03-manipulator/run.py --output out
 ~~~
 
 **Reading.** Review the manipulator force balance, inverse dynamics and Jacobian transpose in the motion-control chapters. [@siciliano] [@lynch-park] [@mujoco-api]
+
+## Submission
+
+Paste the [controller card](../../site/content/controller-card.md) into the report with the run command, configuration, and a labeled comparison. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.

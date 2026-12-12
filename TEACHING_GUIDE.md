@@ -13,13 +13,12 @@ Each weekly practice reserves about two hours. Students first reproduce the work
 Start with [the modeling chapter](modules/01-modeling/notes.md) in reading or presentation mode. They preserve the legacy `01_modeling` progression and its eight original figures. Suggested allocation for 90 minutes:
 
 - **0–15 min:** robotic system, dynamical systems, and mathematical models (sections 1–3).
-- **15–30 min:** ODEs, state space, linear systems, and the mass–spring–damper (4–6).
-- **30–40 min:** nonlinear systems, pendulum, and variable-mass lander (7).
-- **40–60 min:** generalized mechanics; floating body, satellite, and cart-pole (8).
-- **60–75 min:** Other model classes (9), then MuJoCo state, kinematics, force, energy, and contact connections (10).
-- **75–90 min:** numerical simulation, model editing, and questions before practice 01 (11–12).
+- **15–35 min:** ODEs, state space, linear systems, and the mass–spring–damper (4–6).
+- **35–55 min:** nonlinear systems, pendulum, and variable-mass lander (7).
+- **55–80 min:** generalized mechanics; floating body, satellite, and cart-pole (8).
+- **80–90 min:** questions, then assign sections 9–12 before practice 01.
 
-Use the detailed Jacobian and energy checks as guided reading if the class needs more time on state construction. The analytical examples introduce modeling choices; executable practice uses Menagerie's UR5e, G1, and Go2. Figure captions translate the archived symbols, while the text gives corrected equations. The archive and copied PNGs remain unchanged.
+Sections 9–12 are the reading before the lab, not the last half hour of class. Use the detailed Jacobian and energy checks in that reading if the class needs more time on state construction. The analytical examples introduce modeling choices; executable practice uses Menagerie's UR5e, G1, and Go2. Figure captions translate the archived symbols, while the text gives corrected equations. The archive and copied PNGs remain unchanged.
 
 Feedback is lecture 02, linked to practice 02. The course home page, sidebar, slide decks, and citation index derive their order from the module metadata. Previous lecture URLs redirect to the renamed modules.
 
@@ -50,7 +49,7 @@ Practice 02 bridges simulation and manipulator control. Its self-contained `tuto
 
 ## Seven-week teaching edition
 
-Follow the site syllabus for the current lecture order. End L05 at the upright cart-pole. Start L06 by moving the linearization along a feasible swing, then use iLQR and collocation to construct that swing. Compare the planned and replayed terminal angles. Open L07 by pausing the same swing after a push and asking which inputs the controller can still change. Use the G1 planning windows to discuss commitment time before introducing MPPI in L08. Weeks 5–6 cover BC, DAgger and RL. Week 7 reserves two guest slots and the project exam. Select the core P02 cells before the P03 arm practice.
+Follow the site syllabus for the current lecture order. End L05 at the upright cart-pole. Start L06 by moving the linearization along a feasible swing, then use iLQR and collocation to construct that swing. Compare the planned and replayed terminal angles. Open L07 by pausing the same swing after a push and asking which inputs the controller can still change. Use the G1 planning windows to discuss commitment time before introducing MPPI in L08. Weeks 5–6 cover BC, DAgger, and the reinforcement-learning backup. Week 7 is the architecture lecture, a project clinic, and the project exam. Book a guest in week 7 only after a name and topic exist. Select the core P02 cells before the P03 arm practice.
 
 Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. A slides.md file points to the rendered deck. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
 

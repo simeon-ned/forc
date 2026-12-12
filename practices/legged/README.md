@@ -1,6 +1,6 @@
 # Go2 locomotion and G1 motion tracking
 
-The standard P05, P07 and P08 notebooks read the saved experiments and run single-robot Go2 inference in the course environment. The optional commands below reproduce training and trajectory optimization. Run them from the repository root.
+Practice 7 is the class session: a few PPO updates on a small CPU batch, then a comparison with the saved policy. The commands below reproduce the full training run and the other legged experiments. Run them from the repository root.
 
 ## Sources and assets
 

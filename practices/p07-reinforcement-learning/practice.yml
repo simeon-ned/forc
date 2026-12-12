@@ -1,10 +1,10 @@
 id: p07-reinforcement-learning
-title: 7. Tabular reinforcement learning
+title: 7. PPO locomotion on a CPU batch
 week: 6
 duration: 120
 references:
-- cmu-control
-- mit-underactuated
+- ppo-paper
+- go2-ppo
 entrypoint: run.py
 config: config.yml
 aliases:

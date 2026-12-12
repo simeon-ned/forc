@@ -6,10 +6,10 @@ Choose one question with a clear baseline: constrained flight, payload-robust ar
 
 ### Milestones
 
-1. **Proposal:** one-page task definition, assumptions, baseline, candidate method, and measurable success criteria.
-2. **Baseline checkpoint:** a clean-run command reproduces one working result. Include units, frames, actuator semantics, and loop rates.
-3. **Comparison:** paired nominal and perturbed trials, at least one ablation, and explicit failure conditions.
-4. **Handoff:** code, environment lock, YAML configuration, metrics, figures, and a short demonstration.
+1. **End of week 4.** One-page proposal: task, baseline, one change, and the success number.
+2. **End of week 5.** One command that reproduces the baseline, with units, frames, and rate.
+3. **End of week 6.** Paired trials, one ablation, and one failure.
+4. **Week 7 practice day.** Handoff and defense: code, environment lock, YAML configuration, metrics, figures, and a short demonstration.
 
 ### Report structure
 

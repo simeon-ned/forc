@@ -38,8 +38,8 @@ Keep the original configuration as the baseline. Record all changes in your repo
 
 ## Tasks
 
-1. Run this harness to reproduce the cart-pole and quadrotor LQR baseline from Practice 4.
-2. Choose one task and define success, failure, actuator limits, and evaluation conditions before modification.
+1. Run this harness to reproduce the cart-pole and quadrotor LQR baseline from Practice 4. The traces run before the project fields are filled.
+2. Fill `question`, `baseline`, `change`, and `failure_case` in `config.yml`. The project section does not count while any of them is empty. Define success, actuator limits, and evaluation conditions before modification.
 3. Implement one controller change and one ablation. Keep paired test cases.
 4. Submit the final project brief's report, commands, configuration, metrics, and a short demonstration.
 
@@ -49,7 +49,7 @@ The supplied harness is a starting baseline, not a completed project. Your asses
 
 ## Submission
 
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
+Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. Paste the [controller card](../../site/content/controller-card.md) into the report. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
 
 ## Extension
 

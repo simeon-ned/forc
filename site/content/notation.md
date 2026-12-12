@@ -6,7 +6,7 @@ permalink: /notation/
 
 ## One convention across lectures and practices
 
-The executable baseline is **MuJoCo 3.13.0**, fixed in pyproject.toml and uv.lock. The Python baseline is 3.12. Links to stable documentation may advance; use the version selector when comparing with these examples. SI units and radians are the default. Use $\Delta t$ for timestep, so h cannot be confused with a bias-force symbol.
+The executable baseline is **MuJoCo 3.13.0**, fixed in pyproject.toml and uv.lock. The Python baseline is 3.12. Links to stable documentation may advance; use the version selector when comparing with these examples. SI units and radians are the default. Use $\Delta t$ for timestep, so h cannot be confused with a bias-force symbol. From practice 2 on, also paste the [controller card]({{ '/controller-card/' | url }}) into each report: observation, action and units, rates, what the controller must not see, and one failure you expect.
 
 ## Equations and fields
 

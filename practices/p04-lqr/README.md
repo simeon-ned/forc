@@ -34,7 +34,7 @@ With conda, install the profile using `python scripts/setup_conda.py p04` and ru
 <details>
 <summary>Submission and reading</summary>
 
-Include your completed Go2 script, configuration, run command, and a labeled plot or numerical comparison for each application. The final notebook section lists the measurements for your discussion. The rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
+Include your completed Go2 script, configuration, run command, and a labeled plot or numerical comparison for each application. The final notebook section lists the measurements for your discussion. Paste the [controller card](../../site/content/controller-card.md) into the report. The rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
 
 The lecture and simulator references are [@mit-lqr], [@mit-legged], and [@mujoco-api].
 

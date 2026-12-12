@@ -61,8 +61,46 @@ def test_dagger_aggregates_expert_labels():
     assert [r["expert_labels"] for r in result["iterations"]]==[90,180,270]
     assert all(np.isfinite(r["rollout_cost"]) for r in result["iterations"])
 
-def test_q_learning_goal_regulation():
-    result,_=labs.reinforcement(config("p07-reinforcement-learning"))
-    assert result["learned"]["success_rate"]>=0.95
-    assert result["learned"]["mean_cost"]<result["random"]["mean_cost"]
-    assert result["baseline"]["success_rate"]==1.0
+def test_imitation_comparison_waits_for_a_label_budget():
+    import subprocess, sys
+    completed = subprocess.run(
+        [sys.executable, "practices/p06-imitation/run.py"],
+        cwd=ROOT, capture_output=True, text=True, check=True)
+    assert "label_budget" in completed.stdout
+    assert "rollout_cost" not in completed.stdout
+    assert config("p06-imitation")["label_budget"] is None
+
+def test_locomotion_mask_waits_and_the_clip_matches_the_lecture():
+    import importlib.util
+    import subprocess
+    import sys
+    completed = subprocess.run(
+        [sys.executable, "practices/p07-reinforcement-learning/run.py"],
+        cwd=ROOT, capture_output=True, text=True, check=True)
+    assert "bootstrap_mask" in completed.stdout
+    assert "Step 1" not in completed.stdout
+    spec = importlib.util.spec_from_file_location(
+        "p07_ppo", ROOT / "practices/p07-reinforcement-learning/ppo.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert module.bootstrap_ready() is False
+    assert sum(width for _, width in module.OBSERVATION) == 50
+    assert np.isclose(module.clipped_surrogate(1.4, 1.0), 1.2)
+    assert np.isclose(module.clipped_surrogate(1.4, -1.0), -1.4)
+    reward = np.ones((2, 1))
+    value = np.zeros((2, 1))
+    alive = np.array([[0.0], [1.0]])
+    advantage, _ = module.gae(reward, value, np.array([10.0]), alive)
+    assert np.isclose(advantage[1, 0], 1 + 0.99 * 10)
+    assert np.isclose(advantage[0, 0], 1.0)
+
+def test_project_fields_stay_empty_until_the_student_fills_them():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "p08_run", ROOT / "practices/p08-project/run.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    missing = module.missing_project_fields(config("p08-project"))
+    assert missing == ["question", "baseline", "change", "failure_case"]
+    filled = {"question": "recover", "baseline": "LQR", "change": "horizon", "failure_case": "hard push"}
+    assert module.missing_project_fields(filled) == []

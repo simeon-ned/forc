@@ -27,8 +27,8 @@ function render(source, citations, citationBase = "") {
     (_, id, kind) => 'href="' + url('/' + (kind === 'notes' ? 'notes' : 'lectures') + '/' + id + '/') + '"')
     .replace(/href="(?:\.\.\/)+practices\/([a-z0-9-]+)\/README\.md"/g,
       (_, id) => 'href="' + url('/practices/' + id + '/') + '"')
-    .replace(/href="(?:\.\.\/)+site\/content\/notation\.md"/g,
-      'href="' + url('/notation/') + '"')
+    .replace(/href="(?:\.\.\/)+site\/content\/(notation|controller-card|syllabus)\.md"/g,
+      (_, id) => 'href="' + url('/' + id + '/') + '"')
     .replaceAll('href="' + course.site_url.replace(/\/$/, '') + '/', 'href="' + url('/'));
 }
 function renderModule(source, id, citations, citationBase) {

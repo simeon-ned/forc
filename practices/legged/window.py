@@ -2,7 +2,6 @@
 
 import time
 
-import glfw
 import mujoco
 import numpy as np
 
@@ -36,6 +35,8 @@ def polyline(scn, points, rgba, width, kind=LINE):
 
 class Window:
   def __init__(self, model, data, camera=None, title="mjbatch"):
+    global glfw
+    import glfw
     self.model, self.data, self.clock, self.was = model, data, time.perf_counter(), {}
     glfw.ERROR_REPORTING = "raise"  # a headless box fails here, not later inside MjrContext
     glfw.init()

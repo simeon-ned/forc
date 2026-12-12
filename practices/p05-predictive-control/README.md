@@ -49,11 +49,11 @@ The model is a one-axis double integrator around hover, not a complete quadrotor
 
 ## Submission
 
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility.
+Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. Paste the [controller card](../../site/content/controller-card.md) into the report. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
 
 ## Extension
 
-Use Practice 4's full vehicle in TH1. A general-purpose SLSQP solve teaches formulation; a dedicated QP solver is a subsequent engineering improvement.
+Take-home 1 starts from practice 4's hover linearization, not from this one-axis model. A general-purpose nonlinear transcription is optional there. A dedicated QP solver is a subsequent engineering improvement.
 
 ## Reading
 
@@ -75,4 +75,4 @@ Use Practice 4's full vehicle in TH1. A general-purpose SLSQP solve teaches form
 
 [Open the g1 browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=g1).
 
-[Run the full-quadrotor TH1 rehearsal](flight.ipynb). Change the horizon or impulse and measure both tracking error and rotor saturation.
+[Open the one-axis flight notebook](flight.ipynb). Change the horizon or impulse and measure both tracking error and rotor saturation. Take-home 1 uses the practice 4 hover plant instead of this model.
