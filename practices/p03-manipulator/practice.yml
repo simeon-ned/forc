@@ -3,8 +3,7 @@ title: 3. Manipulator torque and task-space control
 week: 2
 duration: 120
 references: [siciliano, lynch-park, mujoco-api]
-entrypoint: run.py
-config: config.yml
+entrypoint: torque_control.ipynb
 notebooks: [torque_control.ipynb]
 custom_page: true
 aliases: [p02-manipulator]

@@ -54,7 +54,7 @@ A low rollout cost gives a sample more weight. Whether that sample obeys a physi
 
 <!-- end present -->
 
-Batching compatible rollouts with MJX is an optional acceleration route [@mujoco-mjx]. Keep the same sample count and seeds when comparing backends. GPU throughput and single-rollout latency answer different questions.
+Batching compatible rollouts with MuJoCo 4's native `mujoco.batch.Batch` runs independent CPU simulations on a thread pool. Keep the same sample count and seeds when comparing execution strategies. Batch throughput and single-rollout latency answer different questions.
 
 <!-- present -->
 

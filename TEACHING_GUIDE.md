@@ -43,6 +43,12 @@ npm --prefix site run check
 
 Optional backend checks are documented separately and must be reported honestly when unavailable.
 
+## Tutorial-first practices
+
+P01–P08 use one shared dependency profile with MuJoCo 4, Jupyter, plotting, rendering, SciPy, and PyTorch. Each primary notebook derives its method, defines the model and algorithm in visible code cells, runs numerical checks, and proposes controlled experiments. Only rendering and plotting utilities are shared in `practices/viz.py`; practice algorithms do not call `forc.labs` or other hidden implementations. `scripts/run_practices.py` executes the notebook cells with shared rendering disabled. Keep committed outputs empty.
+
+G1 backflip iLQR is the core P05 tutorial. Draft MPPI and SysID tutorials live under `practices/drafts/`. Run them together with the core notebooks using `scripts/run_practices.py --drafts`. Their metadata marks them as drafts, and each notebook lists the work needed before becoming an assessed practice.
+
 ## Control-basics practice
 
 Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up. Practice IDs and install profiles run from p01 to p08; former practice URLs redirect to their new numbers.

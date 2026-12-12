@@ -11,7 +11,7 @@ import mujoco
 import mujoco_menagerie as mm
 import numpy as np
 
-from mjbatch import Batch
+from mujoco.batch import Batch
 from window import CAPSULE, CHOSEN, GHOST, Window, progress
 
 ASSETS = Path(__file__).parent / "assets"
@@ -85,10 +85,10 @@ class Planner:
     self.batch = Batch(model, T * (1 + self.nx + self.nu))
     self.qpos, self.qvel = self.batch.bind("qpos"), self.batch.bind("qvel")
     self.ctrl, self.warm = self.batch.bind("ctrl"), self.batch.bind("qacc_warmstart")
-    # The line search batch. forward=True keeps derived fields current for the cost.
-    self.line = Batch(model, len(ALPHAS), forward=True)
+    # Refresh derived fields after each line-search rollout.
+    self.line = Batch(model, nsim=len(ALPHAS))
     self.line_fields = [self.line.bind(f) for f in ("qpos", "qvel", "ctrl", "qacc_warmstart")]
-    self.warning = self.line.bind("warning")  # counters; an unstable sim resets and bumps them
+    self.warning = self.line.warning  # counters; an unstable sim resets and bumps them
 
   def integrate(self, qpos, dq):
     out = qpos.copy()
@@ -110,7 +110,7 @@ class Planner:
     n = len(x)
     self.qpos[:n], self.qvel[:n] = x[:, : self.nq], x[:, self.nq :]
     self.ctrl[:n], self.warm[:n] = u, 0.0
-    ids = np.arange(n) if n < self.batch.num_sims else None  # a shorter horizon uses n sims
+    ids = np.arange(n) if n < self.batch.nsim else None  # a shorter horizon uses n sims
     self.batch.step(ids, nstep=1)
     self.probe(n)  # the sensors still read the input states here
     if self.sub > 1:
@@ -126,7 +126,7 @@ class Planner:
   def advance(self, x, u):
     qpos, qvel, ctrl, warm = self.line_fields
     qpos[:], qvel[:], ctrl[:], warm[:] = x[:, : self.nq], x[:, self.nq :], u, 0.0
-    self.line.step(nstep=self.sub)
+    self.line.step(nstep=self.sub, stage=mujoco.mjtStage.mjSTAGE_ACC)
     return np.concatenate([qpos, qvel], axis=1)
 
   def linearize(self, xs, us):
@@ -227,13 +227,17 @@ def ilqr(planner, x0, us, xs, watch):
 
 
 def build_model():
-  spec = mujoco.MjSpec.from_file(str(G1), assets=mm.get("unitree_g1").assets())
-  obj = mujoco.mjtObj.mjOBJ_XBODY  # body frame, not the inertial frame
-  for body in BODIES:  # 13 sensor values per body: pos, quat, linvel, angvel
-    for name in ("pos", "quat", "linvel", "angvel"):
-      kind = getattr(mujoco.mjtSensor, f"mjSENS_FRAME{name.upper()}")
-      spec.add_sensor(name=f"{body}_{name}", type=kind, objtype=obj, objname=body)
-  return spec.compile()
+  with mujoco.MjVfs() as vfs:
+    for name, contents in mm.get("unitree_g1").assets().items():
+      if name not in ("g1.xml", "scene.xml"):
+        vfs[name] = contents
+    spec = mujoco.MjSpec.from_file(str(G1), vfs=vfs)
+    obj = mujoco.mjtObj.mjOBJ_XBODY  # body frame, not the inertial frame
+    for body in BODIES:  # 13 sensor values per body: pos, quat, linvel, angvel
+      for name in ("pos", "quat", "linvel", "angvel"):
+        kind = getattr(mujoco.mjtSensor, f"mjSENS_FRAME{name.upper()}")
+        spec.add_sensor(name=f"{body}_{name}", type=kind, objtype=obj, objname=body)
+    return spec.compile(vfs=vfs)
 
 
 def rotate(q, v):

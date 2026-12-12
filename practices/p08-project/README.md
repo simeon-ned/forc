@@ -1,66 +1,24 @@
-## Aim
+# P08 · Reproducible control project
 
-Start a project from a known working robot baseline, then investigate one bounded question.
+`project.ipynb` turns a controller demonstration into a defensible comparison. It defines the experimental contract, analyzes paired G1 push-recovery traces on a common interval, preserves failure information, and shows how to choose an ablation that answers the stated question.
 
-**Time:** about 120 minutes. Start with the linked lectures and the course notation contract. The reference program is complete and runnable; your work is to explain it, modify it, and test the results.
+Allow about two hours for the project clinic.
 
-## Run from this repository
+## Run
 
-Run from the repository root. See the [shared setup guide](../README.md) for uv, conda, rendering, and installing all practices.
-
-~~~bash
+```bash
 uv sync --locked --extra p08
-uv run --locked --extra p08 python practices/p08-project/run.py
-~~~
+uv run --locked --extra p08 jupyter lab practices/p08-project/project.ipynb
+uv run --locked --extra p08 python scripts/run_practices.py --practice p08
+```
 
-For the notebook, start JupyterLab with the plotting and simulation dependencies from the repository root.
+With conda, use `python scripts/setup_conda.py p08` and open the notebook with `python -m jupyterlab`.
 
-~~~bash
-uv run --locked --extra p08 --extra notebooks jupyter lab practices/p08-project/project.ipynb
-~~~
+## Project milestones
 
-With the course conda environment activated:
+1. **Week 4:** one-page proposal with task, baseline, one change, and success number.
+2. **Week 5:** one reproducible baseline command with units, frames, and rates.
+3. **Week 6:** paired trials, one ablation, and one failure.
+4. **Week 7:** code, environment lock, YAML configuration, metrics, figures, short demonstration, and defense.
 
-~~~bash
-python scripts/setup_conda.py p08
-python practices/p08-project/run.py
-~~~
-
-The program writes configuration, MuJoCo version, and metrics to outputs/p08-project/metrics.json. Experiments with a time history also write trajectory.csv. These are generated results and are not source material.
-
-Use a separate configuration and output directory for each variation:
-
-~~~bash
-uv run --locked --extra p08 python practices/p08-project/run.py --config practices/p08-project/config.yml --output outputs/p08-project/baseline
-~~~
-
-Keep the original configuration as the baseline. Record all changes in your report; avoid changing several physical and numerical parameters at once.
-
-## Tasks
-
-1. Run this harness to reproduce the cart-pole and quadrotor LQR baseline from Practice 4. The traces run before the project fields are filled.
-2. Fill `question`, `baseline`, `change`, and `failure_case` in `config.yml`. The project section does not count while any of them is empty. Define success, actuator limits, and evaluation conditions before modification.
-3. Implement one controller change and one ablation. Keep paired test cases.
-4. Submit the final project brief's report, commands, configuration, metrics, and a short demonstration.
-
-## Expected checks
-
-The supplied harness is a starting baseline, not a completed project. Your assessed contribution must answer a new question and include failures and limitations.
-
-## Submission
-
-Submit your YAML configuration, a short explanation of the equations and assumptions, labeled plots or numerical comparisons with units, and a paragraph explaining a failure or limitation. Include the exact run command. Paste the [controller card](../../site/content/controller-card.md) into the report. The weekly practice rubric awards 40% for correctness and checks, 30% for the controlled comparison, 20% for interpretation, and 10% for reproducibility. A missing card costs the reproducibility points.
-
-## Extension
-
-Use a contact-rich robot only after a small CPU experiment runs reliably. Simulator success alone does not establish hardware safety.
-
-## Reading
-
-[@mit-underactuated] · [@mit-manipulation]
-
-## A paired push-recovery experiment
-
-[Open the practice notebook](project.ipynb).
-
-[Open the balance browser experiment](https://simeon-ned.github.io/forc/experiments/control/?task=balance).
+The supplied G1 traces are an example baseline. Your assessed contribution must answer a new question with reproducible evidence. Include all tested seeds, failed episodes, the controller card, and a discussion of simulation fidelity and hardware evidence.

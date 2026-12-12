@@ -1,0 +1,6 @@
+id: draft-mppi
+title: "Draft: MPPI with native batched rollouts"
+status: draft
+duration: 120
+entrypoint: mppi.ipynb
+source: https://github.com/kevinzakka/mjbatch/blob/main/examples/cartpole_mpc.py

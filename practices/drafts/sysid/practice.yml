@@ -1,0 +1,6 @@
+id: draft-sysid
+title: "Draft: system identification from an excited motion"
+status: draft
+duration: 120
+entrypoint: sysid.ipynb
+source: https://github.com/kevinzakka/mjbatch/blob/main/examples/rizon_inertia.py

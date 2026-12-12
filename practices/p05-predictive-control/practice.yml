@@ -1,13 +1,12 @@
 id: p05-predictive-control
-title: 5. Trajectory optimization, MPC and sampling
+title: 5. G1 iLQR, trajectory optimization, MPC and sampling
 week: 4
 duration: 120
 references:
 - mit-trajopt
 - cmu-index
-- mujoco-mjx
-entrypoint: run.py
-config: config.yml
+- mujoco-batch
+entrypoint: g1_flip.ipynb
 aliases:
 - p04-predictive-control
 notebooks:

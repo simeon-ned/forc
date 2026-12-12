@@ -36,7 +36,7 @@ The current course index includes multiple editions. Topic alignment here does n
 
 ## MuJoCo and other algorithms
 
-[@mujoco-computation] defines the engine's force decomposition; [@mujoco-api] supplies function-level links. [@mujoco-mjx] supports the optional batching material. [@pinocchio] and [@drake-contact] are optional comparison references, not required engines for the core labs.
+[@mujoco-computation] defines the engine's force decomposition; [@mujoco-api] supplies function-level links. MuJoCo 4's native `mujoco.batch.Batch` supports the CPU batching material. [@pinocchio] and [@drake-contact] are optional comparison references, not required engines for the core labs.
 
 ## Rights and reuse
 

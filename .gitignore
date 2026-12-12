@@ -16,6 +16,7 @@ build/
 .ruff_cache/
 
 # Node / Eleventy
+.tools/
 site/node_modules/
 site/_site/
 

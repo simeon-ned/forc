@@ -12,5 +12,5 @@ outcomes:
 references:
 - cmu-control
 - mit-trajopt
-- mujoco-mjx
+- mujoco-batch
 - mppi-paper

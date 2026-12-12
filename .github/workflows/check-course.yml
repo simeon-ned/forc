@@ -29,17 +29,13 @@ jobs:
 
   practice-environments:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [p01, p02, p03, p04, p05, p06, p07, p08]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
         with:
           version: "0.11.25"
           enable-cache: true
-      - run: uv run --no-project --python 3.12 python scripts/check_practice_envs.py --profile ${{ matrix.profile }}
+      - run: uv run --no-project --python 3.12 python scripts/check_practice_envs.py
 
   browser-experiment:
     runs-on: ubuntu-latest

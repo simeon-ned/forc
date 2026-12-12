@@ -15,7 +15,7 @@ uv run --locked --extra all python scripts/run_practices.py
 <h2 id="{{ p.id }}">{{ p.title }}</h2>
 <p>Week {{ p.week }} · {{ p.duration }} minutes</p>
 
-[Open practice]({{ p.url | url }}). The corresponding source is practices/{{ p.id }}/. {% if p.entrypoint == "tutorial.ipynb" %}The notebook contains the implementation, parameters, and inline results.{% else %}The reference program records its configuration and metrics under outputs/.{% endif %}
+[Open practice]({{ p.url | url }}). The corresponding source is practices/{{ p.id }}/. The tutorial derives its method in Markdown and implements it in visible code cells. Plots and robot visualization run inline; only rendering utilities are shared.
 
 {% endfor %}
 

@@ -534,9 +534,9 @@ We now use the same ideas to inspect actual robot models. Follow the order below
 
 <aside class="documentation-note" aria-label="How to use the MuJoCo references">
 
-**Using the references.** Links in this lecture target MuJoCo **3.13.0**, the version used in the practice. Read the physical interpretation here, then use the linked reference to check array dimensions, coordinate frames, and function arguments.
+**Using the references.** Links in this lecture target MuJoCo **4.0.0**, the version used in the practice. Read the physical interpretation here, then use the linked reference to check array dimensions, coordinate frames, and function arguments.
 
-The function reference shows C signatures. In Python, a call such as `mujoco.mj_forward(model, data)` uses the corresponding binding; output arrays are often supplied as arguments and modified in place. The [Python function conventions](https://mujoco.readthedocs.io/en/3.13.0/python.html#functions) explain these differences.
+The function reference shows C signatures. In Python, a call such as `mujoco.mj_forward(model, data)` uses the corresponding binding; output arrays are often supplied as arguments and modified in place. The [Python function conventions](https://mujoco.readthedocs.io/en/4.0.0/python.html#functions) explain these differences.
 
 </aside>
 
@@ -548,11 +548,11 @@ MuJoCo separates three objects with different jobs:
 
 <!-- end present -->
 
-1. **[`MjSpec`](https://mujoco.readthedocs.io/en/3.13.0/python.html#model-editing)** is an editable description: bodies, joints, inertias, geometry, actuators, and options.
-2. **[`MjModel`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APItypes.html#mjmodel)** is the compiled structure and parameter set used for calculations.
-3. **[`MjData`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APItypes.html#mjdata)** stores one simulation instance's state, inputs, and computational workspace.
+1. **[`MjSpec`](https://mujoco.readthedocs.io/en/4.0.0/python.html#model-editing)** is an editable description: bodies, joints, inertias, geometry, actuators, and options.
+2. **[`MjModel`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APItypes.html#mjmodel)** is the compiled structure and parameter set used for calculations.
+3. **[`MjData`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APItypes.html#mjdata)** stores one simulation instance's state, inputs, and computational workspace.
 
-Several `MjData` objects can share one model. This lets the notebook compare nearby configurations without overwriting the main experiment. A structural edit belongs in the specification, followed by compilation and allocation of matching data. Changing a state belongs in `MjData`. See the [model-editing workflow](https://mujoco.readthedocs.io/en/3.13.0/programming/modeledit.html).
+Several `MjData` objects can share one model. This lets the notebook compare nearby configurations without overwriting the main experiment. A structural edit belongs in the specification, followed by compilation and allocation of matching data. Changing a state belongs in `MjData`. See the [model-editing workflow](https://mujoco.readthedocs.io/en/4.0.0/programming/modeledit.html).
 
 For the robot models in this practice, a useful physical state is
 
@@ -569,15 +569,15 @@ where $a$ denotes optional actuator activation, **not acceleration**. Accelerati
 - `qacc` stores the computed or requested generalized acceleration $\dot v$.
 - `sensordata` contains outputs of the sensors defined in the model; it is not automatically the full state.
 
-For exact simulation replay, save more than $(q,v)$: time, activation when present, applied inputs, and relevant numerical state such as solver warm starts can matter. Physical state and a complete simulator checkpoint are different concepts. The [state components reference](https://mujoco.readthedocs.io/en/3.13.0/programming/simulation.html#state-components) specifies what each saved-state category includes.
+For exact simulation replay, save more than $(q,v)$: time, activation when present, applied inputs, and relevant numerical state such as solver warm starts can matter. Physical state and a complete simulator checkpoint are different concepts. The [state components reference](https://mujoco.readthedocs.io/en/4.0.0/programming/simulation.html#state-components) specifies what each saved-state category includes.
 
 **Three operations to distinguish:**
 
-- [`mj_forward`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-forward): update derived quantities without advancing time.
-- [`mj_step`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-step): compute dynamics and advance the state.
-- [Rendering](https://mujoco.readthedocs.io/en/3.13.0/python.html#rendering): draw the current state without integrating it.
+- [`mj_forward`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-forward): update derived quantities without advancing time.
+- [`mj_step`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-step): compute dynamics and advance the state.
+- [Rendering](https://mujoco.readthedocs.io/en/4.0.0/python.html#rendering): draw the current state without integrating it.
 
-Editing `qpos` alone leaves previously computed positions, Jacobians, and force arrays stale. Call `mj_forward` before querying them; the [simulation pipeline](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#simulation-pipeline) explains the order in which these quantities are computed.
+Editing `qpos` alone leaves previously computed positions, Jacobians, and force arrays stale. Call `mj_forward` before querying them; the [simulation pipeline](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#simulation-pipeline) explains the order in which these quantities are computed.
 
 <!-- present -->
 
@@ -613,7 +613,7 @@ $$
 v_{\mathrm{free}}=(v_x,v_y,v_z,\omega_x,\omega_y,\omega_z).
 $$
 
-For a free joint, linear velocity uses world axes and angular velocity uses local body axes. Quaternion storage is scalar-first, $(w,x,y,z)$, and $Q$ and $-Q$ represent the same orientation. Other spatial APIs can use different component orders; [`mj_objectVelocity`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-objectvelocity), for example, returns angular components before linear components. Always specify both **axes and reference point**.
+For a free joint, linear velocity uses world axes and angular velocity uses local body axes. Quaternion storage is scalar-first, $(w,x,y,z)$, and $Q$ and $-Q$ represent the same orientation. Other spatial APIs can use different component orders; [`mj_objectVelocity`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-objectvelocity), for example, returns angular components before linear components. Always specify both **axes and reference point**.
 
 The general kinematic relation is
 
@@ -639,11 +639,11 @@ q^+=q\oplus\delta q,
 \delta q\in\mathbb R^{n_v}.
 $$
 
-- [`mj_integratePos`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-integratepos) applies a tangent displacement using a velocity and time interval.
-- [`mj_differentiatePos`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-differentiatepos) computes the tangent difference between configurations, divided by the supplied interval.
+- [`mj_integratePos`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-integratepos) applies a tangent displacement using a velocity and time interval.
+- [`mj_differentiatePos`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-differentiatepos) computes the tangent difference between configurations, divided by the supplied interval.
 - With an interval of one, the latter returns a local displacement; it does not mean that an experiment lasted one second.
 
-Read joint addresses through `jnt_qposadr` and `jnt_dofadr`; joint indices are not generally array offsets. Ordinary subtraction of quaternion components gives neither angular velocity nor a meaningful three-dimensional orientation difference. See the [course notation contract](../../site/content/notation.md) and MuJoCo’s [joint definitions](https://mujoco.readthedocs.io/en/3.13.0/XMLreference.html#body-joint) for the free, ball, slide, and hinge representations.
+Read joint addresses through `jnt_qposadr` and `jnt_dofadr`; joint indices are not generally array offsets. Ordinary subtraction of quaternion components gives neither angular velocity nor a meaningful three-dimensional orientation difference. See the [course notation contract](../../site/content/notation.md) and MuJoCo’s [joint definitions](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#body-joint) for the free, ball, slide, and hinge representations.
 
 <!-- present -->
 
@@ -667,7 +667,7 @@ $$
 \omega^W=J_r(q)v.
 $$
 
-Both have three rows and `nv` columns. A Jacobian maps **velocity degrees of freedom**, not quaternion storage components. Choose the query matching the point in your equation: [`mj_jacBody`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-jacbody) for a body origin, [`mj_jacBodyCom`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-jacbodycom) for its COM, or [`mj_jacSite`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-jacsite) for a named site. These queries return Jacobian components in world axes.
+Both have three rows and `nv` columns. A Jacobian maps **velocity degrees of freedom**, not quaternion storage components. Choose the query matching the point in your equation: [`mj_jacBody`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-jacbody) for a body origin, [`mj_jacBodyCom`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-jacbodycom) for its COM, or [`mj_jacSite`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-jacsite) for a named site. These queries return Jacobian components in world axes.
 
 Differentiating once more gives
 
@@ -675,7 +675,7 @@ $$
 \ddot p^W=J_p(q)\dot v+\dot J_p(q,v)v.
 $$
 
-The second term matters even when generalized acceleration is zero: a rotating link can have centripetal acceleration. The notebook checks this expression against nearby states using [`mj_jacDot`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-jacdot).
+The second term matters even when generalized acceleration is zero: a rotating link can have centripetal acceleration. The notebook checks this expression against nearby states using [`mj_jacDot`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-jacdot).
 
 To express the same physical velocity in body axes, rotate its components:
 
@@ -728,7 +728,7 @@ $$
 c_{\mathrm{vel}}(q,v)=c(q,v)-g(q).
 $$
 
-The legacy notes call the full bias $h$. Here $h$ and $c$ would denote the **same full vector**; neither is an additional force. Some textbooks use $C(q,v)v+g(q)$ instead. The matrix $C$ is not unique, so the practice compares the resulting force vector. MuJoCo’s [general dynamics framework](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#general-framework) defines the signs and dimensions of these terms; its [passive-force description](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#passive-forces) also covers gravity compensation when enabled.
+The legacy notes call the full bias $h$. Here $h$ and $c$ would denote the **same full vector**; neither is an additional force. Some textbooks use $C(q,v)v+g(q)$ instead. The matrix $C$ is not unique, so the practice compares the resulting force vector. MuJoCo’s [general dynamics framework](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#general-framework) defines the signs and dimensions of these terms; its [passive-force description](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#passive-forces) also covers gravity compensation when enabled.
 
 `ctrl` is not generally a generalized-force vector: its meaning depends on the actuator law.
 
@@ -744,7 +744,7 @@ A joint transmission, gear ratio, or tendon determines this mapping. Position ac
 
 <aside class="documentation-note" aria-label="Actuator references">
 
-**Trace the input to the joint.** Read the [actuation model](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#actuation-model) for transmission, activation, and force generation. Compare the MJCF [motor](https://mujoco.readthedocs.io/en/3.13.0/XMLreference.html#actuator-motor) and [position](https://mujoco.readthedocs.io/en/3.13.0/XMLreference.html#actuator-position) definitions before interpreting `ctrl`.
+**Trace the input to the joint.** Read the [actuation model](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#actuation-model) for transmission, activation, and force generation. Compare the MJCF [motor](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#actuator-motor) and [position](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#actuator-position) definitions before interpreting `ctrl`.
 
 </aside>
 
@@ -769,7 +769,7 @@ $$
 M\dot v+c-\tau_{\mathrm{pass}}-\tau_{\mathrm{con}}.
 $$
 
-Set `qacc` before calling [`mj_inverse`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-inverse), then read `qfrc_inverse`. This result is not automatically a feasible `ctrl`: a floating robot has unactuated directions, force limits may bind, and actuator input dimension can differ from `nv`. Forward/inverse agreement also depends on constraint-solver convergence; see the [inverse-dynamics workflow](https://mujoco.readthedocs.io/en/3.13.0/programming/simulation.html#inverse-dynamics) for this distinction.
+Set `qacc` before calling [`mj_inverse`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-inverse), then read `qfrc_inverse`. This result is not automatically a feasible `ctrl`: a floating robot has unactuated directions, force limits may bind, and actuator input dimension can differ from `nv`. Forward/inverse agreement also depends on constraint-solver convergence; see the [inverse-dynamics workflow](https://mujoco.readthedocs.io/en/4.0.0/programming/simulation.html#inverse-dynamics) for this distinction.
 
 An equilibrium of an autonomous model requires a state that remains constant under the chosen constant input. For a stateless-actuator robot at rest,
 
@@ -825,7 +825,7 @@ $$
 \frac{\partial V}{\partial q}=g(q).
 $$
 
-The notebook compares the kinetic-energy query [`mj_energyVel`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-energyvel) with the mass-matrix expression and checks the potential energy from [`mj_energyPos`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-energypos) by differentiating it numerically. The routines write potential and kinetic energy to `data.energy[0]` and `data.energy[1]`, respectively. Damping dissipates energy and does not belong in $V$. Springs contribute potential energy but their forces appear in MuJoCo's passive-force channel; do not count them twice in a balance equation.
+The notebook compares the kinetic-energy query [`mj_energyVel`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-energyvel) with the mass-matrix expression and checks the potential energy from [`mj_energyPos`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-energypos) by differentiating it numerically. The routines write potential and kinetic energy to `data.energy[0]` and `data.energy[1]`, respectively. Damping dissipates energy and does not belong in $V$. Springs contribute potential energy but their forces appear in MuJoCo's passive-force channel; do not count them twice in a balance equation.
 
 Total energy is conserved only under appropriate assumptions. Actuation, damping, contact, and numerical integration can all change it. Potential energy also has an arbitrary reference level; compare energy changes, not an unexplained absolute offset.
 
@@ -844,7 +844,7 @@ v^{\mathsf T}\tau_{\mathrm{wrench}}
 =(J_pv)^{\mathsf T}F+(J_rv)^{\mathsf T}T_p.
 $$
 
-This identity explains the transpose Jacobian: it preserves mechanical work. [`mj_applyFT`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-applyft) performs the point-force/torque mapping into a supplied generalized-force array. A force at the wrist origin and the same force at the wrist COM can produce different joint torques. Use the same point and axes on both sides of a check.
+This identity explains the transpose Jacobian: it preserves mechanical work. [`mj_applyFT`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-applyft) performs the point-force/torque mapping into a supplied generalized-force array. A force at the wrist origin and the same force at the wrist COM can produce different joint torques. Use the same point and axes on both sides of a check.
 
 <!-- present -->
 
@@ -862,7 +862,7 @@ $$
 \phi(q)f_n=0.
 $$
 
-These express nonpenetration, a pushing-only normal force, and contact complementarity. MuJoCo uses a regularized soft-constraint formulation; the ideal equations are intuition, not exact assertions to impose on every simulated contact. Small penetration can coexist with a finite force. The [soft-contact model](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#soft-contact-model) explains why MuJoCo relaxes the ideal complementarity condition.
+These express nonpenetration, a pushing-only normal force, and contact complementarity. MuJoCo uses a regularized soft-constraint formulation; the ideal equations are intuition, not exact assertions to impose on every simulated contact. Small penetration can coexist with a finite force. The [soft-contact model](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#soft-contact-model) explains why MuJoCo relaxes the ideal complementarity condition.
 
 For an isotropic sliding-friction cone, the ideal bound is
 
@@ -870,13 +870,13 @@ $$
 \lVert f_t\rVert\leq\mu f_n.
 $$
 
-MuJoCo supports [elliptic and pyramidal friction cones](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#friction-cones). Do not test a pyramidal approximation using an elliptic norm inequality. The [contact dimension (`condim`)](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#condim) determines whether it supports only normal force or also sliding friction, torsional friction, and rolling friction. More contact components do not mean more configuration coordinates.
+MuJoCo supports [elliptic and pyramidal friction cones](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#friction-cones). Do not test a pyramidal approximation using an elliptic norm inequality. The [contact dimension (`condim`)](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#condim) determines whether it supports only normal force or also sliding friction, torsional friction, and rolling friction. More contact components do not mean more configuration coordinates.
 
 In the practice:
 
 1. Inspect G1 and Go2's initial poses and contact geom names.
 2. Read each contact's dimension and the model's cone setting.
-3. Use [`mj_contactForce`](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html#mj-contactforce) to obtain force-then-torque components in the **contact frame**.
+3. Use [`mj_contactForce`](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html#mj-contactforce) to obtain force-then-torque components in the **contact frame**.
 4. Compare the resulting generalized constraint force with the full dynamics balance.
 
 The contact frame is not the world frame; its first axis is the normal. Also, `ncon` counts detected contacts while `nefc` counts active scalar constraint rows. They need not be equal, and other constraints can contribute to `nefc`.
@@ -895,7 +895,7 @@ Load the real Menagerie Go2 below, inspect its meshes and collision geometry, th
 
 <iframe allowfullscreen class="lecture-experiment" src="../../experiments/go2/?lesson=models" title="Go2 modeling experiment with live state plots" loading="lazy" height="1050"></iframe>
 
-[Open the modeling experiment in a full page](../../experiments/go2/?lesson=models) for more plotting space. The browser experiment uses MuJoCo 4.0.0; the Python practice remains pinned to 3.13.0. The timestep is 2 ms in this browser experiment. Compare physical quantities and assumptions before comparing trajectories across versions.
+[Open the modeling experiment in a full page](../../experiments/go2/?lesson=models) for more plotting space. The browser and Python practice use MuJoCo 4.0.0. The timestep is 2 ms in this browser experiment. Compare physical quantities and assumptions before comparing trajectories across backends or solver settings.
 
 <!-- present -->
 
@@ -935,7 +935,7 @@ $$
 q_{k+1}=q_k\oplus(\Delta t\,v_{k+1}).
 $$
 
-These formulas explain discretization; they are not a replacement implementation of MuJoCo's damping treatment or constraint solver. MuJoCo offers Euler, Runge–Kutta, and implicit integration options with different numerical properties; the [integrator comparison](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html#integrators) explains their treatment of velocity-dependent forces. Read `model.opt.integrator` and `model.opt.timestep` instead of assuming defaults. A higher formal integration order does not guarantee a better contact experiment.
+These formulas explain discretization; they are not a replacement implementation of MuJoCo's damping treatment or constraint solver. MuJoCo offers Euler, Runge–Kutta, and implicit integration options with different numerical properties; the [integrator comparison](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html#integrators) explains their treatment of velocity-dependent forces. Read `model.opt.integrator` and `model.opt.timestep` instead of assuming defaults. A higher formal integration order does not guarantee a better contact experiment.
 
 <!-- present -->
 
@@ -960,7 +960,7 @@ $$
 f_{\mathrm{view}}=50\ \mathrm{Hz}.
 $$
 
-The [passive viewer](https://mujoco.readthedocs.io/en/3.13.0/python.html#passive-viewer) handles screen redraws independently. Its `sync()` method exchanges state and user interaction with the simulation loop. Mouse perturbations arrive on viewer synchronization and persist between those updates. The script paces wall-clock execution approximately; a slow machine can simulate less than one simulated second per real second without changing the physical timestep. Notebook video capture has its own chosen rate.
+The [passive viewer](https://mujoco.readthedocs.io/en/4.0.0/python.html#passive-viewer) handles screen redraws independently. Its `sync()` method exchanges state and user interaction with the simulation loop. Mouse perturbations arrive on viewer synchronization and persist between those updates. The script paces wall-clock execution approximately; a slow machine can simulate less than one simulated second per real second without changing the physical timestep. Notebook video capture has its own chosen rate.
 
 Reducing drawing frequency saves presentation work; increasing the physics timestep changes the numerical experiment. A future controller will have its own update rule, introduced in practice 02.
 
@@ -982,7 +982,7 @@ Changing `qpos` asks how the **same robot** behaves at another configuration. Ch
 
 <!-- end present -->
 
-The notebook obtains a fresh Menagerie specification, changes a joint's damping, compiles it, and allocates fresh data. This is a controlled model experiment: change one parameter, state its units, and predict which equations or force channels should change before running the simulation. Use the [Python model-editing examples](https://mujoco.readthedocs.io/en/3.13.0/python.html#model-editing) for `MjSpec`, and the [MJCF joint reference](https://mujoco.readthedocs.io/en/3.13.0/XMLreference.html#body-joint) to check what the damping parameter means.
+The notebook obtains a fresh Menagerie specification, changes a joint's damping, compiles it, and allocates fresh data. This is a controlled model experiment: change one parameter, state its units, and predict which equations or force channels should change before running the simulation. Use the [Python model-editing examples](https://mujoco.readthedocs.io/en/4.0.0/python.html#model-editing) for `MjSpec`, and the [MJCF joint reference](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html#body-joint) to check what the damping parameter means.
 
 Before practice, be ready to:
 
@@ -1067,12 +1067,12 @@ Use these references by task. **To understand a result**, start with Computation
 
 <!-- end present -->
 
-- [Python bindings and function conventions](https://mujoco.readthedocs.io/en/3.13.0/python.html#functions): argument order, output arrays, and the relationship to the C API.
-- [MuJoCo computation, version 3.13](https://mujoco.readthedocs.io/en/3.13.0/computation/index.html): generalized dynamics, actuation, constraints, and integration.
-- [MuJoCo API functions, version 3.13](https://mujoco.readthedocs.io/en/3.13.0/APIreference/APIfunctions.html): exact query and simulation contracts.
-- [MJCF modeling guide](https://mujoco.readthedocs.io/en/3.13.0/modeling.html): bodies, joints, collision geometry, inertial parameters, and defaults.
-- [MJCF XML reference](https://mujoco.readthedocs.io/en/3.13.0/XMLreference.html): available model elements and attributes.
-- [Model editing with `MjSpec`](https://mujoco.readthedocs.io/en/3.13.0/programming/modeledit.html): edit, compile, and create matching simulation data.
+- [Python bindings and function conventions](https://mujoco.readthedocs.io/en/4.0.0/python.html#functions): argument order, output arrays, and the relationship to the C API.
+- [MuJoCo computation, version 4.0](https://mujoco.readthedocs.io/en/4.0.0/computation/index.html): generalized dynamics, actuation, constraints, and integration.
+- [MuJoCo API functions, version 4.0](https://mujoco.readthedocs.io/en/4.0.0/APIreference/APIfunctions.html): exact query and simulation contracts.
+- [MJCF modeling guide](https://mujoco.readthedocs.io/en/4.0.0/modeling.html): bodies, joints, collision geometry, inertial parameters, and defaults.
+- [MJCF XML reference](https://mujoco.readthedocs.io/en/4.0.0/XMLreference.html): available model elements and attributes.
+- [Model editing with `MjSpec`](https://mujoco.readthedocs.io/en/4.0.0/programming/modeledit.html): edit, compile, and create matching simulation data.
 - [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie): robot descriptions, model-specific assumptions, assets, and licenses.
 - [@mit-multibody]: an independent derivation of multibody mechanics; translate its symbols using the convention in section 8.
 

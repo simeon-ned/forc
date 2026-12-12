@@ -3,10 +3,11 @@
 Eleventy documentation site for **Fundamentals of Robot Control**.
 
 ```bash
-npm ci
-COURSE_PATH_PREFIX= npm run dev    # http://localhost:8080/
-npm run build                      # → _site/ (prefix /forc)
+make setup    # from the repository root; installs local Node.js too
+make dev      # http://localhost:8080/
 ```
+
+For direct site-only work, use `npm ci` and `COURSE_PATH_PREFIX= npm run dev` inside `site/`. `npm run build` writes `_site/` with the production `/forc` prefix.
 
 Local lecture: http://localhost:8080/notes/01-modeling/
 
@@ -32,7 +33,7 @@ The browser runs the official `@mujoco/mujoco@4.0.0` single-threaded WASM engine
 inside a dedicated Web Worker. This does not require cross-origin isolation.
 Three.js renders the compiled mesh vertices and geom poses; uPlot displays
 selected signals. The normal `/forc/` deployment prefix is supported. The Python
-practices remain pinned to 3.13.0 pending a separate migration.
+practices use the matching 4.0.0 Python API and native CPU batching.
 
 ### Model assets
 

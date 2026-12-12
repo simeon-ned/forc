@@ -180,7 +180,7 @@ def observations():
 
 
 def aggregation():
-    cfg = yaml.safe_load((ROOT / "practices/p06-imitation/config.yml").read_text())
+    cfg = dict(seed=7, dt=0.05, steps=100, episodes=12, rounds=3, ridge=0.01)
     result, _ = imitation(cfg)
     history = result["iterations"]
     n = [h["expert_labels"] for h in history]
@@ -266,9 +266,9 @@ def windows():
 def sampled_flight():
     from forc.labs import dlqr
 
-    config = yaml.safe_load(
-        (ROOT / "practices/p05-predictive-control/config.yml").read_text()
-    )
+    config = dict(seed=7, dt=0.05, samples=256, horizon=20, noise=1.5,
+                  acceleration_bounds=[-4, 4], target_height=0.5,
+                  initial_height=1.6)
     rng = np.random.default_rng(config["seed"])
     dt = config["dt"]
     A = np.array([[1, dt], [0, 1]])

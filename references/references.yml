@@ -144,13 +144,13 @@ mujoco-api:
   url: "https://mujoco.readthedocs.io/en/stable/APIreference/APIfunctions.html"
   use: "Function-level reference. The lockfile fixes the executable version; stable documentation can move."
   accessed: "2026-09-11"
-mujoco-mjx:
-  short: "MuJoCo MJX"
-  title: "MuJoCo XLA (MJX)"
+mujoco-batch:
+  short: "MuJoCo native batch"
+  title: "MuJoCo 4 native CPU batching"
   author: "MuJoCo contributors"
-  url: "https://mujoco.readthedocs.io/en/stable/mjx.html"
-  use: "Batching and differentiable simulation; distinguish MJX-JAX from MJX-Warp and check backend feature support."
-  accessed: "2026-09-11"
+  url: "https://mujoco.readthedocs.io/en/stable/python.html#batch"
+  use: "Threaded independent simulations, live bound arrays, per-simulation model fields, and batched rollouts."
+  accessed: "2026-12-12"
 drake-contact:
   short: "Drake hydroelastic"
   title: "Hydroelastic contact user guide"
@@ -195,16 +195,16 @@ uv:
   accessed: "2026-09-11"
 mujoco-modeling:
   short: "MuJoCo modeling guide"
-  title: "MuJoCo 3.13 — Modeling"
+  title: "MuJoCo 4 — Modeling"
   author: "MuJoCo contributors"
-  url: "https://mujoco.readthedocs.io/en/3.13.0/modeling.html"
+  url: "https://mujoco.readthedocs.io/en/4.0.0/modeling.html"
   use: "MJCF bodies, joints, inertias, contact geometry, and model assumptions for lecture 01."
   accessed: "2026-11-06"
 mujoco-model-editing:
   short: "MuJoCo model editing"
-  title: "MuJoCo 3.13 — Model editing with mjSpec"
+  title: "MuJoCo 4 — Model editing with mjSpec"
   author: "MuJoCo contributors"
-  url: "https://mujoco.readthedocs.io/en/3.13.0/programming/modeledit.html"
+  url: "https://mujoco.readthedocs.io/en/4.0.0/programming/modeledit.html"
   use: "Editable descriptions, compilation, and structural changes in practice 01."
   accessed: "2026-11-06"
 mujoco-menagerie:

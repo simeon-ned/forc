@@ -6,7 +6,7 @@ permalink: /notation/
 
 ## One convention across lectures and practices
 
-The executable baseline is **MuJoCo 3.13.0**, fixed in pyproject.toml and uv.lock. The Python baseline is 3.12. Links to stable documentation may advance; use the version selector when comparing with these examples. SI units and radians are the default. Use $\Delta t$ for timestep, so h cannot be confused with a bias-force symbol. From practice 2 on, also paste the [controller card]({{ '/controller-card/' | url }}) into each report: observation, action and units, rates, what the controller must not see, and one failure you expect.
+The executable baseline is **MuJoCo 4.0.0**, fixed in pyproject.toml and uv.lock. The Python baseline is 3.12. Links to stable documentation may advance; use the version selector when comparing with these examples. SI units and radians are the default. Use $\Delta t$ for timestep, so h cannot be confused with a bias-force symbol. From practice 2 on, also paste the [controller card]({{ '/controller-card/' | url }}) into each report: observation, action and units, rates, what the controller must not see, and one failure you expect.
 
 ## Equations and fields
 
@@ -57,6 +57,6 @@ For direct actuators without activation, the local dynamics state has 2 nv coord
 
 Always refresh derived quantities after editing a state before reading them.
 
-## MJX boundary
+## Native CPU batching
 
-The optional example selects **MJX-JAX** explicitly. Functional data updates, jit, and vmap differ from mutable CPU MuJoCo. Synchronize device outputs when timing. **MJX-Warp is a different backend with different support; do not assume JAX autodiff guarantees apply to it.** Read the [MJX feature documentation](https://mujoco.readthedocs.io/en/stable/mjx.html) before extending a model.
+MuJoCo 4's `mujoco.batch.Batch` runs independent simulations of one model on a C++ thread pool. `bind` exposes live state and derived-field arrays, `expand` gives per-simulation model parameters, and `rollout` evaluates control sequences while recording selected fields. These are mutable CPU MuJoCo semantics; derived fields after an ordinary step follow the documented one-substep convention. Read the [native batch documentation](https://mujoco.readthedocs.io/en/stable/python.html#batch) before extending a model.

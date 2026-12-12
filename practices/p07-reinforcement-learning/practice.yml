@@ -5,8 +5,7 @@ duration: 120
 references:
 - ppo-paper
 - go2-ppo
-entrypoint: run.py
-config: config.yml
+entrypoint: learning.ipynb
 aliases:
 - p06-reinforcement-learning
 notebooks:

@@ -12,7 +12,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from mjbatch import Batch
+from mujoco.batch import Batch
 from window import ARROW, Window, clock, progress
 
 NUM_ENVS, HORIZON, ITERS, EPISODE = 256, 24, 600, 500

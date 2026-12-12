@@ -64,6 +64,9 @@ def build(robot, package, cfg):
 
 
 if __name__ == "__main__":
-    config = yaml.safe_load((ROOT / "practices/p03-manipulator/config.yml").read_text())
+    config = dict(seed=7, dt=0.002, steps=2500, reach_time=1.5,
+                  torque_limit=100, kp=65, kd=14, acc_kp=64, acc_kd=16,
+                  position_kp=400, position_kd=40, rotation_kp=28,
+                  rotation_kd=5, posture_kp=12, posture_kd=5)
     build("UR5e", "universal_robots_ur5e", config)
     build("Panda", "franka_emika_panda", config)

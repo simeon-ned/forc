@@ -4,22 +4,24 @@ Independent course repository: 12 lecture units, web lecture pages, Reveal.js sl
 
 ## Start
 
+Requires `make`, `python3`, and [uv](https://docs.astral.sh/uv/getting-started/installation/). The setup also installs the pinned Node.js toolchain locally under `.tools/`.
+
 ~~~bash
-uv sync --locked --extra all --group dev
-uv run --locked --extra all --group dev pytest
-uv run --locked --extra all --group dev python scripts/run_practices.py
-npm --prefix site ci
-COURSE_PATH_PREFIX= npm --prefix site run dev
+make setup      # Python, practices, Node.js, and website dependencies
+make check      # Tests, tutorials, site build, and link checks
+make dev        # http://localhost:8080/
 ~~~
+
+Use `make practices` for all tutorials, `make p05` for one practice, and `make drafts` to include the MPPI and SysID drafts. Run `make help` to list targets.
 
 Open [lecture 01 in your browser](http://localhost:8080/notes/01-modeling/) or the [course homepage](http://localhost:8080/). See [TEACHING_GUIDE.md](TEACHING_GUIDE.md) for the teaching rhythm and release checklist.
 
-For a smaller install, use `uv sync --locked --extra p01` (or `p02` through `p08`). The [practice setup guide](practices/README.md) includes conda, the tutorial, and the devcontainer.
+For a single alias such as `--extra p01` (or `p02` through `p08`), use `uv sync --locked --extra p01`. Every practice alias selects the same MuJoCo 4, Jupyter, plotting, rendering, SciPy, and PyTorch environment. The [practice setup guide](practices/README.md) includes conda, the tutorials, shared visualization, and the devcontainer.
 
 ## Current material
 
 - [modules/](modules/): module metadata and shared web/presentation sources.
-- [practices/](practices/): current labs use p01- through p08- directory names, each with YAML metadata and a runnable notebook or reference program.
+- [practices/](practices/): current labs use p01- through p08- directory names, each with YAML metadata and a theory-first runnable notebook. All aliases share one MuJoCo 4/Jupyter/plotting/rendering/PyTorch environment; only visualization utilities are shared in `practices/viz.py`. Draft MPPI and SysID tutorials live under `practices/drafts/`; G1 backflip iLQR is the core P05 tutorial.
 - [src/forc/](src/forc/): local Python models, numerical utilities, and reference experiments.
 - [assessments/](assessments/): two take-homes and the project, with rubrics.
 - [course.yml](course.yml), [references](references/references.yml), and [CITATION.cff](CITATION.cff): metadata and attribution.

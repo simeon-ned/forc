@@ -14,7 +14,7 @@ dependencies = ["numpy>=2.0,<3", "PyYAML>=6.0,<7"]
 
 [project.optional-dependencies]
 # Features are shared by the practice profiles below.
-sim = ["mujoco==3.13.0", "mujoco-menagerie==2026.9.0"]
+sim = ["mujoco==4.0.0", "mujoco-menagerie==2026.9.0"]
 control = ["scipy>=1.14,<2"]
 notebooks = [
     "ipykernel>=6",
@@ -23,21 +23,19 @@ notebooks = [
     "mediapy>=1.2,<2",
     "forc[sim]",
 ]
-p01 = ["forc[notebooks]"]
-p02 = ["forc[notebooks,control]"]
-p03 = [
-    "anywidget>=0.9.18,<1",
-    "forc[notebooks]",
-    "pillow>=10",
-]
-p04 = ["forc[sim,control]"]
-p05 = ["forc[control]"]
-p06 = []
-p07 = []
-p08 = ["forc[sim,control]"]
-all = ["forc[p01,p02,p03,p04,p05,p06,p07,p08]"]
-# Optional extensions, not required by the eight current practices.
-mjx = ["mujoco-mjx==3.13.0", "jax>=0.4.35"]
+practices = ["forc[notebooks,control]", "torch>=2.9,<3", "anywidget>=0.9.18,<1"]
+# Stable aliases select the same complete tutorial environment.
+p01 = ["forc[practices]"]
+p02 = ["forc[practices]"]
+p03 = ["forc[practices]"]
+p04 = ["forc[practices]"]
+p05 = ["forc[practices]"]
+p06 = ["forc[practices]"]
+p07 = ["forc[practices]"]
+p08 = ["forc[practices]"]
+all = ["forc[practices]"]
+# Optional extensions, not required by the current practices.
+# MuJoCo 4 includes the native CPU batch runtime.
 comparison = ["pin>=3.3"]
 
 [tool.uv]

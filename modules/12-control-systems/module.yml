@@ -14,7 +14,7 @@ references:
 - mit-legged
 - mit-underactuated
 - mit-manipulation
-- mujoco-mjx
+- mujoco-batch
 - go2-ppo
 - fall-manipulation
 aliases: []

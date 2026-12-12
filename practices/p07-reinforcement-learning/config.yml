@@ -1,8 +1,0 @@
-seed: 0
-num_envs: 8
-horizon: 8
-iters: 2
-epochs: 2
-minibatches: 2
-eval_steps: 50
-eval_command: [0.5, 0.0, 0.0]

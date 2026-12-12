@@ -7,7 +7,7 @@ import numpy as np
 import yaml
 
 def dense_mass(model, data):
-    """MuJoCo 3.13 signature. Call mj_forward before requesting derived quantities."""
+    """Dense inertia for small examples. Call mj_forward before requesting derived quantities."""
     import mujoco
 
     result = np.empty((model.nv, model.nv))

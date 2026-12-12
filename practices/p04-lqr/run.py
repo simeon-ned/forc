@@ -8,13 +8,11 @@ from scipy.linalg import solve_discrete_are
 from scipy.optimize import least_squares
 
 from forc.numerics import run_cli
-from forc.scenes import apply_studio_style
 
 
 def stance_reference():
     """Find a stationary pose on the two front feet and its motor torques."""
     scene = menagerie.get("unitree_go2").spec()
-    apply_studio_style(scene, "unitree_go2")
     model = scene.compile()
     trim = mujoco.MjData(model)
     mujoco.mj_resetDataKeyframe(model, trim, model.key("home").id)

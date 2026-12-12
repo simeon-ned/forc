@@ -7,7 +7,7 @@ references:
 - cmu-index
 - mujoco-api
 - mit-legged
-entrypoint: run.py
+entrypoint: hover.ipynb
 config: config.yml
 aliases:
 - p03-lqr

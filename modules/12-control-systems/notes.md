@@ -52,7 +52,7 @@ A simulation comparison can show improved performance on the chosen test distrib
 
 <!-- end present -->
 
-The requested MIT material provides richer underactuated and manipulation examples, while MJX offers a path to larger simulation batches [@mit-underactuated] [@mit-manipulation] [@mujoco-mjx].
+The requested MIT material provides richer underactuated and manipulation examples, while native MuJoCo batching offers a path to larger CPU simulation batches [@mit-underactuated] [@mit-manipulation] [@mujoco-batch].
 
 <!-- present -->
 
