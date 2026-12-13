@@ -1,5 +1,4 @@
-# Directory 06-mpc is lecture 7. The site sorts on number, not the folder name.
-id: 06-mpc
+id: 07-mpc
 number: 7
 title: Model predictive control
 week: 4
@@ -20,5 +19,3 @@ references:
 - cmu-index
 - mit-trajopt
 - g1-flip
-aliases:
-- 07-mpc

@@ -398,4 +398,4 @@ Return to the cart-pole. At upright, a fixed state and zero force define the tri
 
 <!-- end present -->
 
-To follow a supplied motion, move the reference at every sample. Linearize at each nominal state and force and use the finite-horizon Riccati recursion to compute a gain for each time. This leaves one design question open. Starting from rest with the pole hanging down, which sequence of cart forces produces a swing worth tracking? [Lecture 6 · Trajectory optimization](../../modules/07-trajectory-optimization/notes.md)
+To follow a supplied motion, move the reference at every sample. Linearize at each nominal state and force and use the finite-horizon Riccati recursion to compute a gain for each time. This leaves one design question open. Starting from rest with the pole hanging down, which sequence of cart forces produces a swing worth tracking? [Lecture 6 · Trajectory optimization](../../modules/06-trajectory-optimization/notes.md)

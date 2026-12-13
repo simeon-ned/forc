@@ -8,10 +8,8 @@ module.exports = function(config) {
   });
   config.addGlobalData("course", () => c.course);
   config.addGlobalData("lessons", () => c.modules);
-  config.addGlobalData("lectureRedirects", () => c.lectureRedirects);
   config.addGlobalData("coursePractices", () => c.practices);
   config.addGlobalData("coursePracticePages", () => c.practices.filter(p => !p.custom_page));
-  config.addGlobalData("practiceRedirects", () => c.practiceRedirects);
   config.addGlobalData("assessments", () => c.assessments);
   config.addWatchTarget("../assessments");
   const guide = file => () => c.render(fs.readFileSync(path.join(__dirname,"../../practices",file),"utf8").replace(/^# .*\n/,""));
@@ -24,7 +22,6 @@ module.exports = function(config) {
   config.addPassthroughCopy({"node_modules/reveal.js/plugin/notes":"vendor/reveal/notes"});
   config.addPassthroughCopy({"node_modules/katex/dist":"vendor/katex"});
   config.addPassthroughCopy({"../CITATION.cff":"CITATION.cff"});
-  config.addPassthroughCopy({"../practices/p05-predictive-control/swingup.ipynb":"practices/p04-lqr/swingup.ipynb"});
   for (const practice of c.practices.filter(p => Number(p.id.slice(1,3)) >= 4)) {
     config.addPassthroughCopy({['../practices/'+practice.id+'/*.ipynb']:'practices/'+practice.id});
   }
@@ -42,19 +39,12 @@ module.exports = function(config) {
   config.addPassthroughCopy({"../practices/p03-manipulator/*.ipynb":"practices/p03-manipulator"});
   config.addPassthroughCopy({"../practices/p02-control-basics/tutorial.ipynb":"practices/p02-control-basics/tutorial.ipynb"});
   config.addPassthroughCopy({"../practices/p03-manipulator/images":"practices/p03-manipulator/images"});
-  // A passthrough source has only one destination. Keep old notebook bookmarks
-  // working by copying the current source to both historical filenames.
+  // Saved notebook outputs are published as separate media files.
   config.on("eleventy.after", async ({dir}) => {
     for (const [filename, bytes] of c.notebookAssets) {
       const dest = path.join(dir.output, filename);
       await fs.promises.mkdir(path.dirname(dest), {recursive:true});
       await fs.promises.writeFile(dest, bytes);
-    }
-    const notebook = path.resolve(__dirname, "../../practices/p03-manipulator/torque_control.ipynb");
-    for (const slug of ["p02-manipulator", "p03-manipulator"]) {
-      const dest = path.join(dir.output, "practices", slug);
-      await fs.promises.mkdir(dest, {recursive:true});
-      await fs.promises.copyFile(notebook, path.join(dest, "control_and_linearization.ipynb"));
     }
   });
   config.addPassthroughCopy({"../course.yml":"downloads/course.yml"});

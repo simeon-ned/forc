@@ -86,7 +86,7 @@ def flip_plate():
         ax.plot(t, forces[:, i], label=name, color=color)
     ax.set(xlim=(1.5, 3.15), xlabel="Time (s)", ylabel="Foot load (N)")
     ax.legend(ncol=2)
-    save(fig, "07-trajectory-optimization", "g1-flight.png")
+    save(fig, "06-trajectory-optimization", "g1-flight.png")
 
 
 if __name__ == "__main__":

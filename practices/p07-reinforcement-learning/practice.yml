@@ -6,7 +6,5 @@ references:
 - ppo-paper
 - go2-ppo
 entrypoint: learning.ipynb
-aliases:
-- p06-reinforcement-learning
 notebooks:
 - learning.ipynb

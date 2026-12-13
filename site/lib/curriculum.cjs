@@ -76,10 +76,6 @@ const modules = fs.readdirSync(path.join(root,"modules"), {withFileTypes:true})
      reading:m.references.map(id => ({id,...refs[id]})),
      notes_url:"/notes/"+e.name+"/", slides_url:"/lectures/"+e.name+"/"};
  }).sort((a,b) => a.number-b.number);
-const lectureRedirects = modules.flatMap(m => (m.aliases || []).flatMap(alias => [
-  {from:'/notes/' + alias + '/', to:m.notes_url, title:m.title},
-  {from:'/lectures/' + alias + '/', to:m.slides_url, title:m.title}
-]));
 // Practice READMEs are also read directly in the repository. Map their shared
 // setup links to the site route while keeping notebook downloads relative.
 function renderPractice(source, practiceId) {
@@ -167,12 +163,10 @@ const practices = fs.readdirSync(path.join(root,"practices"), {withFileTypes:tru
      body:renderPractice(read("practices/" + e.name + "/README.md") + '\n\n' + [metadata.entrypoint, ...(metadata.notebooks || [])].map(file => notebookSource(e.name,file)).join('\n\n'), e.name),
      url:"/practices/" + e.name + "/"};
  }).sort((a,b) => a.id.localeCompare(b.id));
-const practiceRedirects = practices.flatMap(p => (p.aliases || []).map(alias =>
-  ({from:'/practices/' + alias + '/', to:p.url, title:p.title})));
 const assessments = yaml.load(read("assessments/assessments.yml")).map(a => ({...a,body:render(read("assessments/"+a.id+".md"))}));
 if (modules.length !== course.lectures) throw new Error("Lecture count differs from course.yml");
 for (const m of modules) {
   if (!practices.some(p=>p.id===m.practice)) throw new Error("Missing practice for " + m.id);
   if (!m.outcomes.length || m.slides.length < 4) throw new Error("Incomplete module " + m.id);
 }
-module.exports = {course,prefix,refs,modules,lectureRedirects,practiceRedirects,practices,assessments,render,notebookAssets};
+module.exports = {course,prefix,refs,modules,practices,assessments,render,notebookAssets};

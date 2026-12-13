@@ -6,4 +6,3 @@ references: [siciliano, lynch-park, mujoco-api]
 entrypoint: torque_control.ipynb
 notebooks: [torque_control.ipynb]
 custom_page: true
-aliases: [p02-manipulator]

@@ -125,7 +125,7 @@ def main():
         xlabel="Time (s)", ylabel="Pole angle (rad)", title="Accepted iLQR rollouts"
     )
     axes[1].legend()
-    save(fig, "07-trajectory-optimization", "two-methods.png")
+    save(fig, "06-trajectory-optimization", "two-methods.png")
     trace, _ = evaluate(seed=41)
     fig, axes = plt.subplots(3, 1, figsize=(8, 5), sharex=True)
     for i, (ax, unit) in enumerate(

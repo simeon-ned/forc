@@ -8,7 +8,5 @@ references:
 - mujoco-api
 - mit-legged
 entrypoint: hover.ipynb
-aliases:
-- p03-lqr
 notebooks:
 - hover.ipynb

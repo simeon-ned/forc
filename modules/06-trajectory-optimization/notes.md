@@ -278,7 +278,7 @@ In the course environment, the 45-knot plan replayed with 16 substeps ended at a
 
 ## After a push, where should the next plan start?
 
-Pause the swing after a disturbance. You have the measured cart position and pole velocity, the original force sequence and the remaining rail. A tracker can adjust today's force around the saved swing. Suppose you also want to change where the cart reverses direction. Use the measured state as a new initial condition and optimize the remaining motion. Lecture 7 turns this operation into a controller by repeating it at every update. [Lecture 7 · Model predictive control](../../modules/06-mpc/notes.md)
+Pause the swing after a disturbance. You have the measured cart position and pole velocity, the original force sequence and the remaining rail. A tracker can adjust today's force around the saved swing. Suppose you also want to change where the cart reverses direction. Use the measured state as a new initial condition and optimize the remaining motion. Lecture 7 turns this operation into a controller by repeating it at every update. [Lecture 7 · Model predictive control](../../modules/07-mpc/notes.md)
 
 <!-- end present -->
 

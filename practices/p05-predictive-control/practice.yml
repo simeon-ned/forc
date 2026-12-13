@@ -7,8 +7,6 @@ references:
 - cmu-index
 - mujoco-batch
 entrypoint: g1_flip.ipynb
-aliases:
-- p04-predictive-control
 notebooks:
 - swingup.ipynb
 - predictive.ipynb

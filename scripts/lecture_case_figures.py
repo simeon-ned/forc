@@ -136,7 +136,7 @@ def balance():
             title=f"Support half-width {100 * width:.0f} cm",
         )
     axes[0].legend(fontsize=9)
-    save(fig, "06-mpc", "support-width.png")
+    save(fig, "07-mpc", "support-width.png")
 
 
 def temperature():
@@ -259,7 +259,7 @@ def windows():
     ax.axvspan(1.8, 2, color=GOLD, alpha=0.13)
     ax.set(xlim=(1.75, 3), xlabel="Simulation time (s)", ylabel="Pelvis height (m)")
     ax.legend(fontsize=9)
-    save(fig, "06-mpc", "planning-windows.png")
+    save(fig, "07-mpc", "planning-windows.png")
 
 
 def sampled_flight():

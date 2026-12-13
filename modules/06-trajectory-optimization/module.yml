@@ -1,5 +1,4 @@
-# Directory 07-trajectory-optimization is lecture 6. The site sorts on number, not the folder name.
-id: 07-trajectory-optimization
+id: 06-trajectory-optimization
 number: 6
 title: 'Trajectory optimization: collocation and iLQR'
 week: 3
@@ -22,4 +21,3 @@ references:
 - ddp-rigid-body
 - cmu-index
 - g1-flip
-aliases: []
