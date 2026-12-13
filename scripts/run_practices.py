@@ -51,12 +51,15 @@ def main():
         if args.practice and metadata.parent.name.split('-')[0] not in args.practice:
             continue
         spec = yaml.safe_load(metadata.read_text())
-        entry = metadata.parent / spec['entrypoint']
-        print(f'\nRunning {metadata.parent.name}', flush=True)
-        if entry.suffix == '.ipynb':
-            run_notebook(entry)
-        else:
-            subprocess.run([sys.executable, str(entry)], cwd=ROOT, check=True)
+        # The entrypoint first, then every other notebook the practice lists.
+        files = dict.fromkeys([spec['entrypoint'], *spec.get('notebooks', [])])
+        for name in files:
+            entry = metadata.parent / name
+            print(f'\nRunning {metadata.parent.name}/{name}', flush=True)
+            if entry.suffix == '.ipynb':
+                run_notebook(entry)
+            else:
+                subprocess.run([sys.executable, str(entry)], cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

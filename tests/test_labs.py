@@ -31,12 +31,18 @@ def notebook_paths():
     paths = []
     for item in metadata:
         spec = yaml.safe_load(item.read_text())
-        entry = item.parent / spec["entrypoint"]
-        assert entry.is_file()
-        if spec.get("status") == "draft" or item.parent.name.startswith("p"):
-            assert entry.suffix == ".ipynb"
+        for name in dict.fromkeys([spec["entrypoint"], *spec.get("notebooks", [])]):
+            entry = item.parent / name
+            assert entry.is_file(), entry
+            assert entry.suffix == ".ipynb", entry
             paths.append(entry)
     return paths
+
+
+def test_every_practice_notebook_is_listed():
+    listed = set(notebook_paths())
+    on_disk = set((ROOT / "practices").glob("p*/*.ipynb")) | set((ROOT / "practices/drafts").glob("*/*.ipynb"))
+    assert on_disk == listed, sorted(map(str, on_disk ^ listed))
 
 
 def test_tutorials_define_algorithms_without_hidden_course_imports():
