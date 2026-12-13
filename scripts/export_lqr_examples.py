@@ -1,7 +1,7 @@
 """Build and verify the two lecture 5 presets and their response figures.
 
 From the repository root on a headless Linux machine:
-MUJOCO_GL=egl uv run --extra p04 --extra notebooks python scripts/export_lqr_examples.py
+MUJOCO_GL=egl uv run python scripts/export_lqr_examples.py
 """
 import json
 from pathlib import Path

@@ -1,6 +1,6 @@
 # Teaching edition 0.2.0
 
-This independent repository contains 12 original lecture units, eight practice briefs, executable reference experiments, and assessments. Current content lives in modules/, practices/p*/, src/forc/, and site/. Earlier material remains available as an archive and may use older conventions.
+This independent repository contains 12 original lecture units, eight practice briefs, executable reference experiments, and assessments. Current content lives in modules/, practices/p*/, src/forc/, and site/. Earlier material is preserved at git tag `archive-2025` and may use older conventions.
 
 ## Suggested teaching rhythm
 
@@ -20,7 +20,7 @@ Start with [the modeling chapter](modules/01-modeling/notes.md) in reading or pr
 
 Sections 9–12 are the reading before the lab, not the last half hour of class. Use the detailed Jacobian and energy checks in that reading if the class needs more time on state construction. The analytical examples introduce modeling choices; executable practice uses Menagerie's UR5e, G1, and Go2. Figure captions translate the archived symbols, while the text gives corrected equations. The archive and copied PNGs remain unchanged.
 
-Feedback is lecture 02, linked to practice 02. The course home page, sidebar, slide decks, and citation index derive their order from the module metadata. Previous lecture URLs redirect to the renamed modules.
+Feedback is lecture 02, linked to practice 02. The course home page, sidebar, slide decks, and citation index derive their order from the module metadata.
 
 ## Reuse contract
 
@@ -33,31 +33,38 @@ Review mathematical claims, select optional extensions appropriate to prerequisi
 ## Validation commands
 
 ~~~bash
-uv sync --locked --extra all --group dev
-uv run --locked --extra all --group dev pytest
-uv run --locked --extra all --group dev python scripts/run_practices.py
-npm --prefix site ci
-npm --prefix site run build
-npm --prefix site run check
+make setup
+make check
 ~~~
 
-Optional backend checks are documented separately and must be reported honestly when unavailable.
+`make check` covers the Python tests, every practice notebook run headless, the site build, link checks and the WASM lab tests. The Playwright browser suite (`npm --prefix site run test:browser`) runs in CI.
+
+## Release checklist
+
+This edition is a teaching draft, not a published or peer-reviewed course release.
+
+- Review the lecture notes, worked examples, slide decks and assessment rubrics. Confirm dates, grading weights, prerequisites and optional topics.
+- Run `make setup` and `make check`. Check both the root-hosted preview (`make dev`) and the production `/forc/` prefix (`make build`).
+- Verify external links and source licenses. Playlist links are companion material; transcripts have not been reviewed or copied.
+- Keep generated datasets, environments, notebook outputs and temporary files out of commits.
+- Tag the release and update the version in `course.yml`, `pyproject.toml` and `CITATION.cff` together. `CITATION.cff` has no DOI or release date yet.
+- Pushing to `main`/`master` publishes `site/_site` to GitHub Pages only after the Python and site checks pass.
 
 ## Tutorial-first practices
 
-P01–P08 use one shared dependency profile with MuJoCo 4, Jupyter, plotting, rendering, SciPy, and PyTorch. Each primary notebook derives its method, defines the model and algorithm in visible code cells, runs numerical checks, and proposes controlled experiments. Only rendering and plotting utilities are shared in `practices/viz.py`; practice algorithms do not call `forc.labs` or other hidden implementations. `scripts/run_practices.py` executes the notebook cells with shared rendering disabled. Keep committed outputs empty.
+P01–P08 share one base environment (MuJoCo 4, SciPy, plotting, rendering); P07 adds PyTorch through the `rl` extra. Each primary notebook derives its method, defines the model and algorithm in visible code cells, runs numerical checks, and proposes controlled experiments. Only rendering and plotting utilities are shared in `practices/viz.py`; practice algorithms do not import `forc` or other hidden implementations. `scripts/run_practices.py` executes the notebook cells with shared rendering disabled. Keep committed outputs empty.
 
 G1 backflip iLQR is the core P05 tutorial. Draft MPPI and SysID tutorials live under `practices/drafts/`. Run them together with the core notebooks using `scripts/run_practices.py --drafts`. Their metadata marks them as drafts, and each notebook lists the work needed before becoming an assessed practice.
 
 ## Control-basics practice
 
-Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up. Practice IDs and install profiles run from p01 to p08; former practice URLs redirect to their new numbers.
+Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up.
 
 ## Seven-week teaching edition
 
 Follow the site syllabus for the current lecture order. End L05 at the upright cart-pole. Start L06 by moving the linearization along a feasible swing, then use iLQR and collocation to construct that swing. Compare the planned and replayed terminal angles. Open L07 by pausing the same swing after a push and asking which inputs the controller can still change. Use the G1 planning windows to discuss commitment time before introducing MPPI in L08. Weeks 5–6 cover BC, DAgger, and the reinforcement-learning backup. Week 7 is the architecture lecture, a project clinic, and the project exam. Book a guest in week 7 only after a name and topic exist. Select the core P02 cells before the P03 arm practice.
 
-Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. A slides.md file points to the rendered deck. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
+Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
 
 ## Teaching with the worked figures
 

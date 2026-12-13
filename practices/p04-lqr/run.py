@@ -1,4 +1,6 @@
 """Student exercise: design discrete LQR for Go2 holding a handstand on its two front feet."""
+import argparse
+import json
 from pathlib import Path
 
 import mujoco
@@ -7,7 +9,6 @@ import numpy as np
 from scipy.linalg import solve_discrete_are
 from scipy.optimize import least_squares
 
-from forc.numerics import run_cli
 
 
 def stance_reference():
@@ -127,7 +128,7 @@ def stance_controller(model, trim, gain):
     return control
 
 
-def interactive_stance(config):
+def interactive_stance():
     from forc.live_viewer import run_viewer
 
     model, trim, gain, _ = prepare_stance()
@@ -181,16 +182,19 @@ def push_trial(model, trim, control, push_x, push_y):
     return metrics, rows
 
 
-def experiment(config):
+# Fore-aft (world x) and sideways (world y) trunk pushes, in newtons.
+PUSH_X_N = 6.0
+PUSH_Y_N = 20.0
+
+
+def experiment():
     """Run the Go2 handstand exercise with fore-aft and sideways push trials."""
     model, trim, gain, radius = prepare_stance()
     control = stance_controller(model, trim, gain)
     metrics = {"controller": "zero_torque" if gain is None else "lqr",
                "closed_loop_spectral_radius": radius, "trials": []}
     rows = []
-    fore_aft = config["stance_push_N"]
-    lateral = config.get("stance_lateral_push_N", fore_aft)
-    for push_x, push_y in ((fore_aft, 0), (-fore_aft, 0), (0, lateral), (0, -lateral)):
+    for push_x, push_y in ((PUSH_X_N, 0), (-PUSH_X_N, 0), (0, PUSH_Y_N), (0, -PUSH_Y_N)):
         trial, samples = push_trial(model, trim, control, push_x, push_y)
         metrics["trials"].append(trial)
         rows.extend(samples)
@@ -200,4 +204,16 @@ def experiment(config):
 
 
 if __name__ == "__main__":
-    run_cli(experiment, Path(__file__).resolve().parent, viewer=interactive_stance)
+    parser = argparse.ArgumentParser(description=experiment.__doc__)
+    parser.add_argument("--headless", action="store_true", help="Run the push trials instead of the viewer.")
+    parser.add_argument("--output", type=Path, help="Directory for metrics.json and trajectory.csv.")
+    args = parser.parse_args()
+    if not args.headless and args.output is None:
+        interactive_stance()
+    else:
+        metrics, (columns, rows) = experiment()
+        print(json.dumps(metrics, indent=2))
+        if args.output:
+            args.output.mkdir(parents=True, exist_ok=True)
+            (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2) + "\n")
+            np.savetxt(args.output / "trajectory.csv", rows, delimiter=",", header=",".join(columns), comments="")

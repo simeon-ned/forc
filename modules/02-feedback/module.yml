@@ -1,7 +1,4 @@
 id: 02-feedback
-aliases:
-- 01-feedback
-- 04-pd-pid
 number: 2
 title: Linear systems and feedback
 week: 1

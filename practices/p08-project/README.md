@@ -7,12 +7,11 @@ Allow about two hours for the project clinic.
 ## Run
 
 ```bash
-uv sync --locked --extra p08
-uv run --locked --extra p08 jupyter lab practices/p08-project/project.ipynb
-uv run --locked --extra p08 python scripts/run_practices.py --practice p08
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p08-project/project.ipynb
+python scripts/run_practices.py --practice p08
 ```
-
-With conda, use `python scripts/setup_conda.py p08` and open the notebook with `python -m jupyterlab`.
 
 ## Project milestones
 

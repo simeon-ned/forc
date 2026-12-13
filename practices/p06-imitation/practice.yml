@@ -6,7 +6,5 @@ references:
 - mit-manipulation
 - cmu-control
 entrypoint: imitation.ipynb
-aliases:
-- p05-imitation
 notebooks:
 - imitation.ipynb

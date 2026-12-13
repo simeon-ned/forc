@@ -25,8 +25,6 @@ test('control basics provides a self-contained notebook without stored simulatio
     return images.map(img=>img.naturalWidth);
   });
   expect(pictures.every(width=>width>0)).toBeTruthy();
-  await page.goto('practices/p02-manipulator/');
-  await expect(page).toHaveURL(/\/practices\/p03-manipulator\/$/);
 });
 
 test('control lesson fits a mobile viewport with readable scrollable equations', async ({page}) => {

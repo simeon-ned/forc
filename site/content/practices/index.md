@@ -6,10 +6,7 @@ permalink: /practices/
 
 The current teaching edition has eight practices with runnable Python notebooks or reference experiments and submission guidance. The first labs are formative; the later weeks support the take-homes and project.
 
-~~~bash
-uv sync --locked --extra all
-uv run --locked --extra all python scripts/run_practices.py
-~~~
+Follow the [setup guide]({{ '/setup/' | url }}) to install the environment.
 
 {% for p in coursePractices %}
 <h2 id="{{ p.id }}">{{ p.title }}</h2>

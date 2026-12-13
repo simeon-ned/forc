@@ -10,7 +10,7 @@ The G1 tracker, its reference clip, and the basis of the Go2 training environmen
 
 ## Lecture 01: the original FORC modeling lecture
 
-[Robotic systems, models, and state space]({{ '/notes/01-modeling/' | url }}) adapts `_legacy/content/_sort/01_modeling/01_modeling_notes.md` and its companion notebook. Its structure follows the original progression: robotic system, dynamical systems, mathematical models, differential equations, state space, linear and nonlinear examples, generalized mechanics, other model classes, and simulation.
+[Robotic systems, models, and state space]({{ '/notes/01-modeling/' | url }}) adapts the archived `_sort/01_modeling/01_modeling_notes.md` (git tag `archive-2025`) and its companion notebook. Its structure follows the original progression: robotic system, dynamical systems, mathematical models, differential equations, state space, linear and nonlinear examples, generalized mechanics, other model classes, and simulation.
 
 The eight original figures are copied unchanged into `modules/01-modeling/images/` and included in both the notes and slides. The [figure provenance record]({{ '/assets/lectures/01-modeling/README.md' | url }}) identifies the source paths. Captions translate archived symbols into the MuJoCo convention, and the surrounding text corrects the original cart-pole input placement and polar-coordinate generalized inertia/input pairing. No CMU or MIT figures have been added.
 

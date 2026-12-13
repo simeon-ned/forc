@@ -1,0 +1,21 @@
+id: 07-mpc
+number: 7
+title: Model predictive control
+week: 4
+duration: 90
+practice: p05-predictive-control
+prerequisites: Finite-horizon LQR, trajectory optimization and tracking a nominal motion.
+outcomes:
+- Turn a finite-horizon planner into a feedback controller by replanning from the measured state.
+- Formulate a finite-horizon constrained controller.
+- Explain receding-horizon execution and feasibility.
+- Compare MPC with saturated LQR fairly.
+references:
+- rawlings-mpc
+- boyd-convex
+- osqp-mpc
+- mit-lqr
+- mit-legged
+- cmu-index
+- mit-trajopt
+- g1-flip

@@ -16,5 +16,3 @@ references:
 - mit-lqr
 - mit-trajopt
 - mit-legged
-aliases:
-- 06-lqr-trajopt

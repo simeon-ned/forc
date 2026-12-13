@@ -6,7 +6,5 @@ references:
 - mit-underactuated
 - mit-manipulation
 entrypoint: project.ipynb
-aliases:
-- p07-project
 notebooks:
 - project.ipynb

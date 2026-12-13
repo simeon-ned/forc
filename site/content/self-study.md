@@ -4,11 +4,11 @@ title: Nonlinear control and stability
 permalink: /self-study/
 ---
 
-Choose a question from a lecture and work through its example. The exercises on this page are part of the current course and use its notation. The linked notebooks in `_legacy/` use the old notation and are not required. The pendulum energy check in the first two sections needs no legacy notebook. The exercises assume the state-space and mechanical models from weeks 1–2.
+Choose a question from a lecture and work through its example. The exercises on this page are part of the current course and use its notation. The linked archive notebooks (git tag `archive-2025`) use the old notation and are not required. The pendulum energy check in the first two sections needs no legacy notebook. The exercises assume the state-space and mechanical models from weeks 1–2.
 
 ## Why do pendulum trajectories follow curves?
 
-For the unforced undamped pendulum, draw contours of kinetic plus gravitational potential energy. At the energy of the upright equilibrium, the separatrix divides rotation from oscillation. **Try:** add viscous damping and sketch the direction in which the solution crosses a contour. **Check:** the energy derivative is minus damping times squared angular speed. [Legacy phase-plane notebook](https://github.com/simeon-ned/forc/tree/master/_legacy/content/_sort/03_intro_to_nonlinear).
+For the unforced undamped pendulum, draw contours of kinetic plus gravitational potential energy. At the energy of the upright equilibrium, the separatrix divides rotation from oscillation. **Try:** add viscous damping and sketch the direction in which the solution crosses a contour. **Check:** the energy derivative is minus damping times squared angular speed. [Legacy phase-plane notebook](https://github.com/simeon-ned/forc/tree/archive-2025/_legacy/content/_sort/03_intro_to_nonlinear).
 
 ## Does decreasing energy prove convergence?
 

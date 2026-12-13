@@ -7,12 +7,11 @@ Allow about two hours for the core tutorial.
 ## Run
 
 ```bash
-uv sync --locked --extra all
-uv run --locked --extra all jupyter lab practices/p05-predictive-control/g1_flip.ipynb
-uv run --locked --extra all python scripts/run_practices.py --practice p05
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p05-predictive-control/g1_flip.ipynb
+python scripts/run_practices.py --practice p05
 ```
-
-With conda, use `python scripts/setup_conda.py all` and open the notebook with `python -m jupyterlab`.
 
 Other tutorials in this practice:
 

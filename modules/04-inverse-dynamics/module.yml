@@ -17,6 +17,3 @@ references:
 - spong
 - siciliano
 - lynch-park
-aliases:
-- 05-inverse-dynamics
-- 03-jacobian-control

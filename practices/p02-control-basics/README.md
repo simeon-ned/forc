@@ -15,18 +15,12 @@ The web lesson presents the theory, engineering illustrations, and complete Pyth
 
 ## Run the tutorial
 
-From the repository root, choose the new `p02` profile. The [shared setup guide](../README.md) covers conda, graphics drivers, and installing all practices.
+From the repository root. The [shared setup guide](../README.md) covers graphics drivers and FFmpeg.
 
 ~~~bash
-uv sync --locked --extra p02
-uv run --locked --extra p02 jupyter lab practices/p02-control-basics/tutorial.ipynb
-~~~
-
-With the course conda environment activated:
-
-~~~bash
-python scripts/setup_conda.py p02
-python -m jupyterlab practices/p02-control-basics/tutorial.ipynb
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p02-control-basics/tutorial.ipynb
 ~~~
 
 The notebook is the lesson source: edit its cells directly. The website displays the same explanations, code, and attached diagrams. Plots and videos are generated inline when you run it; keep saved outputs empty in the course repository.
@@ -34,7 +28,7 @@ The notebook is the lesson source: edit its cells directly. The website displays
 Leave `VISUALIZE = True` for the full practice. For numeric-only checks without OpenGL, set it to `False`, or run the shared checker:
 
 ~~~bash
-uv run --locked --extra p02 python scripts/run_practices.py --practice p02
+python scripts/run_practices.py --practice p02
 ~~~
 
 Rendering needs OpenGL and FFmpeg. On headless Linux, set `MUJOCO_GL=osmesa` (Mesa) or `MUJOCO_GL=egl` (EGL driver) **before starting Python or the notebook kernel**. The numeric checker runs the notebook's own calculations with visualization disabled.

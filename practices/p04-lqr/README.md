@@ -7,20 +7,19 @@ Allow about two hours.
 ## Run
 
 ```bash
-uv sync --locked --extra p04
-uv run --locked --extra p04 jupyter lab practices/p04-lqr/hover.ipynb
-uv run --locked --extra p04 python scripts/run_practices.py --practice p04
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p04-lqr/hover.ipynb
+python scripts/run_practices.py --practice p04
 ```
-
-With conda, use `python scripts/setup_conda.py p04` and open the notebook with `python -m jupyterlab`.
 
 ## Optional Go2 stance exercise
 
 `run.py` asks you to complete the sampled transition matrices and discrete LQR gain for Go2 balancing on its front feet:
 
 ```bash
-uv run --locked --extra p04 python practices/p04-lqr/run.py
-uv run --locked --extra p04 python practices/p04-lqr/run.py --headless --output outputs/p04-lqr/lqr
+python practices/p04-lqr/run.py
+python practices/p04-lqr/run.py --headless   # add --output DIR to save metrics and the trace
 ```
 
 Use `mjpython` for the desktop viewer on macOS. Keep the trim contact assumptions and four push trials explicit in the report.
