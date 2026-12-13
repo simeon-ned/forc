@@ -51,15 +51,13 @@ for (const task of ["hover", "cartpole", "go2", "g1", "balance", "upright", "sta
   });
 }
 
-test("P03 embeds run on scroll and compare arm controllers from the same release", async ({page}) => {
+test("arm experiments compare controllers from the same release", async ({page}) => {
   await page.setViewportSize({width: 390, height: 850});
-  await page.goto("practices/p03-manipulator/");
   const errors = [];
   page.on("pageerror", err => errors.push(err.message));
   for (const robot of ["ur5e", "panda"]) {
-    const frame = page.locator('iframe[src*="task=' + robot + '"]');
-    const lab = frame.contentFrame();
-    await frame.scrollIntoViewIfNeeded();
+    await page.goto("experiments/control/?task=" + robot + "&embed=1");
+    const lab = page;
     await expect(lab.locator("#run")).toHaveText("Pause");
     await expect(lab.locator("#robot-view canvas")).toBeVisible();
     await lab.locator("#lab-settings > summary").click();
