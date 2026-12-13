@@ -14,7 +14,9 @@ module.exports = function(config) {
   config.addGlobalData("practiceRedirects", () => c.practiceRedirects);
   config.addGlobalData("assessments", () => c.assessments);
   config.addWatchTarget("../assessments");
-  config.addGlobalData("leggedGuide", () => c.render(fs.readFileSync(path.join(__dirname,"../../practices/legged/README.md"),"utf8").replace(/^# .*\n/,"")));
+  const guide = file => () => c.render(fs.readFileSync(path.join(__dirname,"../../practices",file),"utf8").replace(/^# .*\n/,""));
+  config.addGlobalData("leggedGuide", guide("legged/README.md"));
+  config.addGlobalData("setupGuide", guide("README.md"));
   config.addGlobalData("references", () => Object.entries(c.refs).map(([id,r])=>({id,...r})));
   config.addFilter("courseMarkdown", source => c.render(source));
   config.setLibrary("md", {render: source => c.render(source)});

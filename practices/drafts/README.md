@@ -8,13 +8,13 @@ These notebooks are development material, not additional assessed practices in t
 Run all draft notebooks after the core practices:
 
 ```bash
-uv run --locked --extra all python scripts/run_practices.py --drafts
+python scripts/run_practices.py --drafts
 ```
 
 Or open one directly:
 
 ```bash
-uv run --locked --extra all jupyter lab practices/drafts/mppi/mppi.ipynb
+jupyter lab practices/drafts/mppi/mppi.ipynb
 ```
 
 Each notebook lists the simplifications and development work required before it becomes an assignable practice. Algorithms remain in the notebook; `practices/viz.py` supplies only plotting and rendering utilities.

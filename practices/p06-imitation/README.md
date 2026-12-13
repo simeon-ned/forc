@@ -7,12 +7,11 @@ All algorithms run directly in the notebook with NumPy. Allow about two hours.
 ## Run
 
 ```bash
-uv sync --locked --extra p06
-uv run --locked --extra p06 jupyter lab practices/p06-imitation/imitation.ipynb
-uv run --locked --extra p06 python scripts/run_practices.py --practice p06
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p06-imitation/imitation.ipynb
+python scripts/run_practices.py --practice p06
 ```
-
-With conda, use `python scripts/setup_conda.py p06` and open the notebook with `python -m jupyterlab`.
 
 ## Submit
 

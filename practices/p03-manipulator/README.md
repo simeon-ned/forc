@@ -7,12 +7,11 @@ Allow about two hours. Review the mechanical force balance and Lecture 4 before 
 ## Run
 
 ```bash
-uv sync --locked --extra p03
-uv run --locked --extra p03 jupyter lab practices/p03-manipulator/torque_control.ipynb
-uv run --locked --extra p03 python scripts/run_practices.py --practice p03
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p03-manipulator/torque_control.ipynb
+python scripts/run_practices.py --practice p03
 ```
-
-With conda, use `python scripts/setup_conda.py p03` and open the notebook with `python -m jupyterlab`.
 
 The optional `panda_cube.py` desktop exercise and `pose-error-nullspace.pdf` provide additional tool-pose practice.
 

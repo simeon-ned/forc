@@ -10,36 +10,34 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 authors = [{ name = "Simeon Nedelchev" }]
-dependencies = ["numpy>=2.0,<3", "PyYAML>=6.0,<7"]
-
-[project.optional-dependencies]
-# Features are shared by the practice profiles below.
-sim = ["mujoco==4.0.0", "mujoco-menagerie==2026.9.0"]
-control = ["scipy>=1.14,<2"]
-notebooks = [
-    "ipykernel>=6",
-    "jupyterlab>=4",
+dependencies = [
+    "numpy>=2.0,<3",
+    "PyYAML>=6.0,<7",
+    "scipy>=1.14,<2",
+    "mujoco==4.0.0",
+    "mujoco-menagerie==2026.9.0",
     "matplotlib>=3.9,<4",
     "mediapy>=1.2,<2",
-    "forc[sim]",
+    "ipykernel>=6",
 ]
-practices = ["forc[notebooks,control]", "torch>=2.9,<3", "anywidget>=0.9.18,<1"]
-# Stable aliases select the same complete tutorial environment.
-p01 = ["forc[practices]"]
-p02 = ["forc[practices]"]
-p03 = ["forc[practices]"]
-p04 = ["forc[practices]"]
-p05 = ["forc[practices]"]
-p06 = ["forc[practices]"]
-p07 = ["forc[practices]"]
-p08 = ["forc[practices]"]
-all = ["forc[practices]"]
-# Optional extensions, not required by the current practices.
-# MuJoCo 4 includes the native CPU batch runtime.
-comparison = ["pin>=3.3"]
+
+[project.optional-dependencies]
+# P07 only. On Linux, torch comes from the CPU wheel index (no CUDA download).
+rl = ["torch>=2.9,<3"]
+# Browser notebooks; VS Code and the headless runner only need ipykernel.
+lab = ["jupyterlab>=4"]
+all = ["forc[rl,lab]"]
 
 [tool.uv]
 default-groups = []
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = ["pytest>=8,<10"]

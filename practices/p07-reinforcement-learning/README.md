@@ -9,12 +9,11 @@ Allow about two hours. The short classroom run checks the implementation; it doe
 ## Run
 
 ```bash
-uv sync --locked --extra p07
-uv run --locked --extra p07 jupyter lab practices/p07-reinforcement-learning/learning.ipynb
-uv run --locked --extra p07 python scripts/run_practices.py --practice p07
+uv sync --extra rl --extra lab   # once; plain `uv sync --extra rl` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p07-reinforcement-learning/learning.ipynb
+python scripts/run_practices.py --practice p07
 ```
-
-With conda, use `python scripts/setup_conda.py p07` and open the notebook with `python -m jupyterlab`.
 
 The longer 256-environment, 600-iteration reproduction is `practices/legged/go2_joystick.py`; it also uses native `Batch`. See `practices/legged/README.md`.
 

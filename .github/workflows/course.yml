@@ -1,0 +1,73 @@
+name: Course
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.25"
+          enable-cache: true
+      - run: uv sync --locked --extra all --group dev
+      - run: uv run --locked --extra all --group dev pytest
+      - run: uv run --locked --extra all --group dev python scripts/run_practices.py
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm --prefix site ci
+      - run: npm --prefix site run build
+      - run: npm --prefix site run check
+      - run: npm --prefix site run test:lab
+      - name: Browser tests under the Pages path
+        working-directory: site
+        env:
+          LAB_BASE_URL: http://127.0.0.1:8080/forc/
+        run: |
+          npx playwright install --with-deps chromium
+          mkdir -p "$RUNNER_TEMP/preview"
+          ln -s "$PWD/_site" "$RUNNER_TEMP/preview/forc"
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" &
+          curl --fail --retry 10 --retry-connrefused "$LAB_BASE_URL" --output /dev/null
+          npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-results
+          path: site/test-results/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/_site
+
+  deploy:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/main')
+    needs: [python, site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -13,12 +13,12 @@ G1 uses the upstream reduced flip model and the supplied retargeted reference at
 The course and all reproduction programs use MuJoCo 4. Native `mujoco.batch.Batch` replaces the archived `mjbatch` dependency, so no separate simulator environment is needed. The complete practice profile also supplies SciPy and PyTorch.
 
 ~~~bash
-uv sync --locked --extra all
+uv sync --extra rl
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2
-uv run --locked --extra all python practices/legged/window_exercise.py --start 85 --length 10
-uv run --locked --extra all python practices/legged/g1_flip.py --headless
-uv run --locked --extra all python practices/legged/go2_joystick.py
-uv run --locked --extra all python practices/legged/export_examples.py
+uv run --extra rl python practices/legged/window_exercise.py --start 85 --length 10
+uv run --extra rl python practices/legged/g1_flip.py --headless
+uv run --extra rl python practices/legged/go2_joystick.py
+uv run --extra rl python practices/legged/export_examples.py
 ~~~
 
 A full solve or training run updates the corresponding local saved plan or checkpoint. On a desktop, add `--play` to either upstream-style entry point to replay the flip or drive Go2. The core notebook's scripted commands also work headlessly. The browser stores the exported policy, robot XML and traces under site/public/experiments/control/data.
@@ -30,8 +30,8 @@ Use the official model and checkpoint at the same revision. With the repository 
 ~~~bash
 git clone https://github.com/unitreerobotics/unitree_rl_gym.git /tmp/forc-unitree
 git -C /tmp/forc-unitree checkout 276801e46c5d433564f24658bac64f254b7d2d4b
-uv run --locked --extra all python practices/legged/g1_balance.py /tmp/forc-unitree --push 60 --output /tmp/g1-push.json
-uv run --locked --extra all python practices/legged/export_disturbances.py /tmp/forc-unitree
+uv run --extra rl python practices/legged/g1_balance.py /tmp/forc-unitree --push 60 --output /tmp/g1-push.json
+uv run --extra rl python practices/legged/export_disturbances.py /tmp/forc-unitree
 ~~~
 
 Compare the pelvis push from 2.0 to 2.1 seconds. The fixed-support baseline predicts the COM in two horizontal axes and distributes the requested ankle moments across the stance feet. The actor can take steps. Report the first fall and each run's duration as well as COM displacement. The exported course trace uses the same robot, input disturbance and initial conditions for both strategies.

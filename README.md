@@ -4,19 +4,17 @@ Independent course repository: 12 lecture units, web lecture pages, Reveal.js sl
 
 ## Start
 
-Requires `make`, `python3`, and [uv](https://docs.astral.sh/uv/getting-started/installation/). The setup also installs the pinned Node.js toolchain locally under `.tools/`.
+Students: install [uv](https://docs.astral.sh/uv/getting-started/installation/) and follow the [practice setup guide](practices/README.md). In short, `uv sync --extra lab`, then open a notebook.
+
+Instructors (also needs Node.js >= 20):
 
 ~~~bash
-make setup      # Python, practices, Node.js, and website dependencies
-make check      # Tests, tutorials, site build, and link checks
+make setup      # full Python environment (incl. PyTorch, JupyterLab) and website packages
+make check      # tests, all practices headless, site build, link and lab checks
 make dev        # http://localhost:8080/
 ~~~
 
-Use `make practices` for all tutorials, `make p05` for one practice, and `make drafts` to include the MPPI and SysID drafts. Run `make help` to list targets.
-
-Open [lecture 01 in your browser](http://localhost:8080/notes/01-modeling/) or the [course homepage](http://localhost:8080/). See [TEACHING_GUIDE.md](TEACHING_GUIDE.md) for the teaching rhythm and release checklist.
-
-For a single alias such as `--extra p01` (or `p02` through `p08`), use `uv sync --locked --extra p01`. Every practice alias selects the same MuJoCo 4, Jupyter, plotting, rendering, SciPy, and PyTorch environment. The [practice setup guide](practices/README.md) includes conda, the tutorials, shared visualization, and the devcontainer.
+Run `make help` for the other targets.
 
 ## Current material
 

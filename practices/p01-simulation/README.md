@@ -7,17 +7,16 @@ The notebook contains all calculations and uses MuJoCo/Menagerie directly. Allow
 ## Run
 
 ```bash
-uv sync --locked --extra p01
-uv run --locked --extra p01 jupyter lab practices/p01-simulation/tutorial.ipynb
-uv run --locked --extra p01 python scripts/run_practices.py --practice p01
+uv sync --extra lab   # once; plain `uv sync` is enough for VS Code
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+jupyter lab practices/p01-simulation/tutorial.ipynb
+python scripts/run_practices.py --practice p01
 ```
-
-With conda, use `python scripts/setup_conda.py p01` and `python -m jupyterlab ...`.
 
 For an optional zero-torque desktop viewer:
 
 ```bash
-uv run --locked --extra p01 python practices/p01-simulation/run.py unitree_go2
+python practices/p01-simulation/run.py unitree_go2
 ```
 
 On macOS, replace `python` with `mjpython`. Choose `universal_robots_ur5e`, `unitree_g1`, or `unitree_go2`.
