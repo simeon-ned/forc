@@ -19,7 +19,7 @@ python scripts/run_practices.py --practice p04
 
 ```bash
 python practices/p04-lqr/run.py
-python practices/p04-lqr/run.py --headless --output outputs/p04-lqr/lqr
+python practices/p04-lqr/run.py --headless   # add --output DIR to save metrics and the trace
 ```
 
 Use `mjpython` for the desktop viewer on macOS. Keep the trim contact assumptions and four push trials explicit in the report.

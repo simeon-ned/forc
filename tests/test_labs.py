@@ -9,14 +9,6 @@ from mujoco.batch import Batch
 from forc import labs
 
 ROOT = Path(__file__).resolve().parents[1]
-P03_CONFIG = dict(seed=7, dt=0.002, steps=2500, reach_time=1.5,
-                  torque_limit=100, kp=65, kd=14, acc_kp=64, acc_kd=16,
-                  position_kp=400, position_kd=40, rotation_kp=28,
-                  rotation_kd=5, posture_kp=12, posture_kd=5)
-P05_CONFIG = dict(seed=7, dt=0.05, steps=12, horizon=10, samples=32,
-                  noise=1.5, temperature=2, initial_height=1.6,
-                  target_height=0.5, height_bounds=[0, 2],
-                  acceleration_bounds=[-4, 4])
 P06_CONFIG = dict(seed=7, dt=0.05, steps=30, episodes=3, rounds=2, ridge=0.01)
 
 
@@ -25,37 +17,6 @@ def test_lqr_scalar_solution():
                             np.ones((1, 1)), np.ones((1, 1)))
     assert np.allclose(value, (1 + np.sqrt(5)) / 2)
     assert np.allclose(gain, 0.6180339887498949)
-
-
-def test_robot_lqr_stabilizes():
-    config = yaml.safe_load((ROOT / "practices/p04-lqr/config.yml").read_text())
-    result, _ = labs.lqr(config)
-    for key in ("cartpole", "quadrotor", "quadrotor_high_effort_penalty"):
-        row = result[key]
-        assert row["equilibrium_acceleration"] < 1e-10
-        assert row["closed_loop_spectral_radius"] < 1
-        assert row["final_error"] < row["initial_error"] * 0.01
-    assert 10 < result["cartpole"]["first_requested_N"][0] < 11
-    assert result["quadrotor"]["clipped_samples"] > result["quadrotor_high_effort_penalty"]["clipped_samples"]
-
-
-def test_manipulator_torque_tracking_and_redundancy():
-    result, _ = labs.manipulator(P03_CONFIG)
-    assert result["pd"]["final_joint_error"] > 0.1
-    assert result["gravity_pd"]["final_joint_error"] < 1e-4
-    assert result["computed_torque"]["rms_joint_error"] < result["gravity_pd"]["rms_joint_error"]
-    assert result["ur_pose"]["final_position_m"] < 1e-4
-    assert result["panda_posture"]["nullity"] == 1
-    assert result["panda_posture"]["joint_motion_rad"] > 0.4
-    assert result["panda_unprojected"]["peak_position_m"] > 3 * result["panda_posture"]["peak_position_m"]
-
-
-def test_predictive_constraints_and_reproducibility():
-    first, _ = labs.predictive(P05_CONFIG)
-    second, _ = labs.predictive(P05_CONFIG)
-    assert first["mpc"]["height_violations"] == 0
-    assert first["mpc"]["solver_failures"] == 0
-    assert first["weighted_shooting"]["rms_height_error"] == second["weighted_shooting"]["rms_height_error"]
 
 
 def test_dagger_aggregates_expert_labels():

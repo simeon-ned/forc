@@ -6,7 +6,6 @@ import xml.etree.ElementTree as ET
 import mujoco
 import mujoco_menagerie as menagerie
 import numpy as np
-import yaml
 from scipy.spatial import ConvexHull
 
 from export_robot_meshes import DEST, ROOT, export

@@ -12,7 +12,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-import yaml
 from scipy.integrate import solve_ivp
 from teaching_figures import GOLD, ROOT, OCEAN, save
 
