@@ -1,6 +1,6 @@
 # Teaching edition 0.2.0
 
-This independent repository contains 12 original lecture units, eight practice briefs, executable reference experiments, and assessments. Current content lives in modules/, practices/p*/, src/forc/, and site/. Earlier material remains available as an archive and may use older conventions.
+This independent repository contains 12 original lecture units, eight practice briefs, executable reference experiments, and assessments. Current content lives in modules/, practices/p*/, src/forc/, and site/. Earlier material is preserved at git tag `archive-2025` and may use older conventions.
 
 ## Suggested teaching rhythm
 
@@ -57,7 +57,7 @@ Practice 02 bridges simulation and manipulator control. Its self-contained `tuto
 
 Follow the site syllabus for the current lecture order. End L05 at the upright cart-pole. Start L06 by moving the linearization along a feasible swing, then use iLQR and collocation to construct that swing. Compare the planned and replayed terminal angles. Open L07 by pausing the same swing after a push and asking which inputs the controller can still change. Use the G1 planning windows to discuss commitment time before introducing MPPI in L08. Weeks 5–6 cover BC, DAgger, and the reinforcement-learning backup. Week 7 is the architecture lecture, a project clinic, and the project exam. Book a guest in week 7 only after a name and topic exist. Select the core P02 cells before the P03 arm practice.
 
-Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. A slides.md file points to the rendered deck. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
+Edit the lecture in notes.md. Sections enclosed in `<!-- present -->` and `<!-- end present -->` appear in both the reading view and Reveal. The section link jumps to its slide. Update the shared block to change both versions. Teach the method before opening the application. Derivations in the reading view can be expanded during discussion. A visible simulation starts automatically. Press Space to hold a frame, drag normally to orbit, or hold Ctrl and right-drag to apply a force. G1 starts with a recording. A Ctrl-drag seeds a live MuJoCo run at the displayed state and replays the saved actuator commands, which lets the class isolate the effect of the additional force.
 
 ## Teaching with the worked figures
 

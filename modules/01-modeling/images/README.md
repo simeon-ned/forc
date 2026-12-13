@@ -1,6 +1,6 @@
 # Lecture 01 figure provenance
 
-These eight PNGs are unchanged copies of figures already included in this repository under `_legacy/content/_sort/01_modeling/images/`:
+These eight PNGs are unchanged copies of figures from the archived lecture at `_legacy/content/_sort/01_modeling/images/` (git tag `archive-2025`):
 
 - `forc_robot_scheme.png`: `schemes/forc_robot_scheme.png`.
 - `robot_to_model_blank.png`, `mbk_eq.png`, `pend_eq.png`, `lander_eq.png`, `srb_eq.png`, `satt_eq.png`, `cart_pole_eq.png`: the corresponding files in `systems/`.

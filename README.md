@@ -38,7 +38,7 @@ Production uses `/forc/` by default, so the public title page is https://simeon-
 
 ## Earlier material
 
-Historical source notes and notebooks remain under `_legacy/content/`; obsolete Jekyll, Quarto, and standalone lecture-site bundles have been removed. Current teaching content is authored in `modules/` and rendered by Eleventy. The [syllabus](site/content/syllabus.md) is the current 12-lecture schedule.
+Historical notes, notebooks and the old `hw/` templates are preserved at git tag `archive-2025`. Current teaching content is authored in `modules/` and rendered by Eleventy. The [syllabus](site/content/syllabus.md) is the current 12-lecture schedule.
 
 This is a teaching draft with original explanations and links to the requested CMU/MIT sources. It is not a video transcript or a peer-reviewed release. New material retains the repository's [Apache-2.0 license](LICENSE); linked external material retains its own licensing.
 
