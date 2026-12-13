@@ -1,0 +1,247 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16mm,top=17mm,bottom=16mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,urlcolor=blue!45!black,linkcolor=black,pdftitle={Robot Control Term Project Topics},pdfauthor={FORC}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=4.5mm,itemsep=1.2pt,topsep=2pt,parsep=0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small FORC --- Term Project Topics}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\newcommand{\paper}[3]{\item \href{#1}{#2}.--- #3}
+\newcommand{\reading}{\par\textbf{Reference papers}\par\vspace{-2pt}}
+\newcommand{\demos}[1]{\par\textbf{Demo directions.} #1}
+\newcommand{\question}[1]{\par\textbf{Discussion.} \emph{#1}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries Fundamentals of Robot Control: Term Project Topics\par}
+\end{center}
+\vspace{2mm}
+
+\textbf{Purpose.} The term project combines a draft robot implementation with a 10--15 minute final group presentation and an individual technical defense. Implementations may use MuJoCo, MJX, MuJoCo Warp, or another suitable simulator. Each group should read several papers, identify their common assumptions and differences, and investigate one mechanism in depth rather than summarize an entire research system.
+
+\textbf{This is a proposal and a source of inspiration, not a closed syllabus.} Groups of students are encouraged to choose a topic and read several papers on it, connect ideas across tracks, replace papers, or propose a completely different direction. Students are encouraged to improvise. A topic outside this catalogue is welcome after a short scope discussion with the instructor. The references below are starting points, not mandatory reading lists.
+
+\textbf{Compute and hardware constraint.} There are no shared training resources for this offering. Each group must choose a method that runs on its own available compute and hardware. The default implementation is CPU-scale MuJoCo simulation, a short-horizon controller, a small numerical model, or inference with a released checkpoint. Large-scale RL, adversarial training, diffusion training, foundation-policy training, and large motion-library training are outside the project scope. A training-heavy paper may still be studied through a small classical analogue, analysis of released artifacts, or inference-only evaluation. Robot-hardware experiments are optional and require equipment already available to the group and a safe operating plan.
+
+\textbf{Student responsibility.} Each group is responsible for choosing a topic and an implementation scope that it can actually implement and check using the resources available to it. Students should begin with the smallest runnable baseline, test feasibility early, and adjust the task, model, horizon, dataset, or checkpoint accordingly. The final presentation should explain the choices made and demonstrate that the resulting implementation runs as claimed.
+
+\textbf{Expected outcome.} Each group delivers the final presentation and shares a draft implementation through GitHub. The implementation should contain enough code, documentation, and preliminary results to support the presentation and show what the group has investigated. A controlled comparison, numerical check, or failure case can be included where available; limitations and unfinished work should be explained honestly. During and after the presentation, students answer questions about the papers, methods, implementation choices, and results. Individual technical understanding is assessed through these answers.
+
+\textbf{Use of AI.} AI tools are encouraged for literature exploration, coding, debugging, and presentation preparation. Each student should be able to explain the derivation, locate it in the code, justify the experiment, and answer questions independently.
+
+\textbf{How to use the catalogue.} Every topic lists six papers. A group may study the full topic or select a narrower question within it. Classical and recent work can be paired to examine how assumptions, algorithms, and robot capabilities have changed. Recent papers are starting points for scrutiny; recreating an entire hardware or large-scale training result is not required.
+
+\textbf{Topic map.}
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt]
+  \item Manipulator motion and interaction
+  \item Robust and adaptive control
+  \item iLQR, DDP, and contact
+  \item MPPI and sampling-based MPC
+  \item Model-based legged locomotion
+  \item Robot state estimation
+  \item System identification
+  \item Safety-critical control
+  \item Learned locomotion and sim-to-real
+  \item Visuomotor imitation learning
+  \item Recent humanoid RL tracking
+  \item Character control and motion priors
+\end{enumerate}
+\end{multicols}
+
+\textbf{Suggested final-presentation structure.} State the problem and assumptions; define the central topic and explain its main ideas; connect the method to the draft implementation; show preliminary results, a numerical check, or a failure; finish with limitations, unfinished work, and questions. A paired presentation may assign one student the foundations and another the modern implementation, with individual questions for both.
+
+\clearpage
+
+\section{Manipulator motion, operational space, and interaction}
+This track connects inverse dynamics and Cartesian control with contact-aware behavior and modern reactive motion generation. Groups can study how modeling assumptions, redundancy, stiffness, and optimization affect a manipulator moving in free space or interacting with a surface.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1109/TAC.1980.1102367}{Luh, Walker \& Paul (1980), \emph{Resolved-Acceleration Control of Mechanical Manipulators}}{Classical model-based acceleration and torque control.}
+  \paper{https://doi.org/10.1109/JRA.1987.1087068}{Khatib (1987), \emph{A Unified Approach for Motion and Force Control of Robot Manipulators}}{Operational-space dynamics, task wrenches, and redundancy.}
+  \paper{https://doi.org/10.1115/1.3140702}{Hogan (1985), \emph{Impedance Control: An Approach to Manipulation}}{The foundations of compliant interaction control.}
+  \paper{https://arxiv.org/abs/1811.07049}{Cheng et al. (2018/2021), \emph{RMPflow: A Computational Graph for Automatic Motion Policy Generation}}{Composable geometric policies for reactive motion.}
+  \paper{https://arxiv.org/abs/1907.07500}{Bogdanovic, Khadiv \& Righetti (2020), \emph{Learning Variable Impedance Control for Contact Sensitive Tasks}}{Learning task-dependent compliance instead of fixed gains.}
+  \paper{https://proceedings.mlr.press/v164/bhardwaj22a.html}{Bhardwaj et al. (2022), \emph{STORM: Fast Joint-Space Model-Predictive Control for Reactive Manipulation}}{Parallel sampled trajectories for real-time control.}
+\end{itemize}
+\demos{UR5e Cartesian tracking with a null-space posture objective; surface wiping with position, impedance, and hybrid force control; fixed versus variable impedance for insertion.}
+\question{When does accurate free-space tracking help during contact, and when does it make interaction unsafe?}
+
+\section{Robust, adaptive, and learning-augmented control}
+Classical robust and adaptive controllers make uncertainty explicit through bounds, error models, and stability arguments. Modern robot systems learn residual dynamics or adapt from interaction history. This track compares their assumptions and asks when tracking performance, robustness, and parameter identification coincide.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1109/TAC.1977.1101446}{Utkin (1977), \emph{Variable Structure Systems with Sliding Modes}}{A foundational robust-control formulation and switching behavior.}
+  \paper{https://doi.org/10.1080/00207178308933017}{Slotine \& Sastry (1983), \emph{Tracking Control of Non-Linear Systems Using Sliding Surfaces}}{Sliding surfaces applied to manipulator tracking.}
+  \paper{https://doi.org/10.1177/027836498700600303}{Slotine \& Li (1987), \emph{On the Adaptive Control of Robot Manipulators}}{Adaptive inverse dynamics with a stability-based parameter update.}
+  \paper{https://doi.org/10.1109/ICRA.2019.8794351}{Shi et al. (2019), \emph{Neural Lander: Stable Drone Landing Control Using Learned Dynamics}}{Learned aerodynamic residuals with stability-oriented control.}
+  \paper{https://arxiv.org/abs/2107.04034}{Kumar et al. (2021), \emph{RMA: Rapid Motor Adaptation for Legged Robots}}{Online adaptation from proprioceptive history.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.abm6597}{O'Connell et al. (2022), \emph{Neural-Fly Enables Rapid Learning for Agile Flight in Strong Winds}}{Pretrained representations with rapid online adaptation.}
+\end{itemize}
+\demos{Two-link arm tracking with an unknown payload; quadrotor landing with an adaptive ground-effect residual; Go2 locomotion under payload and actuator changes.}
+\question{Why can a controller track accurately while its estimated physical parameters remain wrong?}
+
+\clearpage
+
+\section{iLQR, DDP, and contact-implicit trajectory optimization}
+iLQR and DDP construct motions through local models and backward dynamic-programming sweeps. Recent robotics work adds control limits, contact, efficient multibody computations, and real-time replanning. Groups can examine both the numerical method and the gap between a locally optimal plan and closed-loop robot behavior.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1080/00207176608921369}{Mayne (1966), \emph{A Second-Order Gradient Method for Determining Optimal Trajectories}}{The original differential dynamic programming foundation.}
+  \paper{https://doi.org/10.5220/0001143902220229}{Li \& Todorov (2004), \emph{Iterative Linear Quadratic Regulator Design for Nonlinear Biological Movement Systems}}{The standard first-order iLQR reference.}
+  \paper{https://doi.org/10.1109/ICRA.2014.6907001}{Tassa, Mansard \& Todorov (2014), \emph{Control-Limited Differential Dynamic Programming}}{Box-constrained control updates within DDP.}
+  \paper{https://doi.org/10.1109/ICRA40945.2020.9196673}{Mastalli et al. (2020), \emph{Crocoddyl: An Efficient and Versatile Framework for Multi-Contact Optimal Control}}{Efficient DDP computations for articulated robots and contact.}
+  \paper{https://doi.org/10.1007/s10514-022-10061-w}{Mastalli et al. (2022), \emph{A Feasibility-Driven Approach to Control-Limited DDP}}{Feasibility and globalization from infeasible initial trajectories.}
+  \paper{https://doi.org/10.1109/TRO.2024.3351554}{Le Cleac'h et al. (2024), \emph{Fast Contact-Implicit Model-Predictive Control}}{Contact-implicit optimization for dynamic real-time behavior.}
+\end{itemize}
+\demos{Compare iLQR and DDP on cart-pole; add control-limited updates to the G1 backflip; optimize a planar hopper with a contact schedule or a small contact-implicit example.}
+\question{Which approximations make the backward pass tractable, and which failures can they hide?}
+
+\section{MPPI and sampling-based model-predictive control}
+Sampling-based MPC evaluates many candidate trajectories and updates a nominal control sequence without requiring dynamics Jacobians. Its flexibility comes with sampling variance, importance-sampling assumptions, and a substantial simulation budget. Modern implementations apply parallel rollouts to manipulation and whole-body legged control.
+\reading
+\begin{itemize}
+  \paper{https://www.jmlr.org/papers/v11/theodorou10a.html}{Theodorou et al. (2010), \emph{A Generalized Path Integral Control Approach to Reinforcement Learning}}{The path-integral background for sampling-based controllers.}
+  \paper{https://arxiv.org/abs/1509.01149}{Williams, Aldrich \& Theodorou (2015), \emph{MPPI Using Covariance Variable Importance Sampling}}{The primary MPPI formulation used throughout the course.}
+  \paper{https://doi.org/10.1109/TRO.2018.2865891}{Williams et al. (2018), \emph{Information-Theoretic Model Predictive Control}}{Theory and autonomous-driving applications.}
+  \paper{https://arxiv.org/abs/2104.13542}{Bhardwaj et al. (2022), \emph{STORM}}{GPU-parallel sampling-based MPC for reactive manipulation.}
+  \paper{https://arxiv.org/abs/2307.09105}{Pezzato et al. (2023), \emph{Sampling-Based MPC Leveraging Parallelizable Physics Simulations}}{Physics simulation as the engine for sampled predictive control.}
+  \paper{https://arxiv.org/abs/2409.10469}{Alvarez-Padilla et al. (2025), \emph{Real-Time Whole-Body Control of Legged Robots with MPPI}}{Whole-body sampling-based control on legged robots.}
+\end{itemize}
+\demos{Implement full MPPI on batched cart-pole; compare MPPI, predictive sampling, and iLQR at equal rollout budgets; run short-horizon UR5e or Go2 sampled control and measure effective sample size and latency.}
+\question{When does clipping or a changed sampling distribution invalidate a simplified MPPI update?}
+
+\clearpage
+
+\section{Reduced models, contact forces, and whole-body MPC}
+Legged controllers combine simplified balance models, centroidal momentum, contact-force optimization, and whole-body feedback. This track follows the progression from inverted pendulums to perceptive quadrupeds and torque-controlled humanoids, emphasizing what each model represents and what it leaves out.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1109/IROS.2001.973365}{Kajita et al. (2001), \emph{The 3D Linear Inverted Pendulum Mode}}{A reduced model for biped walking-pattern generation.}
+  \paper{https://doi.org/10.1109/ICHR.2006.321385}{Pratt et al. (2006), \emph{Capture Point: A Step toward Humanoid Push Recovery}}{Footstep placement and balance from a reduced dynamic model.}
+  \paper{https://doi.org/10.1007/s10514-013-9341-4}{Orin, Goswami \& Lee (2013), \emph{Centroidal Dynamics of a Humanoid Robot}}{Momentum dynamics at the whole-body center of mass.}
+  \paper{https://doi.org/10.1109/IROS.2018.8594448}{Di Carlo et al. (2018), \emph{Dynamic Locomotion in the MIT Cheetah 3 Through Convex MPC}}{Convex contact-force prediction for quadruped locomotion.}
+  \paper{https://hal.science/hal-03724019}{Dantec et al. (2022), \emph{Whole-Body MPC for Biped Locomotion on a Torque-Controlled Humanoid}}{Whole-body predictive control with Riccati-based feedback on Talos.}
+  \paper{https://doi.org/10.1109/TRO.2023.3275384}{Grandia et al. (2023), \emph{Perceptive Locomotion Through Nonlinear Model-Predictive Control}}{Perception and nonlinear whole-body optimization on rough terrain.}
+\end{itemize}
+\demos{Compute capture-point footsteps after pushes and test them on G1; optimize Go2 contact forces with friction cones; compare LIP, single-rigid-body, and articulated-model responses under the same disturbance.}
+\question{Which simplification is responsible when a reduced-model plan fails on the full robot?}
+
+\section{Robot state estimation, contact, and invariant filtering}
+Controllers need states inferred from noisy and delayed sensors. Legged robots additionally depend on contact assumptions, foot kinematics, and slip. This track covers Kalman filtering, contact-aided estimation, invariant error coordinates, learned inertial odometry, and the distinction between low average error and a consistent uncertainty estimate.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1115/1.3662552}{Kalman (1960), \emph{A New Approach to Linear Filtering and Prediction Problems}}{The foundational recursive state-estimation paper.}
+  \paper{https://www.roboticsproceedings.org/rss08/p03.pdf}{Bloesch et al. (2012), \emph{State Estimation for Legged Robots---Consistent Fusion of Leg Kinematics and IMU}}{Contact and inertial measurements in a consistent estimator.}
+  \paper{https://arxiv.org/abs/1804.09251}{Hartley et al. (2020), \emph{Contact-Aided Invariant Extended Kalman Filtering for Robot State Estimation}}{Invariant filtering with contact measurements on bipeds.}
+  \paper{https://doi.org/10.1109/ICRA48506.2021.9561313}{Teng, Mueller \& Sreenath (2021), \emph{Legged Robot State Estimation in Slippery Environments}}{Velocity updates for operation when contact slip occurs.}
+  \paper{https://proceedings.mlr.press/v164/buchanan22a.html}{Buchanan et al. (2022), \emph{Learning Inertial Odometry for Dynamic Legged Robot State Estimation}}{Learned inertial corrections for dynamic locomotion.}
+  \paper{https://doi.org/10.1109/TRO.2023.3328202}{Kim et al. (2023), \emph{Invariant Smoother for Legged Robot State Estimation With Dynamic Contact Event Information}}{Batch estimation using changing contact events.}
+\end{itemize}
+\demos{Implement a pendulum EKF with noisy angle observations and gyro bias; estimate Go2 base motion from IMU and leg kinematics before introducing slip; compare standard and simplified invariant EKFs.}
+\question{Can an estimator have small error on one trajectory and still be overconfident or inconsistent?}
+
+\clearpage
+
+\section{System identification and physics-structured learning}
+System identification turns experimental data into models useful for prediction and control. The central issues are excitation, identifiability, model structure, and validation on new motion. Recent work adds differentiable simulation, structured neural dynamics, and learned actuator models to classical inverse-dynamics regression.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1177/027836498600500306}{Atkeson, An \& Hollerbach (1986), \emph{Estimation of Inertial Parameters of Manipulator Loads and Links}}{Classical inertial-parameter estimation for manipulators.}
+  \paper{https://doi.org/10.1109/70.631234}{Swevers et al. (1997), \emph{Optimal Robot Excitation and Identification}}{Experiment design and exciting trajectories for identification.}
+  \paper{https://arxiv.org/abs/1907.04490}{Lutter, Ritter \& Peters (2019), \emph{Deep Lagrangian Networks}}{Neural dynamics constrained by a Lagrangian model structure.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.aau5872}{Hwangbo et al. (2019), \emph{Learning Agile and Dynamic Motor Skills for Legged Robots}}{Data-driven actuator modeling within a locomotion pipeline.}
+  \paper{https://arxiv.org/abs/2104.02646}{Qiao et al. (2021), \emph{DiffSim: Differentiable Simulation for System Identification and Visuomotor Control}}{Gradients through simulation for model fitting and control.}
+  \paper{https://www.annualreviews.org/content/journals/10.1146/annurev-control-061523-102310}{Lee et al. (2024), \emph{Robot Model Identification and Learning: A Modern Perspective}}{A modern survey connecting identification and learned models.}
+\end{itemize}
+\demos{CPU-only: identify a two-link arm or UR5e payload and inspect regressor singular values; compare inverse-dynamics least squares with a small linear residual model; fit an actuator-response curve and test it on Go2. No neural-network training is required.}
+\question{Why can a model fit the training trajectory well and still be useless for computed-torque control?}
+
+\section{Safety-critical control, barrier functions, and safe learning}
+Safety filters modify nominal commands to enforce state and input constraints. Control barrier functions provide a continuous-time invariance argument, while real robots introduce discrete updates, limited actuation, uncertainty, and conflicting constraints. This track connects formal safety conditions with practical locomotion and learning systems.
+\reading
+\begin{itemize}
+  \paper{https://doi.org/10.1109/TAC.2016.2638961}{Ames et al. (2017), \emph{Control Barrier Function Based Quadratic Programs for Safety Critical Systems}}{The standard CBF-QP formulation for safety-critical control.}
+  \paper{https://doi.org/10.23919/ECC.2019.8796030}{Ames et al. (2019), \emph{Control Barrier Functions: Theory and Applications}}{A broader tutorial on barrier functions and robotic applications.}
+  \paper{https://arxiv.org/abs/2108.06266}{Brunke et al. (2022), \emph{Safe Learning in Robotics}}{A review connecting learning-based control and safe reinforcement learning.}
+  \paper{https://arxiv.org/abs/2108.01898}{Grandia et al. (2022), \emph{Multi-Layered Safety for Legged Robots via CBFs and MPC}}{Layered predictive and barrier-function safety for legged systems.}
+  \paper{https://arxiv.org/abs/2305.03929}{Lee, Kim \& Ames (2023), \emph{Hierarchical Relaxation of Safety-Critical Controllers}}{Handling contradictory safety conditions on quadrupeds.}
+  \paper{https://hybrid-robotics.berkeley.edu/publications/IROS2023_NMPC_DCBF_Duality_NarrowSpace_Walking.pdf}{Liao et al. (2023), \emph{Safety-Critical Locomotion Control with Duality-Based CBFs}}{Discrete-time safety constraints within quadrupedal locomotion.}
+\end{itemize}
+\demos{Place a CBF-QP filter between a nominal UR5e controller and its constraints; compare penalty-based MPPI with a CBF filter; create conflicting constraints and compare infeasibility, slack variables, and hierarchical relaxation.}
+\question{Which assumptions behind a continuous-time guarantee are violated by the discrete robot implementation?}
+
+\clearpage
+
+\section{Learned locomotion, adaptation, and sim-to-real transfer}
+Modern locomotion policies combine massively parallel simulation, dynamics randomization, learned actuation, privileged training, adaptation, and perception. Groups should separate these mechanisms and examine the hardware evidence behind each claim. A simulation project can reproduce a mechanism and its robustness profile without promising real-world transfer.
+\reading
+\begin{itemize}
+  \paper{https://arxiv.org/abs/1710.06537}{Peng et al. (2018), \emph{Sim-to-Real Transfer of Robotic Control with Dynamics Randomization}}{Dynamics randomization as a sim-to-real training strategy.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.aau5872}{Hwangbo et al. (2019), \emph{Learning Agile and Dynamic Motor Skills for Legged Robots}}{Actuator modeling and sim-to-real quadruped skills.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.abc5986}{Lee et al. (2020), \emph{Learning Quadrupedal Locomotion over Challenging Terrain}}{Privileged learning and adaptation for rough-terrain locomotion.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.abk2822}{Miki et al. (2022), \emph{Learning Robust Perceptive Locomotion for Quadrupedal Robots in the Wild}}{Exteroceptive perception integrated with robust learned locomotion.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.adi9579}{Radosavovic et al. (2024), \emph{Real-World Humanoid Locomotion with Reinforcement Learning}}{A learned humanoid locomotion controller evaluated on hardware.}
+  \paper{https://www.science.org/doi/10.1126/scirobotics.adi7566}{Hoeller et al. (2024), \emph{ANYmal Parkour: Learning Agile Navigation for Quadrupedal Robots}}{Perceptive obstacle negotiation and agile locomotion.}
+\end{itemize}
+\demos{Inference-only: evaluate a saved Go2 policy under randomized mass, friction, latency, and actuator strength; analyze the value of privileged observations using logged rollouts; compare released perceptive and blind checkpoints, or classical baselines, on paired terrain trials. No policy training is required.}
+\question{Which experiment isolates the claimed mechanism, and which evidence would still require hardware?}
+
+\section{Modern imitation learning and visuomotor manipulation}
+Behavior cloning maps demonstrations to actions; modern systems add action sequences, generative action distributions, large datasets, and generalist policies. This track studies the relationship between data coverage, observation representation, action parameterization, and closed-loop generalization rather than treating model scale as the only variable.
+\reading
+\begin{itemize}
+  \paper{https://proceedings.mlr.press/v15/ross11a.html}{Ross, Gordon \& Bagnell (2011), \emph{DAgger}}{Iterative correction of the imitation policy's state-distribution shift.}
+  \paper{https://www.jmlr.org/papers/v17/15-522.html}{Levine et al. (2016), \emph{End-to-End Training of Deep Visuomotor Policies}}{Direct visual-to-action learning for robotic manipulation.}
+  \paper{https://arxiv.org/abs/2303.04137}{Chi et al. (2023), \emph{Diffusion Policy: Visuomotor Policy Learning via Action Diffusion}}{Generative multimodal action-sequence prediction for manipulation.}
+  \paper{https://arxiv.org/abs/2304.13705}{Zhao et al. (2023), \emph{Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware}}{Action chunking and the ALOHA demonstration system.}
+  \paper{https://arxiv.org/abs/2310.08864}{Open X-Embodiment Collaboration (2024), \emph{Open X-Embodiment: Robotic Learning Datasets and RT-X Models}}{Cross-embodiment data and generalist robot policies.}
+  \paper{https://arxiv.org/abs/2405.12213}{Octo Model Team (2024), \emph{Octo: An Open-Source Generalist Robot Policy}}{An open generalist policy for downstream robotic adaptation.}
+\end{itemize}
+\demos{CPU-scale: compare nearest-neighbor, linear-regression, or tiny low-dimensional behavior-cloning policies on UR5e demonstrations; evaluate a released manipulation checkpoint if it runs locally; measure observation noise, action latency, and distribution shift without vision or diffusion-model training.}
+\question{Which errors come from the policy architecture, and which come from the demonstration distribution?}
+
+\clearpage
+
+\section{Humanoid whole-body RL and motion tracking}
+This section intentionally focuses on recent systems. Current humanoid trackers scale from individual skills to large motion libraries, unified command interfaces, guided motion composition, and learned dynamics. Groups can compare generalization, data scaling, compute, motion quality, and the evidence for transfer to hardware.
+\reading
+\begin{itemize}
+  \paper{https://arxiv.org/abs/2410.21229}{He et al. (2025), \emph{HOVER: Versatile Neural Whole-Body Controller for Humanoid Robots}}{A unified multi-mode command space and policy distillation.}
+  \paper{https://arxiv.org/abs/2506.14770}{Chen et al. (2025), \emph{GMT: General Motion Tracking for Humanoid Whole-Body Control}}{One scalable policy for tracking diverse whole-body motions.}
+  \paper{https://arxiv.org/abs/2508.08241}{Liao et al. (2025/2026), \emph{BeyondMimic: From Motion Tracking to Versatile Humanoid Control via Guided Diffusion}}{Shared motion tracking with guided composition for downstream tasks.}
+  \paper{https://arxiv.org/abs/2602.00401}{Sleiman et al. (2026), \emph{ZEST: Zero-shot Embodied Skill Transfer for Athletic Robot Control}}{Motion imitation from motion capture, video, and animation with zero-shot deployment.}
+  \paper{https://arxiv.org/abs/2511.07820}{Luo et al. (2026), \emph{SONIC: Supersizing Motion Tracking for Natural Humanoid Whole-Body Control}}{Large-scale data and model scaling for natural whole-body tracking.}
+  \paper{https://arxiv.org/abs/2610.28480}{Liao et al. (2026), \emph{SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model}}{Learned differentiable dynamics for efficient large-scale motion tracking.}
+\end{itemize}
+\demos{Inference-only: evaluate a released G1 tracking checkpoint on short clips and ablate its reference inputs; compare tracking errors across motion categories using published logs or local rollouts; compare a released dynamics model with MuJoCo on short open-loop predictions. A classical iLQR or PD tracking implementation is also suitable. No RL or world-model training is required.}
+\question{Does the method generalize to unseen motions, new commands, or new dynamics---and which experiment demonstrates each?}
+
+\section{Physics-based character control and motion priors}
+Xue Bin Peng's research line provides a coherent path from physical reference tracking to adversarial motion priors, reusable skills, and unified motion-conditioned controllers. This track connects animation and robotics through dynamics, retargeting, motion quality, exploration, and high-level task control.
+\reading
+\begin{itemize}
+  \paper{https://arxiv.org/abs/1804.02717}{Peng et al. (2018), \emph{DeepMimic: Example-Guided Deep RL of Physics-Based Character Skills}}{Reference tracking, reference-state initialization, and early termination.}
+  \paper{https://arxiv.org/abs/1810.03599}{Peng et al. (2018), \emph{SFV: Reinforcement Learning of Physical Skills from Videos}}{Video-based motion reconstruction followed by physical imitation.}
+  \paper{https://arxiv.org/abs/2104.02180}{Peng et al. (2021), \emph{AMP: Adversarial Motion Priors for Stylized Physics-Based Character Control}}{A discriminator-based motion prior combined with task rewards.}
+  \paper{https://arxiv.org/abs/2205.01906}{Peng et al. (2022), \emph{ASE: Large-Scale Reusable Adversarial Skill Embeddings}}{A reusable low-level latent skill space for downstream control.}
+  \paper{https://arxiv.org/abs/2305.02195}{Tessler et al. (2023), \emph{CALM: Conditional Adversarial Latent Models for Directable Virtual Characters}}{Conditional latent skills and high-level directional control.}
+  \paper{https://arxiv.org/abs/2409.14393}{Tessler et al. (2024), \emph{MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting}}{Unified control from partial motion descriptions and scene context.}
+\end{itemize}
+\demos{Inference-only or classical: evaluate a released motion-tracking checkpoint with different initial reference states; inspect motion-prior scores on recorded trajectories without discriminator training; retrieve and interpolate clips from a small motion library, or track keyframes with iLQR/PD control. No adversarial or RL training is required.}
+\question{What changes when the objective moves from tracking one clip to matching a distribution of motions?}
+
+\end{document}
