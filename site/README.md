@@ -3,7 +3,7 @@
 Eleventy documentation site for **Fundamentals of Robot Control**.
 
 ```bash
-make setup    # from the repository root; installs local Node.js too
+make setup    # from the repository root; needs Node.js >= 20
 make dev      # http://localhost:8080/
 ```
 
@@ -108,4 +108,4 @@ actuated joints.
 
 Open `/experiments/control/` and select hover, cart-pole, G1 flip, Go2 joystick, or G1 balance. The task query parameter opens a preset directly. Add `embed=1` for the reading view. Hover, cart-pole and Go2 step MuJoCo WASM. The G1 flip shows a closed-loop replay, reference motion and the solver's prediction window. The G1 push comparison plays the measured fixed-support and stepping-policy rollouts.
 
-The flight and swing-up presets can be regenerated with `OPENBLAS_NUM_THREADS=1 uv run python scripts/export_control_presets.py`. The robot assets and checkpoint provenance are described in [legged practices](../practices/legged/README.md). The course's figures can be regenerated with `OPENBLAS_NUM_THREADS=1 uv run --locked --extra all python scripts/teaching_figures.py`.
+The flight and swing-up presets can be regenerated with `OPENBLAS_NUM_THREADS=1 uv run python scripts/export_control_presets.py`. The robot assets and checkpoint provenance are described in [legged practices](../practices/legged/README.md). The course's figures can be regenerated with `OPENBLAS_NUM_THREADS=1 uv run python scripts/teaching_figures.py`.

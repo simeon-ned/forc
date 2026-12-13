@@ -20,7 +20,7 @@ Start with [the modeling chapter](modules/01-modeling/notes.md) in reading or pr
 
 Sections 9–12 are the reading before the lab, not the last half hour of class. Use the detailed Jacobian and energy checks in that reading if the class needs more time on state construction. The analytical examples introduce modeling choices; executable practice uses Menagerie's UR5e, G1, and Go2. Figure captions translate the archived symbols, while the text gives corrected equations. The archive and copied PNGs remain unchanged.
 
-Feedback is lecture 02, linked to practice 02. The course home page, sidebar, slide decks, and citation index derive their order from the module metadata. Previous lecture URLs redirect to the renamed modules.
+Feedback is lecture 02, linked to practice 02. The course home page, sidebar, slide decks, and citation index derive their order from the module metadata.
 
 ## Reuse contract
 
@@ -37,17 +37,28 @@ make setup
 make check
 ~~~
 
-Optional backend checks are documented separately and must be reported honestly when unavailable.
+`make check` covers the Python tests, every practice notebook run headless, the site build, link checks and the WASM lab tests. The Playwright browser suite (`npm --prefix site run test:browser`) runs in CI.
+
+## Release checklist
+
+This edition is a teaching draft, not a published or peer-reviewed course release.
+
+- Review the lecture notes, worked examples, slide decks and assessment rubrics. Confirm dates, grading weights, prerequisites and optional topics.
+- Run `make setup` and `make check`. Check both the root-hosted preview (`make dev`) and the production `/forc/` prefix (`make build`).
+- Verify external links and source licenses. Playlist links are companion material; transcripts have not been reviewed or copied.
+- Keep generated datasets, environments, notebook outputs and temporary files out of commits.
+- Tag the release and update the version in `course.yml`, `pyproject.toml` and `CITATION.cff` together. `CITATION.cff` has no DOI or release date yet.
+- Pushing to `main`/`master` publishes `site/_site` to GitHub Pages only after the Python and site checks pass.
 
 ## Tutorial-first practices
 
-P01–P08 use one shared dependency profile with MuJoCo 4, Jupyter, plotting, rendering, SciPy, and PyTorch. Each primary notebook derives its method, defines the model and algorithm in visible code cells, runs numerical checks, and proposes controlled experiments. Only rendering and plotting utilities are shared in `practices/viz.py`; practice algorithms do not call `forc.labs` or other hidden implementations. `scripts/run_practices.py` executes the notebook cells with shared rendering disabled. Keep committed outputs empty.
+P01–P08 share one base environment (MuJoCo 4, SciPy, plotting, rendering); P07 adds PyTorch through the `rl` extra. Each primary notebook derives its method, defines the model and algorithm in visible code cells, runs numerical checks, and proposes controlled experiments. Only rendering and plotting utilities are shared in `practices/viz.py`; practice algorithms do not import `forc` or other hidden implementations. `scripts/run_practices.py` executes the notebook cells with shared rendering disabled. Keep committed outputs empty.
 
 G1 backflip iLQR is the core P05 tutorial. Draft MPPI and SysID tutorials live under `practices/drafts/`. Run them together with the core notebooks using `scripts/run_practices.py --drafts`. Their metadata marks them as drafts, and each notebook lists the work needed before becoming an assessed practice.
 
 ## Control-basics practice
 
-Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up. Practice IDs and install profiles run from p01 to p08; former practice URLs redirect to their new numbers.
+Practice 02 bridges simulation and manipulator control. Its self-contained `tutorial.ipynb` is the single lesson source: the website renders its Markdown/code cells and embedded diagrams directly. Model definitions and all helper functions appear in the notebook; plots and inline MuJoCo videos are generated only when it runs. Keep committed outputs empty. The shared `scripts/run_practices.py --practice p02` checker executes the actual notebook cells with `VISUALIZE = False`, and the physics tests use those same definitions. Sections 1–5 form the core; nonlinear systems and cart-pole form a guided follow-up.
 
 ## Seven-week teaching edition
 
